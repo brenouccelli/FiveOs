@@ -14,6 +14,12 @@
 #      extras das fontes asiaticas, Migration, restos do Defender, codec RAW, Realidade Mista, Mapas, telemetria e os
 #      drivers de impressora e modem (que antes nao saiam). So arquivos soltos: nenhum pacote ou recurso do Windows
 #   9) Pasta sources da ISO so com o que a instalacao pelo boot usa (uns 220 MB a menos)
+#  10) FiveM e GTA V com o FSO (otimizacoes de tela inteira) ligado, como no Windows original: Alt+Tab rapido
+#  11) Mais cortes no estilo da GGOS (uns 135 MB a menos na ISO): o instalador do OneDrive, papeis de parede e fotos da
+#      tela de bloqueio, o corretor ortografico em ingles, fontes asiaticas do boot, 8 apps do sistema sem uso, sons de
+#      alarme e toque, a MS Gothic e os .NET NativeImages (ficam os que o PowerShell usa)
+#  12) Instalador (boot.wim) mais leve (uns 85 MB): copias antigas do WinSxS, servicing de 32 bits, voz do Narrador,
+#      drivers de rede e de servidor e fontes asiaticas do boot. Nada muda no Windows instalado
 # Os outros scripts da ISO NAO sao trocados: so as linhas que quebram 1, 2 e 3 viram comentario.
 #
 # Use o Corrigir-ISO.bat (dois cliques). Precisa de ~20 GB livres no C:. Usa a sua "Fivem OS v1.iso" (a Fivem OS de versao
@@ -287,6 +293,7 @@ function TirarRunOnceExtras($sc) {
 }
 # ajustes-fps.ps1: nao copia, nao mexe e nao importa mais o "Base Profile.nip" (voce ja tem o seu).
 # Era o Save desse arquivo que dava "acesso negado". MPO e P0 State continuam (uma vez por versao do driver).
+# E nao desliga mais o FSO (otimizacoes de tela inteira) do FiveM e do GTA V (voce pediu; veja mais abaixo).
 function ArrumarAjustesFps($af) {
     if (-not (Test-Path $af)) { return }
     $a = [IO.File]::ReadAllText($af)
@@ -300,12 +307,23 @@ function ArrumarAjustesFps($af) {
     $b = ([regex]'(?m)^(?:[ \t]*#[^\r\n]*\.NET 4\.8[^\r\n]*\r?\n)?[ \t]*Set-Content[^\r\n]*nvidiaProfileInspector\.exe\.config[^\r\n]*\r?\n').Replace($b, '', 1)
     # Importacao do .nip no driver. A marca da versao do driver fica, para MPO e P0 State nao repetirem todo login
     $b = ([regex]'(?ms)^[ \t]*# Perfil do NVIDIA Profile Inspector[^\r\n]*\r?\n.*?^[ \t]*if \(\$perfilOk\) \{[ \t]*([^\r\n]*?)[ \t]*\}[ \t]*(\r?\n|\z)').Replace($b, "# (FiveM OS: sem importar o Base Profile.nip)$nl" + '$1$2', 1)
+    $semNip = $b
+    # FSO (voce pediu): a cada login o script gravava "Disable fullscreen optimizations" no FiveM.exe, no GTAProcess do
+    # FiveM e no GTA5.exe. Com isso o jogo pegava a tela cheia exclusiva e o Alt+Tab para o Windows demorava. Agora
+    # eles ficam como no Windows original (Alt+Tab na hora). A preferencia de GPU "Alto desempenho" deles continua.
+    $b = ([regex]'(?m)^(?:[ \t]*# Tela cheia exclusiva[^\r\n]*\r?\n)?[ \t]*\$camadas[ \t]*=[^\r\n]*AppCompatFlags\\Layers[^\r\n]*\r?\n[ \t]*if[ \t]*\(-not \(Test-Path \$camadas\)\)[^\r\n]*\r?\n').Replace($b, "# (FiveM OS: FiveM e GTA V com as otimizacoes de tela inteira do Windows, como no original: Alt+Tab rapido)$nl", 1)
+    $b = ([regex]'(?m)^[ \t]*if[ \t]*\(-not \(Get-Item \$camadas\)\.GetValue\(\$j\.FullName\)\)[ \t]*\{[ \t]*\r?\n[^\r\n]*DISABLEDXMAXIMIZEDWINDOWEDMODE[^\r\n]*\r?\n(?:[^\r\n]*\bLog\b[^\r\n]*\r?\n)?[ \t]*\}[ \t]*\r?\n').Replace($b, '', 1)
+    if ($b -match 'DISABLEDXMAXIMIZEDWINDOWEDMODE|\$camadas\b') {
+        $b = $semNip
+        Write-Host "  ATENCAO: nao reconheci a parte do FSO no $af. O FiveM e o GTA V continuam com o FSO desligado. Me mande esse arquivo." -ForegroundColor Yellow
+    }
     if ($b -eq $a) { return }
     $erros = $null; [System.Management.Automation.Language.Parser]::ParseInput($b, [ref]$null, [ref]$erros) | Out-Null
     if ($erros.Count) { Write-Host "  ATENCAO: nao deu para arrumar o $af sem quebrar o script. Me mande esse arquivo." -ForegroundColor Yellow; return }
     $cod = if ($b -match '[^\x00-\x7F]') { New-Object Text.UTF8Encoding $true } else { New-Object Text.ASCIIEncoding }
     [IO.File]::WriteAllText($af, $b, $cod)
-    Write-Host "  ajustes-fps.ps1: sem copiar, mexer ou importar o Base Profile.nip ($af)" -ForegroundColor Green
+    if ($semNip -ne $a) { Write-Host "  ajustes-fps.ps1: sem copiar, mexer ou importar o Base Profile.nip ($af)" -ForegroundColor Green }
+    if ($b -ne $semNip) { Write-Host "  ajustes-fps.ps1: FiveM e GTA V com o FSO ligado, como no Windows original (Alt+Tab rapido) ($af)" -ForegroundColor Green }
 }
 # tweaks.ps1: alguns "Autologger" (NetCore, RadioMgr...) sao protegidos pelo Windows e o Set-ItemProperty
 # enchia a tela de erro vermelho. Agora ele pula esses em silencio (os outros continuam desligados).
@@ -714,22 +732,44 @@ foreach ($e in Get-WindowsImage -ImagePath $wim) {
     #     Conferido antes: a instalacao nao usa nenhum deles (log da instalacao do seu PC); fora os do proprio Mapas, nenhum
     #     programa que fica precisa deles para abrir; o FiveM, o GTA, o Steam, o Discord e o Chrome abertos nao usam
     #     nenhum; e a GGOS vem sem todos eles. Ficam de fora de proposito: o WMI (o FiveM usa para identificar o PC), a voz
-    #     (o Discord /tts e o Chrome usam), os .NET NativeImages (o PowerShell abre bem mais rapido com eles) e o AllJoyn
-    #     (o "Adicionar dispositivo" do Bluetooth carrega ele).
-    Write-Host '  Cortes estilo GGOS (teclados e fontes asiaticas extras, Migration, Defender, codec RAW, Realidade Mista, Mapas, telemetria, impressora/modem)...' -ForegroundColor Cyan
+    #     (o Discord /tts e o Chrome usam), os .NET NativeImages que o PowerShell usa (ele abre bem mais rapido com eles;
+    #     os outros saem) e o AllJoyn (o "Adicionar dispositivo" do Bluetooth carrega ele).
+    Write-Host '  Cortes estilo GGOS (teclados e fontes asiaticas extras, Migration, Defender, codec RAW, Realidade Mista, Mapas, telemetria, impressora/modem, OneDrive, papeis de parede, corretor, apps sem uso, sons, NativeImages)...' -ForegroundColor Cyan
     function Tamanho($p) {
         if (-not (Test-Path -LiteralPath $p)) { return [int64]0 }
         if (Test-Path -LiteralPath $p -PathType Leaf) { return [int64](Get-Item -LiteralPath $p -Force).Length }
         [int64](@(Get-ChildItem -LiteralPath $p -Recurse -Force -File -ErrorAction SilentlyContinue) | Measure-Object Length -Sum).Sum
     }
+    # Caminho dentro da imagem (sem o $mount\ do comeco), para a lista de cortes
+    function Relativo($itens) { @($itens | ForEach-Object { $_.FullName.Substring($mount.Length + 1) }) }
+    # .NET NativeImages (o "cache" ja compilado dos programas .NET): ficam as 22 que o PowerShell carrega rodando os comandos
+    # dos scripts da ISO (medido no seu PC), entao ele e as tarefas da FiveM OS abrem rapido igual. Saem as de 32 bits e as
+    # de 64 que nenhuma dessas usa (as de janela WPF, por exemplo): um programa .NET que usava alguma delas abre um pouco
+    # mais devagar (o Windows compila na hora, a cada vez que ele abre). Com o FiveM, o GTA, a Steam, o Discord, o Chrome e
+    # o Spotify abertos no seu PC, so o PowerShell usava o .NET.
+    $niPowerShell = 'mscorlib', 'System', 'System.Core', 'System.Management.Automation', 'Microsoft.PowerShell.ConsoleHost',
+        'Microsoft.PowerShell.Commands.Utility', 'Microsoft.PowerShell.Commands.Management', 'Microsoft.PowerShell.Security',
+        'Microsoft.Management.Infrastructure', 'Microsoft.Management.Infrastructure.Native', 'Microsoft.Management.Infrastructure.CimCmdlets',
+        'System.Management', 'System.DirectoryServices', 'System.Xml', 'System.Numerics', 'System.Data', 'System.Configuration',
+        'System.Configuration.Install', 'System.Transactions', 'System.ServiceProcess', 'System.Drawing', 'System.Windows.Forms'
+    $niSai = @(foreach ($r in 'Windows\assembly\NativeImages_v4.0.30319_32', 'Windows\assembly\NativeImages_v4.0.30319_64') {
+        foreach ($d in @(Get-ChildItem -LiteralPath "$mount\$r" -Directory -Force -ErrorAction SilentlyContinue)) {
+            if ($r -like '*_64') {
+                $doPs = @(Get-ChildItem -LiteralPath $d.FullName -Recurse -Force -File -Filter '*.ni.dll' -ErrorAction SilentlyContinue |
+                    Where-Object { $niPowerShell -contains ($_.Name -replace '\.ni\.dll$', '') })
+                if ($doPs.Count) { continue }
+            }
+            "$r\$($d.Name)"
+        }
+    })
     $cortes = [ordered]@{
         # so os teclados (IME) do japones, coreano e chines: o ABNT2 e o ingles ficam, e letra asiatica continua aparecendo
         'teclados asiaticos' = @('Windows\IME\IMEJP', 'Windows\IME\IMEKR', 'Windows\IME\IMETC', 'Windows\InputMethod\CHS', 'Windows\InputMethod\CHT',
             'Windows\System32\IME\IMEJP', 'Windows\System32\IME\IMEKR', 'Windows\System32\IME\IMETC', 'Windows\System32\IME\SHARED',
             'Windows\SysWOW64\IME\IMEJP', 'Windows\SysWOW64\IME\IMEKR', 'Windows\SysWOW64\IME\IMETC', 'Windows\SysWOW64\IME\SHARED',
             'Program Files\Windows NT\TableTextService', 'Program Files (x86)\Windows NT\TableTextService')
-        # so os pesos extras (negrito, fina, ExtB): fica a normal de cada uma (YaHei, JhengHei, Malgun, SimSun, MS Gothic e a
-        # Yu Gothic UI do YuGothM, que o Windows usa para letra japonesa), entao nick com letra asiatica continua aparecendo.
+        # so os pesos extras (negrito, fina, ExtB): fica a normal de cada uma (YaHei, JhengHei, Malgun, SimSun e a Yu Gothic
+        # UI do YuGothM, que o Windows usa para letra japonesa), entao nick com letra asiatica continua aparecendo.
         # O StaticCache.dat e o cache dessas fontes: o Windows monta outro sozinho.
         'fontes asiaticas extras' = @('Windows\Fonts\msyhbd.ttc', 'Windows\Fonts\msyhl.ttc', 'Windows\Fonts\msjhbd.ttc', 'Windows\Fonts\msjhl.ttc',
             'Windows\Fonts\malgunbd.ttf', 'Windows\Fonts\malgunsl.ttf', 'Windows\Fonts\YuGothB.ttc', 'Windows\Fonts\YuGothL.ttc', 'Windows\Fonts\YuGothR.ttc',
@@ -751,6 +791,26 @@ foreach ($e in Get-WindowsImage -ImagePath $wim) {
         # impressora e modem: voce escolheu "sem impressora" (o Spooler ja estava desligado)
         'drivers de impressora e modem' = @(Get-ChildItem "$mount\Windows\System32\DriverStore\FileRepository" -Directory -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -match '^(prn|ntprint|mdm)' } | ForEach-Object { $_.FullName.Substring($mount.Length + 1) })
+        # Daqui para baixo: a segunda leva de cortes da GGOS (voce pediu, depois da v2). A GGOS vem sem todos eles.
+        # o instalador do OneDrive: o OneDrive ja e bloqueado (politica DisableFileSyncNGSC do R.reg) e nem chegava a instalar
+        'instalador do OneDrive' = @('Windows\SysWOW64\OneDriveSetup.exe', 'Windows\System32\OneDriveSetup.exe')
+        # papeis de parede e fotos da tela de bloqueio: o fundo ja e preto (padrao.ps1); a tela de bloqueio fica com cor lisa
+        'papeis de parede e fotos da tela de bloqueio' = @('Windows\Web')
+        # corretor ortografico do Windows: so tinha o do ingles (portugues ele nem tinha nesta ISO)
+        'corretor ortografico em ingles' = @('Windows\Globalization\ELS\SpellDictionaries')
+        # fontes chinesas, japonesas e coreanas da tela de boot do Windows instalado (o boot e em ingles)
+        'fontes asiaticas do boot' = Relativo @(Get-ChildItem "$mount\Windows\Boot\Fonts" -File -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^(chs|cht|jpn|kor|malgunn?|meiryon?|msjhn?|msyhn?)_boot\.ttf$' })
+        # apps do sistema sem uso: Seguranca do Windows (o Defender ja nao existe), ferramentas de dev do Edge (o Edge ja saiu),
+        # Controle ocular, Fazer um Teste, Chamadas do celular, boas-vindas do Narrador (o Narrador fica), Pessoas e o
+        # bloqueio de quiosque (Acesso atribuido)
+        '8 apps do sistema sem uso' = Relativo @(Get-ChildItem "$mount\Windows\SystemApps" -Directory -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^Microsoft\.(Windows\.(SecHealthUI|SecureAssessmentBrowser|CallingShellApp|NarratorQuickStart|PeopleExperienceHost|AssignedAccessLockApp)|MicrosoftEdgeDevToolsClient|ECApp)_' })
+        # sons de alarme e toque: eram do app Alarmes, que ja nao existe
+        'sons de alarme e toque' = Relativo @(Get-ChildItem "$mount\Windows\Media" -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(Alarm|Ring)' })
+        # MS Gothic (japones antigo): a Yu Gothic UI continua mostrando letra japonesa
+        'MS Gothic' = @('Windows\Fonts\msgothic.ttc')
+        '.NET NativeImages (menos as do PowerShell)' = $niSai
     }
     $menos = [int64]0; $sobrou = @()
     foreach ($k in $cortes.Keys) {
@@ -790,6 +850,74 @@ if ($bi.Count -ge 2 -and $bi[1].ImageName -match 'Setup') {
     if ($LASTEXITCODE -eq 0) { Remove-Item $bw -Force; Rename-Item "$src\sources\boot-novo.wim" 'boot.wim' }
     else { Remove-Item "$src\sources\boot-novo.wim" -Force -ErrorAction SilentlyContinue; Write-Host '  AVISO: boot.wim mantido como estava' -ForegroundColor Yellow }
 }
+
+# Instalador (boot.wim) mais leve, no estilo da GGOS (voce pediu). Sai so o que a tela de instalacao nao usa; nada muda no
+# Windows instalado (ele vem do install.esd). Sao arquivos soltos, como no 8b:
+#   - WinSxS: as copias antigas (as diferencas das atualizacoes), os pacotes e o servicing de 32 bits. Ficam o servicing de
+#     64 bits, os controles comuns, o GDI+ e os manifestos (a GGOS deixa ainda menos)
+#   - a voz do Narrador da tela de instalacao
+#   - drivers de placa de rede (a instalacao pelo boot nao usa internet) e de armazenamento de servidor (Fibre Channel,
+#     iSCSI, InfiniBand, fita). Os de SSD, HD, NVMe, RAID de PC, USB, teclado, mouse e de disco das maquinas virtuais ficam
+#   - fontes chinesas, japonesas e coreanas do boot
+Write-Host '  Instalador (boot.wim): tirando o que a tela de instalacao nao usa...' -ForegroundColor Cyan
+$bi = @(Get-WindowsImage -ImagePath $bw)
+$bix = @($bi | Where-Object { $_.ImageName -match 'Setup' } | ForEach-Object { $_.ImageIndex })
+$bix = if ($bix.Count) { $bix[-1] } else { $bi[-1].ImageIndex }
+$bwAntes = (Get-Item -LiteralPath $bw).Length
+$bmount = "$Work\bootmount"
+New-Item -ItemType Directory -Force -Path $bmount | Out-Null
+dism /Mount-Image /ImageFile:$bw /Index:$bix /MountDir:$bmount | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    dism /Unmount-Image /MountDir:$bmount /Discard | Out-Null
+    $avisos += 'o instalador (boot.wim) nao montou e ficou como estava (a ISO funciona igual, so fica uns 85 MB maior)'
+    Write-Host "  AVISO: $($avisos[-1])" -ForegroundColor Yellow
+} else {
+    $sxs = "$bmount\Windows\WinSxS"
+    $sxsFica = '^amd64_microsoft\.windows\.(common-controls|c\.\.-controls\.resources|gdiplus|isolationautomation|i\.\.utomation\.proxystub|systemcompatible)_|^amd64_microsoft-windows-(servicingstack|s\.\.(ck|-installers|ingstack|stack|cingstack|gstack|ngstack|llers|formers|ransformers|k-transformers)[-.])'
+    $sxsSai = @(Get-ChildItem -LiteralPath $sxs -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(amd64|x86|wow64|msil)_' -and $_.Name -notmatch $sxsFica })
+    $redes = '^(net(evbda|qevbda|bnad8|mlx5|mlx4eth63|1ix64|nvma|nvm64|40i68|xix64|l1c63x64|k57a|bvbda|bxnda|elx|myk64|e1e3e|e1g6032e|1ic64|qenda|t4x64|bc63a|bc64|ax88179_178a|ax88772|e1i63x64|ix64|ixn|ixb|i40ea|i40eb|ianw|iwm|ixs|e1q|e1r|e1c|e1d|e2f|rtwlane|rtwlane01|rtwlanu|rwifi|athw8x|athwnx|wtw|wew|wlv64)|rt640x64|rtux64w10|msux64w10|b57nd60a|bnxtnd|mwlu97w8x64|ipoib6x|mlx4_bus|cht4vx64|cht4sx64|wnetvsc|bfad|bfadfcoe|ql2300|ql40xx2i|qlfcoei|qeois|qefcoe|bxois|bxfcoe|elxstor|elxfcoe|mchgr|1394)\.inf_amd64_[0-9a-f]{16}$'
+    $pacotes = @(Get-ChildItem -LiteralPath "$bmount\Windows\System32\DriverStore\FileRepository" -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $redes })
+    # os .sys desses pacotes tambem ficam em System32\drivers (nenhum outro pacote do instalador usa esses nomes)
+    $sysRede = @($pacotes | ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Recurse -Force -File -Filter '*.sys' -ErrorAction SilentlyContinue } | ForEach-Object { $_.Name } | Sort-Object -Unique)
+    $bItens = @(@($pacotes | ForEach-Object { $_.FullName }) +
+        @($sysRede | ForEach-Object { "$bmount\Windows\System32\drivers\$_" }) +
+        @('Windows\Speech', 'Windows\Speech_OneCore', 'Windows\System32\Speech', 'Windows\System32\Speech_OneCore', 'Windows\SysWOW64\Speech' | ForEach-Object { "$bmount\$_" }) +
+        @(Get-ChildItem -LiteralPath "$bmount\Windows\Boot\Fonts" -File -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^(chs|cht|jpn|kor|malgunn?|meiryon?|msjhn?|msyhn?)_boot\.ttf$' } | ForEach-Object { $_.FullName }) |
+        Where-Object { Test-Path -LiteralPath $_ })
+    if (-not ($sxsSai.Count + $bItens.Count)) {
+        dism /Unmount-Image /MountDir:$bmount /Discard | Out-Null
+        Write-Host '  Instalador (boot.wim): ja estava sem esses arquivos' -ForegroundColor DarkGray
+    } else {
+        if ($sxsSai.Count) {
+            # sao milhares de pastas: o dono do WinSxS do instalador e trocado uma vez so, e nao uma vez por pasta
+            cmd /c "takeown /f `"$sxs`" /a /r /d $sim >nul 2>&1 & icacls `"$sxs`" /grant *S-1-5-32-544:F /t /c /q >nul 2>&1"
+            foreach ($d in $sxsSai) { Remove-Item -LiteralPath $d.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+        }
+        foreach ($p in $bItens) { Apagar $p }
+        $bSobrou = @($sxsSai | Where-Object { Test-Path -LiteralPath $_.FullName }).Count + @($bItens | Where-Object { Test-Path -LiteralPath $_ }).Count
+        dism /Unmount-Image /MountDir:$bmount /Commit | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            dism /Unmount-Image /MountDir:$bmount /Discard | Out-Null
+            $avisos += 'nao deu para salvar o instalador (boot.wim) mais leve: ficou como estava (a ISO funciona igual, so fica uns 85 MB maior)'
+            Write-Host "  AVISO: $($avisos[-1])" -ForegroundColor Yellow
+        } else {
+            # salvar so acrescenta no arquivo: exportar de novo e o que tira o espaco do que foi apagado
+            dism /Export-Image /SourceImageFile:$bw /SourceIndex:$bix /DestinationImageFile:"$src\sources\boot-novo.wim" /Compress:max /Bootable | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+                Remove-Item -LiteralPath $bw -Force; Rename-Item "$src\sources\boot-novo.wim" 'boot.wim'
+                Write-Host ('  Instalador (boot.wim): {0:N0} MB a menos' -f (($bwAntes - (Get-Item -LiteralPath $bw).Length) / 1MB)) -ForegroundColor Green
+            } else {
+                Remove-Item "$src\sources\boot-novo.wim" -Force -ErrorAction SilentlyContinue
+                $avisos += 'o instalador (boot.wim) ficou com os cortes, mas nao encolheu (a ISO funciona igual, so fica uns 85 MB maior)'
+                Write-Host "  AVISO: $($avisos[-1])" -ForegroundColor Yellow
+            }
+            if ($bSobrou) { Write-Host "  (o Windows nao deixou apagar $bSobrou item(ns) do instalador; o resto saiu)" -ForegroundColor DarkGray }
+        }
+    }
+}
+# so apaga a pasta vazia: se o boot.wim ainda estivesse montado nela, apagar mexeria nele
+if (-not (Test-Path -LiteralPath "$bmount\Windows")) { Remove-Item -LiteralPath $bmount -Recurse -Force -ErrorAction SilentlyContinue }
 
 # Fontes chinesas, japonesas e coreanas da tela de boot: o boot desta ISO e em ingles e nao usa nenhuma delas. Ficam as
 # que o boot em ingles usa (wgl4, segmono, segoe_sl e segoen_sl). O Windows instalado nao usa estas pastas. Sao uns 13 MB:

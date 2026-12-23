@@ -1,11 +1,12 @@
 FIVEM OS - O QUE O CORRIGIR-ISO COLOCA NA ISO
 ==============================================
 
-Como usar: deixe a sua "Fivem OS v1.1.iso" (ou a v1) nesta pasta (ou em Downloads) e de dois
-cliques no Corrigir-ISO.bat. Ele gera a "Fivem OS v2.iso" ao lado dela (com a v2 ja la, a v3, e assim
-por diante; item 71). Se achar mais de uma Fivem OS, usa a de versao mais baixa (da o mesmo
-resultado, e uma ISO nova com problema nao vira base). Sem nenhuma Fivem OS, ele usa como antes a
-fivem-final-nova-N.iso de menor numero, a partir da -3, e gera a fivem-final-nova seguinte.
+Como usar: deixe a sua "Fivem OS v1.iso" (ou a v1.1, ou a v2) nesta pasta (ou em Downloads) e de
+dois cliques no Corrigir-ISO.bat. Ele gera a proxima versao inteira ao lado dela: com a v2 ja la, a
+"Fivem OS v3.iso" (com a v3 ja la, a v4, e assim por diante; item 71). Se achar mais de uma Fivem
+OS, usa a de versao mais baixa (da o mesmo resultado, e uma ISO nova com problema nao vira base).
+Sem nenhuma Fivem OS, ele usa como antes a fivem-final-nova-N.iso de menor numero, a partir da -3,
+e gera a fivem-final-nova seguinte.
 Nenhuma ISO e apagada nem alterada. O que ja foi feito na ISO usada nao e repetido, e o que mudou
 depois dela entra do mesmo jeito.
 A pasta FiveMExtras, o setup.ps1 e o rockstar-fivem.ps1 precisam ficar junto.
@@ -62,8 +63,9 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
      ou xinput1_3.dll), instale o "DirectX End-User Runtime" do site da Microsoft.
    - SEM o MRT (voce pediu, item 25)
    - SEM as fontes chinesas, japonesas e coreanas da tela de boot do pendrive (item 49)
-   Os recursos opcionais ficam de fora: eles quebravam a instalacao (item 25). WebView2, cache do
-   .NET e boot.wim mais enxuto tambem ficam de fora (ver "O QUE FICOU DE FORA").
+   Os recursos opcionais ficam de fora: eles quebravam a instalacao (item 25). O WebView2 tambem
+   fica de fora (ver "O QUE FICOU DE FORA"). O cache do .NET (menos o que o PowerShell usa) e o
+   boot.wim mais enxuto entraram depois, com cortes de arquivo (itens 77 e 78).
    1,5 GB nao da com seguranca. A -4 ficou com 2,26 GB; a -5 deve ficar com uns 2,15 GB (sem o
    K-Lite, item 29, e sem o Spotify Lite dentro dela, item 30). E estimativa: confira no Explorador.
 13) Limpeza automatica toda vez que o PC liga: temporarios do Windows e dos usuarios,
@@ -127,9 +129,10 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
      sozinho no final, ele e fechado.
    - No log (C:\Windows\FiveMExtras-log.txt) aparece uma linha de cada: "pronto" ou "AVISO".
 29) K-Lite Codec Pack (Media Player Classic) NAO vem mais (voce pediu): ele nao muda atraso nem
-   fluidez do Windows, so toca video. A ISO fica uns 38 MB menor. Video e musica (mp4, mp3, mkv,
-   wmv, wav, avi, wma, m4a, mov) abrem direto no Windows Media Player. Alguns formatos, como
-   HEVC e webm, nao tocam nele. Se precisar, baixe o K-Lite pelo Chrome.
+   fluidez do Windows, so toca video. A ISO fica uns 38 MB menor. Corrigido depois da v2: esta
+   FiveM OS nao tem o Windows Media Player (conferido na v2), entao video e musica (mp4, mp3, mkv,
+   wav...) ficam sem programa para abrir. Se precisar, baixe um player pelo Chrome (o K-Lite, por
+   exemplo).
 30) Spotify Lite NAO vem mais dentro da ISO (89 MB a menos, voce escolheu). O setup.ps1 baixa ele no
    primeiro login, do link dos criadores (github.com/TeamAntiLag/SpotifyLite, versao v1.0.0), e
    instala sem janela (item 45). O arquivo baixado e conferido (SHA-256): so instala se for o mesmo
@@ -502,7 +505,8 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
 71) Nome da ISO (voce pediu): a base continua sendo a Fivem OS de versao mais baixa que ele achar (a
    sua "Fivem OS v1.1.iso", ou a v1), e agora sai a proxima versao inteira: a "Fivem OS v2.iso" (com a
    v2 ja la, a v3, e assim por diante). A v2 sai com tudo o que ja estava na v1.1 mais os itens 72
-   a 75.
+   a 76. Com a v1 e a v2 na pasta, este zip gera a "Fivem OS v3.iso" (partindo da v1), com os itens
+   77 e 78 a mais.
 72) Tela final de 5 segundos (voce pediu; antes 15). Se a janela dela nao abrir, o aviso de reserva
    do Windows tambem reinicia em 5 segundos.
 73) Chrome tenta de novo se faltar internet (voce pediu): se o Chrome nao instalar no primeiro boot
@@ -520,9 +524,10 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
      e letra asiatica (um nick em japones, por exemplo) continua aparecendo. So nao da mais para
      DIGITAR em japones, coreano ou chines;
    - pesos extras das fontes asiaticas (185 MB): negrito, fina e as "ExtB" (ideogramas chineses
-     raros). Fica a versao normal de cada uma (YaHei, JhengHei, Malgun, SimSun, MS Gothic e Yu Gothic
-     UI), que e a que o Windows usa para mostrar letra de outra lingua. Negrito asiatico fica um pouco
-     diferente (o Windows engrossa a normal). O cache delas (StaticCache.dat) o Windows refaz sozinho;
+     raros). Fica a versao normal de cada uma (YaHei, JhengHei, Malgun, SimSun e Yu Gothic UI; a MS
+     Gothic saiu depois, item 77), que e a que o Windows usa para mostrar letra de outra lingua.
+     Negrito asiatico fica um pouco diferente (o Windows engrossa a normal). O cache delas
+     (StaticCache.dat) o Windows refaz sozinho;
    - Migration (migwiz, 45 MB): so serve para atualizar um Windows antigo por cima;
    - restos do Defender (90 MB): ele ja estava desligado (servicos e politicas, item 10). Ficam as
      tarefas dele no Agendador, que so deixam de rodar;
@@ -556,14 +561,68 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
    nao usam o .NET 3.5; so alguns programas e jogos bem antigos pedem ele.
    Somando os itens 74 e 75, a ISO deve cair de uns 2,18 GB para perto de 1,65 GB (estimativa: os 640
    MB de dentro do Windows sao comprimidos no install.esd e viram uns 250 a 300 MB).
+76) FSO ligado no FiveM e no GTA V (voce pediu): a cada login, o ajustes-fps.ps1 da ISO desligava as
+   "otimizacoes de tela inteira" (FSO) do FiveM.exe, do GTAProcess do FiveM e do GTA5.exe (Steam,
+   Rockstar e Epic). Assim o jogo pegava a tela cheia exclusiva, e o Alt+Tab para o Windows demorava
+   (a tela fica preta um instante). Agora eles ficam como no Windows original: o Alt+Tab e na hora, e
+   FPS e input lag ficam praticamente iguais. A preferencia de GPU "Alto desempenho" deles continua.
+   Quem quiser o FSO desligado num jogo pode marcar "Disable fullscreen optimizations" nas
+   Propriedades do .exe (aba Compatibility): o script nao mexe mais nisso. Num Windows ja instalado
+   com uma ISO antiga, continua desligado ate instalar a v2, porque o script de login de la coloca de
+   volta. No Corrigir-ISO aparece "ajustes-fps.ps1: FiveM e GTA V com o FSO ligado".
+77) Mais cortes no estilo da GGOS (voce pediu, depois da v2; uns 135 MB a menos na ISO). Sai do
+   Windows instalado:
+   - o instalador do OneDrive (27 MB): o OneDrive ja era bloqueado (R.reg) e nunca instalava;
+   - os papeis de parede e as fotos da tela de bloqueio (pasta Windows\Web, 16 MB): o fundo da area
+     de trabalho ja e preto. A tela de bloqueio e a de login ficam sem a foto do Windows, e o
+     Settings > Background fica sem as fotos prontas (uma foto sua continua funcionando);
+   - o corretor ortografico do Windows (12 MB). So tinha o do ingles: palavra inglesa errada deixa
+     de ganhar o sublinhado vermelho onde quem corrige e o Windows, e o teclado virtual (de tela
+     touch) para de sugerir palavras. Corretor de portugues o Windows desta ISO nunca teve; o do
+     Chrome e dele mesmo e continua igual;
+   - as fontes chinesas, japonesas e coreanas da tela de boot do Windows instalado (6 MB);
+   - 8 apps do sistema sem uso (5 MB): Seguranca do Windows (o Defender ja tinha saido),
+     ferramentas de desenvolvedor do Edge (o Edge ja tinha saido), Controle ocular, Fazer um Teste,
+     Chamadas do celular, boas-vindas do Narrador (o Narrador fica), Pessoas e o modo quiosque
+     (Acesso atribuido);
+   - os sons de alarme e de toque de chamada (5 MB): eram do app Alarmes, que ja nao existe. Os
+     outros sons do Windows ficam;
+   - a fonte MS Gothic (japones antigo, 3 MB): letra japonesa continua aparecendo;
+   - o cache do .NET (NativeImages, uns 60 MB), menos a parte que o PowerShell usa: fica tudo o
+     que os scripts da FiveM OS carregam (medido no seu PC), entao o primeiro boot e as tarefas
+     abrem rapido igual. Um programa .NET que usava uma parte que saiu abre um pouco mais devagar (o
+     Windows compila na hora, a cada vez que ele abre). Com o FiveM, o GTA, a Steam, o Discord, o
+     Chrome e o Spotify abertos no seu PC, so o PowerShell usava o .NET.
+   Igual ao item 74: sai so arquivo solto, sem remover pacote nem recurso pelo DISM, entao nao deve
+   dar o "corrupted installation file". A GGOS vem sem todos eles. FPS e input lag: nao mudam, e so
+   espaco. No Corrigir-ISO, a linha "Cortes estilo GGOS: N MB a menos" agora soma estes tambem.
+78) Instalador mais leve (voce pediu; uns 85 MB a menos na ISO): e o boot.wim, a tela de instalacao
+   que abre pelo pendrive, Ventoy ou VM. Nada muda no Windows instalado, que vem do install.esd.
+   Sai do boot.wim:
+   - as copias antigas do WinSxS (as diferencas das atualizacoes) e o servicing de 32 bits (58 MB):
+     ficam o servicing de 64 bits, os controles comuns do Windows, o GDI+ e os manifestos;
+   - a voz do Narrador da tela de instalacao (11 MB): o Narrador (Ctrl+Win+Enter) fica mudo so ali;
+   - drivers de placa de rede e de armazenamento de servidor (10 MB; Fibre Channel, iSCSI,
+     InfiniBand e fita): a instalacao pelo boot nao usa internet. Os de SSD, HD, NVMe, RAID de PC,
+     USB, teclado, mouse e os de disco das maquinas virtuais ficam. No Windows instalado continuam
+     todos os drivers (o da sua placa de rede tambem);
+   - as fontes chinesas, japonesas e coreanas do boot (6 MB).
+   Conferido antes (lendo a copia da v2 e testando o codigo numa copia de mentira): nenhum desses
+   drivers e "critico" (se faltar um, o Windows so anota no log e continua), nenhum .sys apagado e
+   usado por um driver que fica, e o codigo apaga so o que esta na lista. A GGOS vem sem tudo isso:
+   o boot.wim dela tem 224 MB (o da v2, 418 MB). No Corrigir-ISO aparece "Instalador (boot.wim): N
+   MB a menos". Se o Windows nao deixar salvar, aparece um AVISO e o boot.wim fica como estava (a
+   ISO funciona igual, so fica maior).
+   Somando os itens 77 e 78, a ISO deve cair de 1,71 GB para perto de 1,5 GB (estimativa: confira
+   no Explorador).
 
 
 O QUE ENTROU (Renan Filg v10.5.6 + GGOS 0.9.4 + Memory.7z)
 ------------------------------------------------------------
 Renan v10.5.6
   - Sem hibernacao (o plano RenanFilg saiu: nunca ficava ativo, item 55)
-  - Programas padrao: Chrome (internet), Windows Media Player (video e musica, no lugar do MPC-HC,
-    que saiu com o K-Lite no item 29), 7-Zip (zip/rar)
+  - Programas padrao: Chrome (internet) e 7-Zip (zip/rar). Video e musica ficam sem programa: esta
+    FiveM OS nao tem o Windows Media Player, e o MPC-HC saiu com o K-Lite (item 29)
   - BCDEdit: dynamic tick off, menu de boot classico (F8), Last Known Good e timeout 7 (hypervisor
     off fica no tweaks.ps1 da ISO)
   - R.reg (privacidade, Game Bar off, notificacoes off, barra de tarefas, Explorer, Steam etc.),
@@ -654,14 +713,17 @@ O QUE FICOU DE FORA (e por que)
   trabalha mais (o Nagle entrou depois, item 66).
 - MSI mode na placa de rede (item 48).
 - Mais cortes de tamanho: recursos opcionais (quebravam a instalacao, item 25), WebView2 (alguns
-  programas precisam dele), cache do .NET (NativeImages, uns 380 MB: sem ele o PowerShell e os
-  programas .NET abrem bem mais devagar, e as tarefas da FiveM OS rodam PowerShell em todo boot) e
-  boot.wim mais enxuto (a limpeza do WinSxS dele mexe no proprio instalador). Os cortes de arquivo da
-  GGOS e a pasta sources entraram nos itens 74 e 75.
+  programas precisam dele), o cache do .NET que o PowerShell usa (NativeImages: sem ele o
+  PowerShell abre bem mais devagar, e as tarefas da FiveM OS rodam PowerShell em todo boot; o resto
+  do cache saiu no item 77) e a limpeza do WinSxS do boot.wim pelo DISM (mexe no proprio
+  instalador; os cortes de arquivo dele entraram no item 78). Os cortes de arquivo da GGOS e a pasta
+  sources entraram nos itens 74, 75, 77 e 78.
 - Da GGOS, ficou de fora: as vozes do Windows (uns 40 MB: o /tts do Discord e a voz do Chrome
-  ficariam mudos), os sons do Windows e os papeis de parede/tela de bloqueio (pequenos), o WMI (o
-  FiveM usa para identificar o PC), o AllJoyn (o "Adicionar dispositivo" do Bluetooth carrega ele)
-  e os drivers de servidor, RAID e Hyper-V (pequenos, e alguns PCs usam RAID).
+  ficariam mudos; so a voz do Narrador do instalador saiu, item 78), os outros sons do Windows
+  (pequenos; os de alarme e de toque sairam no item 77), o WMI (o FiveM usa para identificar o PC),
+  o AllJoyn (o "Adicionar dispositivo" do Bluetooth carrega ele) e, no Windows instalado, os
+  drivers de servidor, RAID e Hyper-V (pequenos, e alguns PCs usam RAID; no instalador, os de rede
+  e de servidor sairam no item 78).
 - Windows todo em portugues: o pacote de idioma desta versao e o de 2020 (19041). Para ficar
   completo, a atualizacao de 2023 que a ISO tem (19045.3803) teria que ser aplicada de novo depois
   dele, e a nossa imagem enxuta nao aceita isso. Varias telas e o Recorte e Esboco (print) ficariam
