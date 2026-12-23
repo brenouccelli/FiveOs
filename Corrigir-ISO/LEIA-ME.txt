@@ -1,0 +1,699 @@
+FIVEM OS - O QUE O CORRIGIR-ISO COLOCA NA ISO
+==============================================
+
+Como usar: deixe a sua "Fivem OS v1.1.iso" (ou a v1) nesta pasta (ou em Downloads) e de dois
+cliques no Corrigir-ISO.bat. Ele gera a "Fivem OS v2.iso" ao lado dela (com a v2 ja la, a v3, e assim
+por diante; item 71). Se achar mais de uma Fivem OS, usa a de versao mais baixa (da o mesmo
+resultado, e uma ISO nova com problema nao vira base). Sem nenhuma Fivem OS, ele usa como antes a
+fivem-final-nova-N.iso de menor numero, a partir da -3, e gera a fivem-final-nova seguinte.
+Nenhuma ISO e apagada nem alterada. O que ja foi feito na ISO usada nao e repetido, e o que mudou
+depois dela entra do mesmo jeito.
+A pasta FiveMExtras, o setup.ps1 e o rockstar-fivem.ps1 precisam ficar junto.
+Na primeira vez ele baixa e instala o "Deployment Tools" do Windows ADK direto do site da Microsoft
+(precisa de internet; nao usa o winget, que o Windows otimizado nao tem). O ADK fica so neste PC para
+gerar a ISO, nada dele vai para a ISO. Depois pode desinstalar em Configuracoes > Aplicativos.
+Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
+
+1) Menu Iniciar sem delay e pesquisa funcionando     (igual ao Patch-FiveM-OS que funcionou)
+2) Print (Win+Shift+S) copiando                        (igual ao Patch-FiveM-OS que funcionou)
+3) Cores: azul padrao, as 2 caixinhas desmarcadas     (igual a foto)
+4) Primeiro login: UMA janela so, com uma barra de 0 a 100% (item 36). O FiveMExtras roda dentro
+   dela, escondido, depois dos ajustes da ISO. Log: C:\Windows\FiveMExtras-log.txt
+5) Barra de tarefas sem o botao "Reunir agora" e sem o botao/caixa de pesquisa
+   (a pesquisa continua: abra o Iniciar e digite)
+6) Papel de parede: cor solida preta
+7) Apps em segundo plano: chave geral DESLIGADA (voce pediu). Nenhum app roda em segundo plano,
+   nem os que voce instalar depois. A pesquisa do Iniciar tem uma chave propria no registro, que
+   fica ligada para ela continuar funcionando. Camera no padrao do Windows (item 58).
+   Na VM, confira se a pesquisa do Iniciar e o Win+Shift+S continuam funcionando. Se algum parar,
+   me avise: ai a chave geral volta a ficar ligada, com os apps desligados um por um.
+8) Programas: cada um e instalado UMA vez so:
+   - Visual C++ 2015-2022: SetupComplete da ISO (antes do primeiro login)
+   - 7-Zip, Chrome, Steam, Discord e Rockstar Games Launcher: FiveMExtras (dentro da janela da
+     barra). Chrome, Steam, Discord e Rockstar sao baixados: precisa de internet no
+     primeiro login (a ISO nao aumenta). Detalhes no item 28. O K-Lite saiu (item 29).
+   - Spotify Lite e FiveM: setup.ps1, os dois baixados no primeiro login (o Spotify Lite
+     saiu de dentro da ISO, item 30, e instala sem janela, item 45). O FiveM termina de baixar
+     na primeira vez que abrir.
+   - Ninite: fora (o FiveMExtras ja instala tudo o que ele instalava)
+9) Reinicio: um so, no final de tudo, depois da tela final (item 37). Nada e cortado no meio.
+10) CORTE PESADO (voce pediu):
+   - SEM Windows Update (nem atualizacao de driver; instale o driver da NVIDIA pelo site dela)
+   - SEM Microsoft Store e SEM os apps dela (Xbox, Fotos, Mapas, Clima, Skype, Office, etc.)
+     Fica so o Recorte e Esboco (print). Imagens abrem no Visualizador de Fotos classico.
+   - SEM Windows Defender / Seguranca do Windows / SmartScreen. O PC fica SEM antivirus:
+     cuidado com mod, cheat e programa baixado.
+   - SEM impressora e fax
+   - Desligados: telemetria, relatorio de erros, diagnostico, mapas, localizacao, Xbox Live,
+     area de trabalho remota, leitor biometrico/cartao, sensores
+   - Ficam LIGADOS: Bluetooth, Wi-Fi, controle de Xbox/PS, pesquisa do Iniciar, print, rede, som
+11) Power Throttling desligado (seu disable-powerthrottling.reg): o Windows nao freia
+   programas em segundo plano. Vale no PC e no notebook (antes o notebook religava: item 46).
+12) Compressao de memoria desligada (some o processo "Memory Compression").
+14) ISO menor (voce escolheu):
+   - SEM Recuperacao (WinRE): sem "Redefinir este PC"; se o Windows quebrar, formate pelo pendrive
+   - SEM Microsoft Edge e SEM Edge Update, por completo (item 32; o Chrome e o navegador)
+   - SEM drivers de impressora e modem (rede, Bluetooth, USB, video e som ficam). Eles so saem de
+     verdade a partir da v2 (item 74): antes o script tentava e o Windows nao deixava
+   - SEM copias antigas do WinSxS: nao da para desinstalar atualizacoes nem ligar recursos extras
+   - Imagem em .esd (compressao maxima) e boot.wim so com o instalador
+   - Pasta Essenciais so com o Visual C++ 2015-2022 (voce escolheu): sem o DirectX de 2010 e sem
+     os Visual C++ antigos (158 MB a menos). Se algum jogo pedir DirectX (ex.: falta d3dx9_43.dll
+     ou xinput1_3.dll), instale o "DirectX End-User Runtime" do site da Microsoft.
+   - SEM o MRT (voce pediu, item 25)
+   - SEM as fontes chinesas, japonesas e coreanas da tela de boot do pendrive (item 49)
+   Os recursos opcionais ficam de fora: eles quebravam a instalacao (item 25). WebView2, cache do
+   .NET e boot.wim mais enxuto tambem ficam de fora (ver "O QUE FICOU DE FORA").
+   1,5 GB nao da com seguranca. A -4 ficou com 2,26 GB; a -5 deve ficar com uns 2,15 GB (sem o
+   K-Lite, item 29, e sem o Spotify Lite dentro dela, item 30). E estimativa: confira no Explorador.
+13) Limpeza automatica toda vez que o PC liga: temporarios do Windows e dos usuarios,
+   relatorios de erro e despejos de travamento. NAO apaga cache de shader da NVIDIA
+   (apagar da engasgo), cache do FiveM, Steam nem Discord. Nao e para FPS: e para o disco nao
+   encher com o tempo. Ela tambem desliga de novo o Google Updater e o Google Platform Experience
+   Helper (itens 53 e 56). O limp.bat e o EmptyStandbyList sairam (item 51).
+15) Pasta Memory NAO e mais copiada para a area de trabalho (os ajustes dela ja entram
+   sozinhos pelo tweaks.ps1).
+16) Erro "acesso negado" no "Base Profile.nip": o ajustes-fps.ps1 nao copia, nao mexe e
+   nao importa mais o .nip no driver. Se quiser usar o seu .nip, importe voce mesmo pelo
+   NVIDIA Profile Inspector (os dois ficam em C:\Windows\Setup\Scripts\Nvidia).
+   MPO desligado e P0 State continuam (uma vez depois do driver, e de novo so se trocar a versao).
+17) tweaks.ps1 sem erro vermelho: alguns registros de log (NetCore, RadioMgr...) sao protegidos pelo
+   Windows e nao deixam desligar. Agora ele pula esses em silencio; os outros continuam desligados.
+18) Discord: tinha saido por dar erro na instalacao. Voltou no item 28.
+19) "Power mode" ja vem em "Best performance" (Settings > System > Power & sleep), na tomada e
+   na bateria. A chave dele no registro e protegida pelo Windows: o Corrigir-ISO grava como SYSTEM.
+   Se mesmo assim aparecer um AVISO amarelo, a ISO sai do mesmo jeito e o FiveMExtras liga o modo
+   no primeiro login, pelo mesmo caminho das Configuracoes.
+20) Plano de energia: o melhor e o promax, e ele ja fica selecionado sozinho (a tarefa
+   WindowsUltraLite-PlanoEnergia ativa ele em todo boot e em todo login).
+   Por que o promax: na tomada ele deixa o processador no maximo (minimo 100%, turbo agressivo,
+   sem estacionar nucleos), como o RenanFilg, e ainda desliga a economia de energia do USB e do
+   PCIe (menos atraso no mouse, no teclado e na placa de video). E so com ele o "Power mode"
+   funciona: com o RenanFilg o controle fica travado. O plano RenanFilg nao e mais instalado:
+   ele nunca ficava ativo (item 55).
+21) Chrome NAO vem mais fixado na barra de tarefas (fica so o Explorador).
+22) Sem o aviso "Security and Maintenance - Turn on Windows Security Center service". Ele aparecia
+   porque o Defender foi tirado e o servico dele fica desligado de proposito.
+23) Filter Keys ligado e de proposito (entrada.ps1 da ISO): a repeticao das teclas comeca em 200 ms
+   e repete a cada 10 ms (mais rapido que o limite do painel), com aceitacao e "bounce" em 0, para
+   nao somar atraso nem ignorar tecla. Nao e erro. Na -8 e na -9 ele vinha desligado sem querer
+   (item 46).
+24) Indexador da pesquisa (Windows Search) LIGADO de novo (voce pediu: desligado, a pesquisa do
+   Iniciar nao achava Discord, Steam, FiveM, Chrome, 7-Zip...). Fica no padrao do Windows:
+   automatico (atraso na inicializacao). Ele usa um pouco de RAM.
+25) SEM o MRT (removedor de virus do Windows Update), como voce pediu.
+   Os recursos opcionais VOLTARAM: Hyper-V, WSL, Sandbox, IIS, SMB1, PowerShell 2.0, Internet
+   Explorer, WordPad, Assistencia Rapida, Gravador de Passos, voz e Narrador, escrita a mao, Windows
+   Hello por rosto, definicoes do Defender, OpenSSH, Fax e Scanner, Imprimir em PDF e XPS.
+   Cortar eles deixava a imagem com remocoes pendentes, e a instalacao parava logo antes do primeiro
+   reinicio com "Setup cannot continue due to a corrupted installation file" (as duas -4 que deram
+   esse erro tinham esse corte, e a -3, que instala, nao tinha). Eles so ocupam espaco: nenhum roda
+   sozinho, entao nao mudam FPS nem atraso.
+26) Efeitos visuais (Sistema > Configuracoes avancadas do sistema > Desempenho) iguais a sua foto:
+   Personalizado, so "Show window contents while dragging" e "Smooth edges of screen fonts" ligados,
+   o resto desligado.
+27) Configuracoes > Privacidade: as paginas de "Windows permissions" (General, Speech, Inking &
+   typing, Diagnostics & feedback, Activity history) fecham o Configuracoes com o erro "stack-based
+   buffer". Ligar os servicos de dispositivos conectados (CDPSvc e CDPUserSvc) NAO resolveu (teste na
+   VM), entao eles voltaram a ficar desligados pelo ram.ps1 da ISO, igual a -3 (menos RAM). Partindo
+   da -4, as linhas do CDP que tinham sido comentadas no ram.ps1 dela voltam como eram.
+   A causa ainda nao foi achada. Com o CFG ligado (teste da -9 e da -10) continuou igual, e voce
+   disse que pode ficar assim.
+28) Discord e Rockstar Games Launcher voltam a instalar sozinhos (voce pediu, para testar na VM).
+   Os dois sao baixados no primeiro login, como o Chrome e a Steam: a ISO nao aumenta.
+   - Discord: a instalacao mudou depois dos testes na VM (itens 31 e 33). Ele nao abre com o Windows.
+   - Rockstar Games Launcher: agora com o modo silencioso oficial da Rockstar (/s /f); antes era /S.
+     Se o instalador passar de 10 minutos, ele e fechado e o resto continua. Se o launcher abrir
+     sozinho no final, ele e fechado.
+   - No log (C:\Windows\FiveMExtras-log.txt) aparece uma linha de cada: "pronto" ou "AVISO".
+29) K-Lite Codec Pack (Media Player Classic) NAO vem mais (voce pediu): ele nao muda atraso nem
+   fluidez do Windows, so toca video. A ISO fica uns 38 MB menor. Video e musica (mp4, mp3, mkv,
+   wmv, wav, avi, wma, m4a, mov) abrem direto no Windows Media Player. Alguns formatos, como
+   HEVC e webm, nao tocam nele. Se precisar, baixe o K-Lite pelo Chrome.
+30) Spotify Lite NAO vem mais dentro da ISO (89 MB a menos, voce escolheu). O setup.ps1 baixa ele no
+   primeiro login, do link dos criadores (github.com/TeamAntiLag/SpotifyLite, versao v1.0.0), e
+   instala sem janela (item 45). O arquivo baixado e conferido (SHA-256): so instala se for o mesmo
+   que vinha na ISO. Precisa de internet no primeiro login. Se nao baixar, a instalacao segue sem ele
+   e o aviso fica em C:\Windows\Setup\Scripts\setup-log.txt. Ai e so baixar em teamantilag.com/downloads.
+31) Discord: na VM ele dava "A fatal Javascript error occured (InconsistentInstallerState) Attempt to
+   install host that is currently running" ao abrir. A causa e o modo silencioso do instalador (-s):
+   ele copia os arquivos mas nao registra o Discord no installer.db. Copiar esse arquivo (o jeito do
+   Chocolatey, que estava no item 28) nao resolveu. Agora o instalador roda no modo normal, como
+   usuario comum (sem admin): ele instala e abre o Discord, o Discord termina a primeira execucao
+   sozinho, e o script fecha ele no final. No log aparece "Discord: pronto" ou "AVISO".
+   Na -6 ele abria em tela cheia e o script ficava esperando: corrigido no item 33.
+32) Microsoft Edge e Microsoft Edge Update fora POR COMPLETO (voce pediu): saem da lista de Apps,
+   e tambem as pastas deles, os atalhos, os servicos, as tarefas de atualizacao e o que eles deixam no
+   registro. Links, .htm e PDF abrem no Chrome. O WebView2 fica: ele nao e o navegador, e alguns
+   programas precisam dele para abrir.
+33) Discord (na -6 ele abria em tela cheia, depois pedia o "Discord System Helper" num aviso de
+   administrador, e o script ficava parado em "Baixando..." ate voce fechar o Discord pela bandeja):
+   - as janelas do instalador e do Discord sao minimizadas assim que aparecem;
+   - o aviso de administrador do Discord e recusado sozinho. Para o script conseguir recusar, so
+     enquanto o Discord instala o aviso de administrador aparece na tela normal, sem escurecer a
+     tela; depois volta como era (se o PC desligar no meio, volta sozinho no proximo login);
+   - o Discord e fechado sozinho 5 segundos depois de terminar a primeira execucao (a espera mudou
+     no item 38; era 10 segundos ate o item 69). Depois segue para a Rockstar.
+   - Se depois, ao abrir o Discord, ele pedir o "System Helper" de novo, e so clicar em "No": ele so
+     serve para atalhos do Discord funcionarem dentro de jogos abertos como administrador.
+   No log: "Discord: pronto (..., avisos de administrador recusados: N)" ou "AVISO".
+34) Windows Backup e Settings no Menu Iniciar: ficam la, como no Windows normal (voce decidiu depois
+   da -11). A marca no banco de apps da imagem (o jeito da -7 e da -8) nao funcionou e saiu do
+   Corrigir-ISO; o jeito da -9 a -11 tambem nao funcionou e saiu do setup.ps1 (item 43).
+35) Explorador de Arquivos: Documentos e Videos no Acesso rapido ficam no padrao do Windows (voce
+   escolheu, depois de testar a -8). A tentativa de tirar os dois saiu: item 40.
+36) Primeiro login numa janela so (voce pediu): antes eram duas ao mesmo tempo (o setup.ps1 da ISO e
+   o FiveMExtras). Agora o setup.ps1 da ISO e trocado pelo setup.ps1 deste zip. A janela mostra so a
+   barra de 0 a 100%, o passo atual e o tempo. O trabalho roda escondido, uma coisa depois da outra:
+   os ajustes da ISO (os mesmos de antes), o FiveMExtras (programas, registro, limpeza, MSI mode) e
+   o Remote Desktop Connection fora (itens 39 e 42).
+   Nao desligue o PC: o tempo depende da internet (sao varios downloads). Clicar dentro da janela nao
+   pausa nada. Se parar antes do fim, a janela avisa; no proximo login ele recomeca sozinho (tarefa
+   WindowsUltraLite-Retomar).
+   Logs: C:\Windows\Setup\Scripts\setup-log.txt (ajustes da ISO) e C:\Windows\FiveMExtras-log.txt.
+37) Tela final (voce pediu): no lugar do aviso "You're about to be signed out", aparece
+   "Aproveite Seu ABUTRE By Claude Brenkz Ousado & QTA", com "FiveM OS: instalacao finalizada. O PC
+   vai reiniciar." embaixo. Em 5 segundos (eram 15, item 72) o PC reinicia sozinho (reinicio
+   completo, nao e so sair da conta). O botao Close so fecha o aviso: o reinicio vem do mesmo jeito.
+38) Discord: na -7 ele nem instalou (nao aparecia em Apps & features). O script fechava tudo 10
+   segundos depois de a primeira execucao comecar, e o instalador, que ainda estava criando os atalhos
+   e a entrada em Apps & features, era fechado junto. Agora sao duas etapas:
+   - instalacao: espera o instalador terminar sozinho (nunca fecha antes de 10 minutos);
+   - primeira execucao: com o Discord ja em Apps & features, espera ela terminar (no maximo 4 minutos)
+     e fecha o Discord 5 segundos depois (eram 10 ate o item 69).
+   Tambem corrigido: uma tentativa de download que falhava estragava o caminho do arquivo baixado nas
+   tentativas seguintes (Chrome, Steam, Discord e Rockstar).
+   No log: "Discord: pronto (..., aparece em Apps & features, ...)" ou "AVISO".
+39) Remote Desktop Connection fora (voce pediu). Ele NAO e de celular: e o programa do Windows para
+   controlar OUTRO PC pela rede (Area de Trabalho Remota, mstsc.exe). Sai pelo desinstalador do proprio
+   Windows (o mesmo do botao Uninstall em Apps & features), perto do fim do primeiro login. O aviso
+   "reinicie para terminar" dele e fechado sozinho, porque o PC ja reinicia no final. O aviso
+   "Restrictions" e o Chrome abrindo sozinho (na -8 nesse passo, na -10 antes dele): item 47.
+40) Acesso rapido: na -7 e na -8 Documentos e Videos continuaram la. Voce escolheu deixar no padrao do
+   Windows, entao a tentativa saiu por completo (o acesso-rapido.ps1 nao vem mais e nada mexe no
+   Acesso rapido).
+41) Opcionais da -8:
+   - Windows Backup e Settings no Iniciar: ficam como estao (itens 34 e 43).
+   - Task Manager fechando com erro: o teste do CFG (item 44) nao resolveu, e voce disse que pode
+     ficar assim.
+42) Aviso "Restrictions" ("This operation has been cancelled due to restrictions in effect on this
+   computer") e Chrome abrindo sozinho. Na -8 os dois apareceram em 97%, no passo do Remote Desktop
+   Connection, e eu achei que vinham do desinstalador dele. Na -10 apareceram em 63%, na primeira
+   execucao do Discord, entao a causa nao era essa (ou nao era so essa). Agora quem cuida deles e o
+   vigia do item 47, durante a instalacao inteira.
+   O desinstalador do Remote Desktop Connection continua rodando como SYSTEM, numa sessao do Windows
+   que nao aparece na tela; se assim ele nao sair de Apps & features, roda do jeito da -8 (na sua
+   sessao).
+   No log (setup-log.txt): "Remote Desktop Connection: desinstalado (como SYSTEM, fora da sua tela; ...)"
+   ou um AVISO.
+43) Windows Backup e Settings no Iniciar: a tentativa de tirar os dois da lista de apps (marcar
+   AppListEntry="none" no AppxManifest.xml de cada um, no fim do primeiro login, da -9 a -11) nao
+   funcionou: na sua foto da -11 os dois continuam la. Voce pediu para tirar isso do script e deixar
+   assim: o passo saiu do setup.ps1 e nada mais mexe neles. Os dois ficam como no Windows normal.
+44) Teste do CFG (Control Flow Guard): na -9 e na -10 o CFG ficou no padrao do Windows (ligado) e o
+   Task Manager continuou fechando com erro, entao a causa nao era o CFG. Voce pediu os tweaks de
+   memoria de volta: o CFG esta desligado de novo (EnableCfg=0) no tweaks.ps1 da ISO e no memory.reg
+   do Memory.7z, igual a antes do teste. Partindo da -9 ou da -10, a linha do tweaks.ps1 volta a ser
+   a original (conferi aqui: o arquivo fica igual ao da -3, byte a byte). O Task Manager fechando com
+   erro fica assim (voce disse que nao tem problema).
+45) Spotify Lite instalando sozinho, sem janela (voce pediu; na -9 a barra parou em 14%, e na -11 a
+   janela de Next abria minimizada e a barra ficava esperando sem ninguem ver).
+   - Por que parava na -9: em 14% ele ainda estava BAIXANDO. O download antigo (o do proprio
+     PowerShell) nao mostra nada ate terminar e, se a conexao engasgar, fica varios minutos parado
+     sem dar sinal. E o instalador dele (InstallForge) nao tem modo silencioso: o /S era ignorado.
+   - Download agora: pelo curl.exe do Windows, e a barra mostra quanto ja veio ("Baixando o Spotify
+     Lite... 31 de 85 MB"). Se ficar abaixo de 50 KB/s por 1 minuto, ele desiste e tenta de novo
+     (3 tentativas; a ultima pelo download do PowerShell). Continua conferido pelo SHA-256.
+   - Instalacao: o instalador e um programa com os arquivos do Spotify Lite num pacote 7z dentro. O
+     script abre esse pacote com o 7-Zip e faz o mesmo que "Next em tudo": copia os arquivos para a
+     pasta padrao dele (%APPDATA%\Spotify), cria os atalhos na Area de Trabalho e no Iniciar (Team
+     AntiLag > Spotify Lite) e a entrada em Apps & features (o Uninstall funciona). Nenhuma janela,
+     nada para clicar. So o desinstalador dele fica de fora (ele precisa de um arquivo que so o
+     instalador grava); o Uninstall de Apps & features usa um proprio.
+   - Por que na -11 abria a janela: o pacote tem 5 arquivos marcadores vazios com "\" no nome (os
+     outros usam "/"). No meu teste (7-Zip do Linux) isso passava, mas o 7-Zip do Windows troca esse
+     "\" por outro caractere, o script nao conseguia ler o nome deles e caia no ultimo recurso (o
+     instalador normal). Agora esses marcadores sao pulados (nao servem para nada) e os nomes sao
+     lidos do jeito do Windows tambem. Testei imitando o 7-Zip do Windows: o script da -11 da o mesmo
+     erro, e o novo instala os 33 arquivos, iguais aos de dentro do instalador.
+   - Se mesmo assim der erro, a janela do instalador dele abre NA FRENTE de tudo (desminimizada e por
+     cima da janela da barra), e a barra mostra "Spotify Lite: clique em Next ate o fim na janela
+     dele (na frente)". Ele espera ate 10 minutos; depois fecha o instalador e o resto continua.
+   No log (setup-log.txt): "Spotify Lite: instalado sozinho em ... (33 arquivos, atalhos na Area de
+   Trabalho e no Iniciar)" ou um AVISO.
+46) Revisao dos tweaks (voce pediu): comparei de novo, linha por linha, os 4 pacotes (Renan Filg
+   v1.3.3, Renan Filg v10.5.6, GGOS 0.9.4 e Memory.7z) com o que a ISO e o FiveMExtras aplicam. Os
+   arquivos que voce mandou agora sao iguais aos de antes. Quase tudo ja entrava (ver "O QUE
+   ENTROU"). Mudou isto:
+   - Filter Keys LIGADO de novo (item 23). Desde a -8 o FiveMExtras roda depois dos ajustes da ISO,
+     e o R.reg do Renan desligava o que o entrada.ps1 tinha ligado. A linha saiu do R-fivem.reg.
+   - Power Throttling desligado tambem no notebook (item 11). O Renan v10 religava no notebook,
+     contra o seu disable-powerthrottling.reg. A linha saiu do extras.cmd.
+   - Saiu o "CacheIsPowerProtected" (Renan): ele diz ao Windows que o disco tem bateria, e o Windows
+     para de mandar o disco gravar o que esta no cache. Numa queda de energia ou desligando no botao,
+     arquivos e o proprio Windows podem corromper. Nao muda FPS nem input. O cache de escrita
+     continua ligado.
+   - Saiu o "Automatic Maintenance OFF" (R.reg do Renan): a manutencao so roda com o PC parado, e e
+     ela que faz o TRIM semanal do SSD (Otimizar unidades). Nao muda FPS nem input (o setup.ps1 da
+     ISO ja dizia que o TRIM fica).
+   - Renan v1.3.3 e uma versao antiga do mesmo script da v10.5.6 (que e a que entra). O que so a
+     v1.3.3 tem ficou de fora (ver "O QUE FICOU DE FORA").
+   Os conflitos que ja estavam decididos continuam iguais (Modo de Jogo ligado, efeitos visuais da
+   foto, promax). O CFG voltou a ficar desligado (item 44).
+47) Vigia da instalacao (voce pediu, depois da -10): do comeco do primeiro login ate o reinicio, o
+   setup.ps1 deixa um vigia rodando em segundo plano, olhando as janelas abertas 10 vezes por segundo:
+   - aviso "Restrictions": fecha na hora (o mesmo que clicar em OK), venha de onde vier;
+   - janela do Google Chrome que abrir sozinha: minimiza. Se ela voltar nos primeiros 10 segundos,
+     minimiza de novo; depois disso, se voce abrir, ela fica aberta.
+   Ele nao mexe em mais nada e para no reinicio. O que abre o Chrome e o aviso ainda nao foi
+   confirmado (na -10 foi durante a primeira execucao do Discord); o vigia funciona do mesmo jeito,
+   qualquer que seja a causa.
+   No log (setup-log.txt): "Vigia: avisos "Restrictions" fechados: N; janelas do Chrome minimizadas: N".
+48) MSI mode na placa de video (voce pediu menos atraso). A placa passa a avisar o processador por
+   mensagem (MSI), em vez da linha de interrupcao antiga, e cada aviso chega com menos atraso. So
+   liga se a propria placa disser que suporta e se ainda estiver desligado; nada mais muda.
+   - Roda em todo boot, escondido (tarefa "FiveM OS MSI", como SYSTEM), porque instalar ou atualizar
+     o driver de video pode desligar de novo. Vale a partir do boot seguinte: depois de instalar o
+     driver da NVIDIA, reinicie duas vezes.
+   - A placa de rede fica como o driver dela deixou: os drivers de rede novos ja usam MSI, e quando
+     nao usam pode ser porque o driver nao funciona com ele.
+   - Na VM a placa de video do VirtualBox provavelmente nao tem MSI: se la nada mudar, e normal.
+   - Para conferir no PC: Device Manager > Display adapters > a placa > Properties > Resources: com
+     o MSI ligado, o IRQ aparece com numero negativo.
+   Log: C:\Windows\FiveMApps\msi-log.txt (so aparece quando ele liga alguma coisa) e, no
+   FiveMExtras-log.txt, "MSI mode: tarefa "FiveM OS MSI" criada" ou um AVISO.
+49) ISO menor (voce pediu): sem as fontes chinesas, japonesas e coreanas da tela de boot do
+   pendrive. O boot desta ISO e em ingles e nao usa nenhuma delas (ficam as que ele usa), e o
+   Windows instalado nao usa essas pastas. Sao so uns 13 MB: as duas pastas de fontes do boot tem
+   os mesmos arquivos e a ISO ja guardava cada um uma vez so. O Corrigir-ISO mostra quanto saiu.
+   Era o ultimo corte seguro que sobrava: o resto quebra a instalacao, deixa o Windows mais lento ou
+   tira coisa que voce usa (ver "O QUE FICOU DE FORA").
+50) GTA 5 em prioridade alta (voce pediu; o FiveM voce disse que ja abre em alta): o GTA5.exe
+   (Legacy) e o GTA5_Enhanced.exe abrem sempre com a prioridade High, igual a escolher no Task
+   Manager, so que toda vez. Vale para o GTA 5 de qualquer pasta (Steam, Rockstar ou Epic). Ajuda
+   quando Discord, Chrome ou Spotify estao abertos junto. Se o audio do Discord picotar com o jogo
+   pesado, me avise.
+   No log (FiveMExtras-log.txt): "GTA 5: prioridade alta" ou um AVISO.
+51) Limp.bat e EmptyStandbyList: SAIRAM (voce pediu para tirar o que nao muda nada). Nenhum dos dois
+   muda FPS nem atraso: o EmptyStandbyList esvaziava a RAM "standby", que e cache de arquivos que o
+   Windows ja entrega para o jogo na hora que ele pede (e logo depois do boot ela esta quase vazia).
+   Do limp.bat so entravam caches e logs: apagar cache so faz sites e programas abrirem mais devagar
+   na primeira vez, e o Prefetch e o cache da Area de Trabalho Remota ja ficavam vazios nesta ISO.
+   A tarefa "FiveM OS Limpeza" (item 13) continua, com os temporarios e relatorios de erro de antes,
+   e agora roda tambem na bateria (notebook; antes ela so rodava na tomada).
+52) Steam, Discord, Spotify e Rockstar Games Launcher NAO abrem sozinhos com o Windows (voce pediu).
+   A tarefa "FiveM OS Inicializacao" confere a cada login (como SYSTEM, sem janela) e tambem roda uma
+   vez no fim da instalacao: tira a entrada deles da inicializacao (Run do usuario e do PC e atalho
+   na pasta Inicializar) e deixa eles como "Disabled" na aba Startup do Task Manager. Assim o Windows
+   nao abre nenhum deles nem se o app se colocar de volta (Steam, Discord e Spotify fazem isso quando a
+   opcao "abrir com o Windows" deles esta ligada). Eles continuam abrindo normal quando voce clica. Os
+   outros programas (Radmin VPN, por exemplo) nao sao mexidos.
+   Log: C:\Windows\FiveMApps\inicializacao-log.txt (so quando ele tira alguma coisa). Para um deles
+   voltar a abrir com o Windows, a tarefa "FiveM OS Inicializacao" tem que ser desligada.
+53) Google Updater desligado (voce pediu; igual a desmarcar no Autoruns): os servicos
+   GoogleUpdaterService e GoogleUpdaterInternalService ficam "Disabled" e a tarefa do Google Updater
+   desabilitada, no fim da instalacao e de novo em todo boot (instalar ou atualizar o Chrome liga tudo
+   de novo, com outro nome a cada versao). O Chrome para de se atualizar sozinho, e o "Sobre o Google
+   Chrome" nao consegue atualizar. Para atualizar: baixe e rode o instalador do Chrome de novo (no boot
+   seguinte o Updater e desligado de novo). O "Google Chrome Elevation Service" NAO e mexido: o Chrome
+   usa ele para abrir os cookies e as senhas salvas; sem ele, voce sai das contas dos sites.
+   No log (FiveMExtras-log.txt): "Google Updater: servico ... desativado" e "tarefa ... desabilitada".
+54) Nome da ISO (voce pediu): o Corrigir-ISO usa a sua "Fivem OS v1.iso" e gera a "Fivem OS v2.iso".
+   A v2 sai com tudo o que ja estava na v1 mais os itens 50 e 52 a 58 (o GTA 5 em alta entra
+   junto, porque voce ainda nao tinha usado aquele zip; o item 51 saiu).
+55) Revisao (voce pediu): saiu tudo o que eu sei que nao muda nada. Ficou so o que faz diferenca.
+   - Plano de energia RenanFilg (RenanFilg.pow), os 4 ajustes de processador dele e a "tela nunca
+     desliga" dele: o plano era ativado no primeiro login, mas o promax volta em todo boot e login
+     (item 20), entao ele nunca ficava ativo. O promax ja vem com a tela que nunca desliga. No
+     notebook, o plano "Equilibrado" que o Renan ativava tambem saiu (mesmo motivo).
+   - bcdedit "deletevalue useplatformclock" (extras.cmd e setup.ps1): apagava um valor que um
+     Windows recem-instalado nao tem.
+   - bcdedit "hypervisorlaunchtype off" do extras.cmd: o tweaks.ps1 da ISO ja faz o mesmo.
+   - Teredo "default": so deixava o Teredo no padrao, que ele ja esta (e o servico dele, o IP
+     Helper, ja vem desligado pelo ram.ps1 da ISO).
+   - Limpeza da pasta SoftwareDistribution\Download: sem Windows Update ela fica sempre vazia.
+   - R-fivem.reg: 4 valores na chave errada, que o Windows nunca le (HidePeopleBar,
+     DisableWindowsSpotlightOnSettings, DisableWindowsSpotlightWindowsWelcomeExperience e
+     TaskbarNoNotification); a politica de Widgets (Dsh), que so existe no Windows 11 (o "Noticias
+     e interesses" do 10 ja e desligado pelo EnableFeeds); a chave VisualEffects vazia; e valores
+     que ja sao o padrao do Windows: VirtualDesktopAltTabFilter=1 e, na prioridade de jogos
+     (Tasks\Games), Affinity, Background Only, Clock Rate e GPU Priority. Na prioridade de jogos
+     ficam os que mudam: Priority 6, Scheduling Category High e SFIO Priority High.
+   - memory.reg (Memory.7z): os valores que ja sao o padrao do Windows (ClearPageFileAtShutdown,
+     LargeSystemCache, NonPagedPool e PagedPool Quota/Size, SecondLevelDataCache, SessionPoolSize,
+     SessionViewSize, SystemPages, PhysicalAddressExtension e o DisableExternalDMAUnderLock do
+     BitLocker) e 3 na chave errada (DisablePagingExecutive fora do Memory Management, e
+     EnablePrefetcher e EnableSuperfetch fora do PrefetchParameters; os da chave certa ficam).
+   - extras.cmd: a linha que escondia o K-Lite da lista de programas (ele saiu no item 29; se voce
+     instalasse ele de novo, ela esconderia ele de Apps & features) e "segundo plano desligado"
+     para apps que nem existem nesta ISO (Fotos, Store, Xbox, Camera, Calculadora, People e Your
+     Phone; o Corrigir-ISO tira os apps da Store).
+   Ficou de proposito: as linhas repetidas que garantem o mesmo ajuste se um passo da ISO falhar
+   (hibernacao, efeitos visuais, Spectre/Meltdown...), e o que eu nao tenho certeza de que nao muda
+   nada (lodctr /r, BITS/cdfs/mssmbios/vdrvroot em manual, a lista de Visual C++ escondida).
+   O bcdedit "timeout 7" tambem ficou, como voce pediu: com um Windows so, o menu de boot nem
+   aparece (o PC liga direto), e o msconfig continua mostrando 7, igual a sua foto.
+56) Google Platform Experience Helper desmarcado (voce pediu): e o ajudante do Chrome que manda
+   notificacoes do Windows para voce usar mais o Chrome. O Chrome funciona normal sem ele. Sai do
+   Active Setup do mesmo jeito que o Autoruns faz quando voce desmarca (a entrada fica guardada em
+   "AutorunsDisabled"; marcar de novo no Autoruns volta ao normal). Feito no fim da instalacao e
+   conferido em todo boot pela tarefa "FiveM OS Limpeza", porque atualizar o Chrome pode colocar ele
+   de volta. No log (FiveMExtras-log.txt): "Google Platform Experience Helper: desmarcado (...)".
+57) QoS "Limit reservable bandwidth" habilitado em 0, igual a sua foto do gpedit (voce pediu). Vai
+   no registro e na Politica de Grupo local, entao o gpedit mostra "Enabled" com 0. Sinceramente:
+   a Microsoft explica que o Windows nao guarda 20% da internet (isso e mito). Esse limite so vale
+   para programa que reserva banda pelo QoS, e jogo e navegador nao fazem isso. Nao espere ganho de
+   ping nem de download; fica aplicado como voce pediu.
+   No log (FiveMExtras-log.txt): "QoS: politica local gravada (...)" ou um AVISO.
+58) Camera no padrao do Windows (voce liberou): sairam as linhas que deixavam a camera desligada
+   (no aparelho, para os apps e para os programas). Ela fica como o Windows vem: ligada.
+   O servico "Windows Camera Frame Server" continua desligado pelo Corrigir-ISO (lista de
+   servicos); alguns apps podem precisar dele para usar a webcam.
+59) Nome da ISO (voce pediu): agora a base e a sua "Fivem OS v2.iso", e sai a "Fivem OS v3.iso".
+   A v3 sai com tudo o que ja estava na v2 mais os itens 60 a 63.
+60) FTH (Fault Tolerant Heap) desligado (voce pediu; a GGOS e a LEET fazem igual). Quando um
+   programa fecha com erro varias vezes, o Windows passa a rodar ele com uma protecao de memoria mais
+   lenta, e isso fica valendo dali para frente. Desligado, um FiveM ou GTA que crashou umas vezes nao
+   fica mais pesado depois. E o jeito que a Microsoft ensina (FTH, Enabled=0).
+   No log (FiveMExtras-log.txt): "FTH: desligado" ou um AVISO.
+61) Ajudantes dos launchers em prioridade baixa (voce pediu; lista da GGOS): steamwebhelper (Steam),
+   SocialClubHelper (Rockstar), EpicWebHelper (Epic), OriginWebHelperService (EA/Origin),
+   UplayWebCore (Ubisoft), RiotClientUx e RiotClientUxRender (Riot) abrem sempre em "Abaixo do
+   normal", com o disco tambem em prioridade baixa. E a parte "site" de cada launcher (loja,
+   biblioteca, amigos). Com o jogo aberto, eles ficam atras do jogo quando os dois querem o
+   processador. Ganho pequeno, so quando eles estao gastando processador junto com o jogo.
+   Ficaram de fora: Discord, Spotify e Chrome (voz, musica e video), o Steam Overlay (GameOverlayUI,
+   ficaria lento justo quando voce abre ele no jogo) e o QtWebEngineProcess (nao e so de launcher).
+   No log: "Launchers: prioridade baixa" ou um AVISO.
+62) Dispositivos (voce pediu): o "System CMOS/real time clock" (relogio do sistema) agora tambem e
+   desativado no Gerenciador de Dispositivos, como a LEET faz. O HPET ("High precision event timer")
+   e o AMD PSP ja eram desativados desde o pacote do Renan/GGOS (no seu PC os dois estao
+   desativados, e o TPM continua funcionando). Sinceramente: nenhum dos tres muda FPS nem RAM. O
+   Windows le e acerta a hora direto no relogio da placa-mae, sem passar por esse dispositivo. Se a
+   hora do PC comecar a errar depois de desligar, ative ele de novo no Gerenciador de Dispositivos
+   (System devices).
+63) Mais servicos desligados (voce pediu o minimo de RAM):
+   - DPS, WdiServiceHost e WdiSystemHost (diagnostico): ja estavam na lista do Corrigir-ISO, mas a
+     chave deles no registro nao deixa o Administrador gravar, entao continuavam ligados (no seu PC
+     o DPS estava rodando). Sem eles: os solucionadores de problemas do Windows, o historico de uso
+     de dados e a aba "App history" do Task Manager ficam vazios.
+   - TrkWks (conserta atalhos de arquivos que mudaram de disco ou de PC na rede): mesmo caso, estava
+     rodando.
+   - wuauserv (Windows Update): o Windows religava ele durante a instalacao. O Windows Update ja
+     tinha saido (item 10); agora ele nao liga nem sozinho.
+   - StorSvc (Storage Service): em manual, igual a GGOS. Ele liga sozinho quando alguem precisa.
+   Feito pelo gerenciador de servicos (sc), que funciona mesmo com a chave protegida. No log:
+   "Servico ...: desativado" ou um AVISO.
+   Sinceramente: e pouca RAM (uns 5 a 15 MB). Com os servicos agrupados (ram.ps1), quase todos
+   dividem o mesmo processo, entao tirar um so libera a parte dele. O que mais gasta RAM sao os
+   programas abertos (Discord, Chrome, Steam). O que ficou ligado de proposito esta em "O QUE FICOU
+   DE FORA".
+64) Nome da ISO (voce pediu): voce renomeou a v3 para "Fivem OS v1.iso", entao agora a base e ela e
+   sai a "Fivem OS v1.1.iso" (com a v1.1 ja la, a v1.2, e assim por diante). A v1.1 sai com tudo o
+   que ja estava na v1 mais o que entrou depois (agora os itens 69 e 70; a v1.1 testada na VM, que
+   voce renomeia para v1, ja tem do 65 ao 68). Depois mudou de novo: sai a proxima versao inteira
+   (item 71).
+65) csrss.exe em prioridade alta (voce pediu; igual a GGOS): processador e disco em "Alta". O csrss
+   e o processo do Windows onde ficam a leitura do mouse e do teclado e as janelas de console.
+   Sinceramente: no processador ele ja roda em "Alta" (prioridade 13, conferido no seu PC), e a
+   leitura do mouse tem uma prioridade fixa dela, que isso nao muda; o que muda e o disco, que sai
+   de "Normal". Sem ganho medido, mas tambem nao atrapalha. As protecoes de memoria do csrss, que a
+   GGOS tambem desliga, NAO entram. No log: "csrss: prioridade alta" ou um AVISO.
+66) Nagle desligado (voce pediu; igual a LEET): em todas as interfaces de rede, a resposta de cada
+   pacote TCP sai na hora, sem esperar juntar com outros (TcpAckFrequency=1, TcpDelAckTicks=0,
+   TCPNoDelay=1). Sinceramente: o FiveM e o GTA mandam o jogo por UDP, onde isso nao existe, entao
+   neles o ping nao muda; pode ajudar um pouco em jogos e programas que usam TCP.
+67) Economia de energia da placa de rede desligada (voce pediu; igual a LEET), so na placa de cabo:
+   - as opcoes de economia de energia do driver que existirem (Energy-Efficient Ethernet, Advanced
+     EEE, Green Ethernet, Power Saving Mode, Gigabit Lite, Auto Disable Gigabit, Selective Suspend e
+     parecidas) ficam em "Disabled";
+   - "Allow the computer to turn off this device to save power" (o Windows desligar a placa para
+     economizar energia) fica desmarcado: Device Manager > Network adapters > a placa > Power
+     Management. A ISO ja desmarcava ele a cada login (ajustes-fps.ps1); agora ele fica gravado
+     direto no driver tambem. Junto sai o "Allow this device to wake the computer" (ligar o PC pela
+     rede) dessa placa.
+   Flow Control, Jumbo Packet, as opcoes de Wake on LAN do driver e o resto ficam como o driver
+   deixou. O Wi-Fi nao e mexido (no notebook gastaria bateria).
+   No seu PC, o driver da placa (Realtek 2.5G) e o que vem no Windows, e ele nao tem essas opcoes de
+   economia: la so muda o "Allow the computer to turn off this device" gravado no driver e o "Allow
+   this device to wake the computer". Se um dia instalar o driver da Realtek, que tem elas, o boot
+   seguinte desliga tudo sozinho.
+   Os itens 66 e 67 rodam em todo boot (tarefa "FiveM OS Rede", como SYSTEM), porque placa nova ou
+   driver novo voltam os valores ao padrao. O que muda na placa vale no boot seguinte (o fim da
+   instalacao ja reinicia). No FiveMExtras-log.txt: "Rede: tarefa "FiveM OS Rede" criada", "Nagle:
+   desligado (N interfaces de rede)" e "Placa de rede: economia de energia desligada (nome da
+   placa)", ou um AVISO. Log dos boots seguintes (so quando muda algo):
+   C:\Windows\FiveMApps\rede-log.txt.
+68) Economia de energia dos USB desligada (voce pediu; igual a LEET), em todo aparelho USB (teclado,
+   mouse, hubs, headset, controle...) e nos controladores USB.
+   O que a ISO ja fazia: o "Allow the computer to turn off this device to save power" desmarcado em
+   todo aparelho USB a cada login (ajustes-fps.ps1) e o "USB selective suspend setting" desligado no
+   plano de energia (entrada.ps1).
+   O que entrou agora, da LEET:
+   - os valores de economia de energia de cada aparelho USB e de cada controlador USB no registro
+     (EnhancedPowerManagementEnabled, AllowIdleIrpInD3, SelectiveSuspendEnabled, IdleInWorkingState,
+     D3ColdSupported e parecidos) em 0, so onde o driver criou eles;
+   - o "Allow the computer to turn off this device to save power" dos controladores USB desmarcado.
+   A LEET faz isso em todos os dispositivos do PC; aqui fica so nos USB, como voce pediu. Ficou de
+   fora o "acordar o PC pelo teclado ou pelo mouse" (WaitWakeEnabled e WakeEnabled da LEET): nao e
+   economia de energia, e sem ele o teclado e o mouse param de acordar o PC da suspensao.
+   Roda em todo boot (tarefa "FiveM OS USB", como SYSTEM), porque um aparelho USB novo, ou o mesmo
+   numa porta diferente, vem com a economia ligada. Vale no boot seguinte (o fim da instalacao ja
+   reinicia). Sinceramente: com a suspensao seletiva ja desligada no plano de energia, o ganho e
+   quase nenhum. No notebook gasta um pouco mais de bateria.
+   No FiveMExtras-log.txt: "USB: tarefa "FiveM OS USB" criada" e "USB sem economia de energia: N
+   aparelhos USB e N controladores USB conferidos, N valores desligados agora", ou um AVISO. Log dos
+   boots seguintes (so quando muda algo): C:\Windows\FiveMApps\usb-log.txt.
+69) Instalacao do primeiro login mais rapida (voce pediu; na VM levava de 3 a 4 minutos):
+   - os downloads (Spotify Lite, FiveM, Google Chrome, Steam, Discord e Rockstar Games Launcher)
+     comecam logo no inicio, escondidos, 2 de cada vez (FiveMExtras\baixar.ps1), enquanto o Windows
+     ainda prepara a area de trabalho. Antes cada um so era baixado na hora de instalar. A
+     instalacao continua uma coisa de cada vez, na mesma ordem de antes. Se algum download falhar,
+     aquele programa e baixado do jeito de antes, na hora dele;
+   - menos espera fixa: a tela de boas-vindas do Windows e conferida a cada 1 segundo (antes a cada
+     5) e, depois que ela some, a espera e de 5 segundos (antes 20); o Explorador reiniciando espera
+     so ate ele voltar (antes sempre 5 s); o Discord fecha 5 s depois da primeira execucao (antes
+     10); o Rockstar Games Launcher confere por 2 s se abriu sozinho (antes esperava sempre 5);
+   - o 7-Zip nao e instalado duas vezes (o passo do Spotify Lite ja instala o mesmo 7-Zip);
+   - menos PowerShell abrindo, porque cada um leva uns 3 segundos so para abrir na VM: as 6 chamadas
+     da parte 8b (tarefas "FiveM OS Inicializacao", "FiveM OS Rede" e "FiveM OS USB", e a Limpeza
+     na bateria) viraram 1 (FiveMExtras\tarefas.ps1), e as 2 da memoria viraram 1. Fazem o mesmo de
+     antes.
+   Sinceramente: mais ou menos 1 minuto do comeco e o proprio Windows preparando o primeiro login
+   (a tela de boas-vindas); isso nao da para encurtar daqui. Na VM deve cair de uns 3:56 para perto
+   de 3 minutos; no PC de verdade, que e bem mais rapido, cai mais. A tela final ficou igual
+   (depois ela caiu para 5 segundos, item 72). No FiveMExtras-log.txt: "Downloads adiantados:",
+   com uma linha por arquivo ("ok (X MB em N s)" ou o que deu errado), e "(veio no download
+   adiantado)" em cada programa. No setup-log.txt: "Spotify Lite: veio no download adiantado
+   (conferido)" e "FiveM: veio no download adiantado".
+70) Sem o barulho de erro na instalacao (voce pediu):
+   - o som do Windows (servico Windows Audio) fica parado durante a instalacao e volta em 99% (e no
+     reinicio do fim, de qualquer jeito). O barulho vinha do aviso "Restrictions" e do aviso de
+     administrador que o Discord pede no fim da instalacao dele (o "Discord System Helper", que
+     continua sendo recusado sozinho; o Discord funciona sem ele);
+   - o Chrome vira o navegador padrao logo depois de instalar (antes so em 92%). Ate la os links
+     iam para o Edge, que nao existe mais, e o mais provavel e que um link aberto no meio da
+     instalacao do Discord desse o aviso "Restrictions". O vigia continua fechando o aviso e
+     minimizando o Chrome se ele abrir sozinho;
+   - o setup-log.txt agora mostra a hora de cada aviso fechado e de qual programa ele era, e, se o
+     Chrome abrir sozinho, com que endereco e quem abriu. Se o aviso ainda aparecer, me manda essas
+     linhas que da para achar a causa exata.
+   No setup-log.txt: "Som: parado durante a instalacao (volta em 99%)" e "Som: de volta".
+71) Nome da ISO (voce pediu): a base continua sendo a Fivem OS de versao mais baixa que ele achar (a
+   sua "Fivem OS v1.1.iso", ou a v1), e agora sai a proxima versao inteira: a "Fivem OS v2.iso" (com a
+   v2 ja la, a v3, e assim por diante). A v2 sai com tudo o que ja estava na v1.1 mais os itens 72
+   a 75.
+72) Tela final de 5 segundos (voce pediu; antes 15). Se a janela dela nao abrir, o aviso de reserva
+   do Windows tambem reinicia em 5 segundos.
+73) Chrome tenta de novo se faltar internet (voce pediu): se o Chrome nao instalar no primeiro boot
+   (a internet caiu, por exemplo), o FiveMExtras cria a tarefa "FiveM OS Chrome" (como SYSTEM,
+   escondida). Ela roda a cada boot e a cada login, espera a internet voltar (confere a cada 20
+   segundos), baixa o Chrome do site do Google e instala sem janela. Depois desliga de novo o Google
+   Updater e o Platform Experience Helper (itens 53 e 56) e apaga a tarefa e a si mesma. Os links
+   abrem no Chrome assim que ele instala (ele ja e o navegador padrao desde o primeiro boot). Com o
+   Chrome instalado no primeiro boot, nada disso e criado. So o Chrome tenta de novo (voce pediu so
+   ele). Log: C:\Windows\FiveMApps\chrome-log.txt. No FiveMExtras-log.txt: "Chrome: instalado" ou
+   "Chrome: nao instalou agora (faltou internet?). Tarefa "FiveM OS Chrome" criada...".
+74) Cortes no estilo da GGOS (voce pediu, sem dar o "corrupted installation file"): uns 640 MB a
+   menos dentro do Windows, antes da compressao. Sai:
+   - teclados asiaticos (os IME do japones, coreano e chines, uns 115 MB). O ABNT2 e o ingles ficam,
+     e letra asiatica (um nick em japones, por exemplo) continua aparecendo. So nao da mais para
+     DIGITAR em japones, coreano ou chines;
+   - pesos extras das fontes asiaticas (185 MB): negrito, fina e as "ExtB" (ideogramas chineses
+     raros). Fica a versao normal de cada uma (YaHei, JhengHei, Malgun, SimSun, MS Gothic e Yu Gothic
+     UI), que e a que o Windows usa para mostrar letra de outra lingua. Negrito asiatico fica um pouco
+     diferente (o Windows engrossa a normal). O cache delas (StaticCache.dat) o Windows refaz sozinho;
+   - Migration (migwiz, 45 MB): so serve para atualizar um Windows antigo por cima;
+   - restos do Defender (90 MB): ele ja estava desligado (servicos e politicas, item 10). Ficam as
+     tarefas dele no Agendador, que so deixam de rodar;
+   - codec RAW de camera (60 MB): foto RAW de camera profissional (.CR2, .NEF, .ARW, .DNG) nao abre
+     nem mostra miniatura. JPG, PNG, GIF, BMP e TIFF abrem igual;
+   - Realidade Mista (55 MB): os oculos Windows Mixed Reality;
+   - Mapas (27 MB): o app Mapas ja nao existia, e o MapsBroker ja estava desligado;
+   - telemetria (10 MB): o DiagTrack ja estava desligado;
+   - drivers de impressora e modem (uns 50 MB): voce tinha escolhido "sem impressora" (item 14), mas
+     eles nunca tinham saido. Os arquivos do Windows sao do TrustedInstaller, e o script so usava o
+     icacls, que nao troca esse dono: o Windows recusava e o script seguia sem avisar. Agora ele usa o
+     takeown, que troca o dono antes de apagar, e confere o que sobrou.
+   Por que nao deve dar o "corrupted installation file": aquele erro vinha das remocoes de recursos
+   do Windows pelo DISM (item 25), que deixavam coisas pendentes para a instalacao. Aqui sai so
+   arquivo solto, depois da limpeza do WinSxS, sem remover pacote nem recurso. A nossa imagem ja nao
+   tem copia desses arquivos no WinSxS desde a -3 e instala normal. Conferido antes (so lendo, nada
+   rodou): o log da instalacao do seu PC (nenhum desses arquivos e usado pela instalacao); nenhum
+   programa do Windows que fica precisa deles para abrir (fora os do proprio Mapas); o FiveM, o GTA,
+   o Steam, o Discord e o Chrome abertos no seu PC nao usam nenhum; e a GGOS vem sem todos eles.
+   FiveM, GTA, Steam, Discord e Rockstar: nada deles usa esses arquivos. FPS e input lag: nao mudam,
+   e so espaco. No Corrigir-ISO aparece "Cortes estilo GGOS: N MB a menos dentro do Windows". Se o
+   Windows nao deixar apagar alguma coisa, aparece um AVISO com o que sobrou (a ISO funciona igual).
+75) Pasta sources da ISO so com o que a instalacao usa (voce pediu os cortes da GGOS; uns 220 MB a
+   menos): ficam o boot.wim, o install.esd, o $OEM$ (os scripts e programas do primeiro boot), o
+   setup.exe e o lang.ini. Sai o resto: os arquivos para atualizar um Windows ja instalado abrindo o
+   setup.exe de dentro dele, e o pacote do .NET Framework 3.5. Instalar pelo boot (pendrive, Ventoy,
+   VM) funciona igual: a instalacao usa o setup de dentro do boot.wim (conferido no log do seu PC), e
+   a GGOS deixa so isso tambem. O que muda: (1) abrir o setup.exe de dentro de um Windows para
+   atualizar por cima nao funciona mais (para instalar, de boot pelo pendrive); (2) o .NET 3.5 nao da
+   mais para ligar depois (sem o pacote e sem o Windows Update). FiveM, GTA, Steam, Discord e Rockstar
+   nao usam o .NET 3.5; so alguns programas e jogos bem antigos pedem ele.
+   Somando os itens 74 e 75, a ISO deve cair de uns 2,18 GB para perto de 1,65 GB (estimativa: os 640
+   MB de dentro do Windows sao comprimidos no install.esd e viram uns 250 a 300 MB).
+
+
+O QUE ENTROU (Renan Filg v10.5.6 + GGOS 0.9.4 + Memory.7z)
+------------------------------------------------------------
+Renan v10.5.6
+  - Sem hibernacao (o plano RenanFilg saiu: nunca ficava ativo, item 55)
+  - Programas padrao: Chrome (internet), Windows Media Player (video e musica, no lugar do MPC-HC,
+    que saiu com o K-Lite no item 29), 7-Zip (zip/rar)
+  - BCDEdit: dynamic tick off, menu de boot classico (F8), Last Known Good e timeout 7 (hypervisor
+    off fica no tweaks.ps1 da ISO)
+  - R.reg (privacidade, Game Bar off, notificacoes off, barra de tarefas, Explorer, Steam etc.),
+    sem o Filter Keys desligado e sem o Automatic Maintenance desligado (item 46)
+  - Desliga dispositivos inuteis (HPET, System Timer, SMBus, PSP, COM1, Fax...; o relogio do sistema
+    entrou depois, item 62)
+  - Cache de escrita do disco ligado (sem o CacheIsPowerProtected, item 46)
+  - PC x notebook: bam e DisplayEnhancement off no PC; Power Throttling desligado nos dois (item 11)
+  - Rede: NetBIOS, LMHOSTS, IPv6 e LLDP desligados
+  - Barra de tarefas so com o Explorador (o Chrome nao vem fixado); runtimes escondidos da lista
+    de programas
+GGOS 0.9.4
+  - autologger.reg (desliga logs de diagnostico), telemetria 0
+  - useplatformtick, opcoes de energia escondidas, efeitos visuais personalizados + modo escuro
+  - Mais dispositivos desligados (Wavetable Synth, Kernel Debug, Legacy device...)
+  - Icone de internet funcionando (probing), servicos BITS/cdfs/mssmbios/vdrvroot em manual
+Memory.7z (como voce escolheu, sem o que ja era o padrao do Windows, item 55; o CFG desligado
+voltou depois do teste, item 44)
+  - DisablePagingExecutive, DisablePageCombining, MoveImages off, CFG off, SEHOP off,
+    Spectre/Meltdown off, Prefetch e Superfetch off
+  - SEM arquivo de paginacao (PagingFiles vazio)
+
+
+CONFLITOS ENCONTRADOS E COMO FICOU
+----------------------------------
+- Renan v10 desliga "apps em segundo plano" (LetAppsRunInBackground=2, GlobalUserDisabled=1,
+  BackgroundAppGlobalToggle=0). A politica (=2) e a chave da pesquisa (=0) QUEBRAM a pesquisa do
+  Menu Iniciar. -> Entrou so a chave geral desligada (GlobalUserDisabled=1, item 7).
+- Renan v10 liga a "Integridade de Memoria" (HVCI) e ao mesmo tempo desliga o hypervisor no bcdedit.
+  As duas coisas nao funcionam juntas, e o HVCI reduz FPS. -> HVCI NAO aplicado.
+- Renan v10 desliga as "otimizacoes de tela inteira" (GameDVR_FSEBehaviorMode=2). Foi isso que dava
+  tela preta no Alt+Tab do FiveM. -> NAO aplicado (o GameDVR continua desligado).
+- GGOS theme.reg pinta tudo de cinza escuro e liga a cor na barra/janelas. Conflita com as cores
+  da foto. -> So os efeitos visuais e o modo escuro entraram; as cores ficam no azul padrao.
+- Renan usa "melhor desempenho" nos efeitos visuais (fonte serrilhada); GGOS usa personalizado com
+  fonte suavizada. -> Ficou igual a sua foto (item 26): o visual.ps1 da ISO e o GGOS fazem o mesmo.
+- Modo de Jogo: o ajustes-fps da ISO desliga, o Renan v10 liga. -> Ficou LIGADO (Renan v10).
+- Filter Keys: a ISO (entrada.ps1) liga, o R.reg do Renan desliga. -> Ficou LIGADO (item 23). Na -8
+  e na -9 o do Renan ganhava sem querer (item 46).
+- Power Throttling: o seu disable-powerthrottling.reg desliga, o Renan v10 religa no notebook.
+  -> Desligado no PC e no notebook (item 11).
+- Plano de energia: GGOS e Renan tem um cada, e a ISO tem o promax. -> Fica so o promax (item 20);
+  o RenanFilg nao e mais instalado (item 55).
+- Visual C++, DirectX, 7-Zip e Chrome vinham no Renan/GGOS e na ISO. -> So a ISO instala
+  (o DirectX de 2010 nao vem mais, item 14).
+- Notificacoes desligadas (voce escolheu): o print continua COPIANDO normal com Win+Shift+S;
+  so o aviso no canto da tela nao aparece. Para colar e so Ctrl+V.
+- O extras roda por ultimo e confere de novo: pesquisa, apps em segundo plano, print, cores,
+  Menu Iniciar sem delay, modo de energia e indexador.
+
+Bugs do Renan v10 corrigidos
+- A politica "nao pesquisar na web" estava com espaco no nome da chave e do valor, entao nao valia.
+- "SilentInstalledAppsEnabled" ficava sem chave e caia no lugar errado.
+
+
+O QUE FICOU DE FORA (e por que)
+-------------------------------
+- LightShot (voce pediu; o print do Windows ja funciona).
+- JPEGView e cursores "Windows 11": os .reg do Renan apontam para arquivos que NAO vem no pacote
+  (C:\Program Files\JPEGView64_1.3.46 e C:\Windows\Cursors\CursoresAlternativosWindows11).
+  Aplicar quebraria a abertura de imagens e o cursor.
+- RenanFilgCleaner.exe fixado na barra: o programa nao vem no pacote.
+- Renomear mcupdate_GenuineIntel.dll / mcupdate_AuthenticAMD.dll (Renan v10): impede o Windows de
+  carregar correcoes de microcodigo do processador. Em Intel 13a/14a geracao isso e arriscado.
+- Desligar "Intel Management Engine", "Microsoft Virtual Drive Enumerator" (sem ele nao da para abrir
+  ISO), "NDIS Virtual Network Adapter Enumerator" (VPN), "Composite Bus" e "UMBus" (alguns controles e USB).
+- GGOS: desligar Bluetooth, CD-ROM e impressoras (fones Bluetooth parariam), e as tarefas
+  "GGOS Startup Optimizer" / devicecleanup / devcon / NSudoL: esses programas nao vem no Setup.7z.
+- GGOS: desligar a compressao de memoria ficou de fora no comeco; depois ela foi desligada (item 12).
+- GGOS: dois ajustes de FeatureManagement sem descricao (nao da para saber o que fazem; procurei
+  de novo os numeros deles e nao achei nada documentado).
+- GGOS: "Realtek USB 2.0 Card Reader" (desligar so tira o leitor de cartao SD) e os dispositivos
+  ACPI\HP* e ACPI\MSFT01* (os HP sao de notebook HP; o MSFT0101 e o TPM), atributos das opcoes de
+  energia (so mudam o que aparece no painel), "nx AlwaysOff" (so para a build 19042.631), as
+  variaveis de ambiente e o layout do Iniciar dele (blocos vazios).
+- Renan: "CacheIsPowerProtected" e "Automatic Maintenance OFF" (item 46).
+- Renan v1.3.3 (versao antiga do mesmo script; entra a v10.5.6). O que so ela tem: "Hardware-
+  accelerated GPU scheduling" ligado (HwSchMode=2; o proprio Renan tirou na v10, entao fica no padrao
+  do Windows, desligado), o plano "Ultimate Performance" que apaga os outros planos (fica o promax,
+  item 20), desligar o "Remote Desktop Device Redirector Bus" (tirado na v10), esconder mais 3 paginas
+  das Configuracoes (Assistente de Foco, Windows Update e Defender) e a faixa do Explorador.
+- Nome "RenanFilg"/"GGOS" no menu de boot e "Windows 10 [OTIMIZADO]" no disco C:.
+- Perfil automatico da NVIDIA (Low Latency Mode, V-Sync, cache de shader etc.): voce ja tem o seu
+  .nip (item 16).
+- HAGS ("Hardware-accelerated GPU scheduling") continua no padrao do Windows (desligado): em alguns
+  PCs ajuda e em outros piora. Se quiser testar: Settings > System > Display > Graphics settings.
+- "Interrupt Moderation" da placa de rede desligado: o ganho e quase zero, e sem ele o processador
+  trabalha mais (o Nagle entrou depois, item 66).
+- MSI mode na placa de rede (item 48).
+- Mais cortes de tamanho: recursos opcionais (quebravam a instalacao, item 25), WebView2 (alguns
+  programas precisam dele), cache do .NET (NativeImages, uns 380 MB: sem ele o PowerShell e os
+  programas .NET abrem bem mais devagar, e as tarefas da FiveM OS rodam PowerShell em todo boot) e
+  boot.wim mais enxuto (a limpeza do WinSxS dele mexe no proprio instalador). Os cortes de arquivo da
+  GGOS e a pasta sources entraram nos itens 74 e 75.
+- Da GGOS, ficou de fora: as vozes do Windows (uns 40 MB: o /tts do Discord e a voz do Chrome
+  ficariam mudos), os sons do Windows e os papeis de parede/tela de bloqueio (pequenos), o WMI (o
+  FiveM usa para identificar o PC), o AllJoyn (o "Adicionar dispositivo" do Bluetooth carrega ele)
+  e os drivers de servidor, RAID e Hyper-V (pequenos, e alguns PCs usam RAID).
+- Windows todo em portugues: o pacote de idioma desta versao e o de 2020 (19041). Para ficar
+  completo, a atualizacao de 2023 que a ISO tem (19045.3803) teria que ser aplicada de novo depois
+  dele, e a nossa imagem enxuta nao aceita isso. Varias telas e o Recorte e Esboco (print) ficariam
+  em ingles. Voce pediu para so colocar se ficasse igual ao Windows original em portugues, entao
+  nao entrou.
+- Das ISOs GGOS, LEET e Renan (comparadas com a windowscleandms), ficou de fora:
+  - DEP (nx AlwaysOff) e as protecoes de memoria do Windows todas desligadas: nao da FPS, deixa o PC
+    aberto para virus, e alguns anti-cheats (o Vanguard, do Valorant, por exemplo) pedem o DEP ligado.
+  - Apagar todas as regras do Firewall (LEET): o Steam, o Discord e os jogos perdem as permissoes
+    deles, e jogo em LAN pode parar. Nao muda FPS.
+  - Svchost em prioridade baixa (GGOS): os servicos de audio do Windows rodam dentro do svchost. A
+    GGOS separa eles antes; sem isso, o som do jogo, do Discord e da musica pode picotar ou estalar.
+  - DSCP 46 por jogo (GGOS e LEET): o roteador de casa normalmente ignora essa marcacao, e na
+    internet ela e apagada.
+  - MSSMBIOS desligado: a propria LEET avisa que quebra o GTA V.
+  - Servicos que continuam ligados de proposito: RasMan e SstpSvc (VPN e PPPoE do proprio Windows,
+    nao sao do Radmin; a GGOS e a LEET desligam, mas quem liga a internet direto no PC com usuario e
+    senha, o PPPoE, ficaria sem internet), WpnUserService (a Microsoft avisa para nao desligar:
+    alguns apps dependem dele e podem nao abrir), FontCache (quase nao libera nada, e sem ele cada
+    programa le as fontes sozinho e abre mais devagar), Workstation (acessar pastas compartilhadas
+    de outros PCs), Themes (botoes e janelas ficam com o visual antigo, cinza), Touch Keyboard
+    (TabletInputService: sem ele, digitar na pesquisa do Iniciar pode parar), Bluetooth, audio,
+    rede, Wi-Fi, area de transferencia (print) e a pesquisa.
+  - Radmin VPN: nada dele vem na ISO, e o IP Helper ja sai desligado nela (ram.ps1). No seu PC o IP
+    Helper voltou porque o instalador do Radmin religou ele (21/12).
+
+
+ATENCAO
+-------
+- Sem arquivo de paginacao (Memory.7z, sua escolha): se o FiveM/GTA fechar sozinho ou der erro de
+  memoria, ligue de novo em: Sistema > Sobre > Configuracoes avancadas > Desempenho > Avancado >
+  Memoria virtual > "Gerenciar automaticamente".
+- Spectre/Meltdown, SEHOP e CFG desligados (Memory.7z): o PC fica menos protegido contra virus.
+- Nada disso foi testado num Windows de verdade: foi conferido por leitura (arquivos, sintaxe e
+  conflitos). Teste a ISO nova na maquina virtual antes de usar no PC principal.

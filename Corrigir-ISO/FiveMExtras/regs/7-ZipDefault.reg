@@ -1,0 +1,164 @@
+Windows Registry Editor Version 5.00
+
+; 7Z
+[HKEY_CLASSES_ROOT\.7z]
+@="7-Zip.7z"
+
+[HKEY_CLASSES_ROOT\7-Zip.7z]
+@="7z Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.7z\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,0"
+
+[HKEY_CLASSES_ROOT\7-Zip.7z\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.7z\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.7z\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; ESD
+[HKEY_CLASSES_ROOT\7-Zip.esd]
+@="esd Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.esd\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,15"
+
+[HKEY_CLASSES_ROOT\7-Zip.esd\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.esd\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.esd\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; GZ
+[HKEY_CLASSES_ROOT\7-Zip.gz]
+@="gz Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.gz\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,14"
+
+[HKEY_CLASSES_ROOT\7-Zip.gz\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.gz\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.gz\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; ISO
+[HKEY_CLASSES_ROOT\7-Zip.iso]
+@="iso Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.iso\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,8"
+
+[HKEY_CLASSES_ROOT\7-Zip.iso\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.iso\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.iso\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; RAR
+[HKEY_CLASSES_ROOT\7-Zip.rar]
+@="rar Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.rar\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,3"
+
+[HKEY_CLASSES_ROOT\7-Zip.rar\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.rar\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.rar\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; TAR
+[HKEY_CLASSES_ROOT\7-Zip.tar]
+@="tar Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.tar\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,13"
+
+[HKEY_CLASSES_ROOT\7-Zip.tar\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.tar\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.tar\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; TAZ
+[HKEY_CLASSES_ROOT\7-Zip.taz]
+@="taz Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.taz\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,5"
+
+[HKEY_CLASSES_ROOT\7-Zip.taz\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.taz\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.taz\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; TGZ
+[HKEY_CLASSES_ROOT\7-Zip.tgz]
+@="tgz Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.tgz\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,14"
+
+[HKEY_CLASSES_ROOT\7-Zip.tgz\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.tgz\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.tgz\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; WIM
+[HKEY_CLASSES_ROOT\7-Zip.wim]
+@="wim Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.wim\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,15"
+
+[HKEY_CLASSES_ROOT\7-Zip.wim\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.wim\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.wim\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
+
+; ZIP
+[HKEY_CLASSES_ROOT\7-Zip.zip]
+@="zip Archive"
+
+[HKEY_CLASSES_ROOT\7-Zip.zip\DefaultIcon]
+@="C:\\Program Files\\7-Zip\\7z.dll,1"
+
+[HKEY_CLASSES_ROOT\7-Zip.zip\shell]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.zip\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\7-Zip.zip\shell\open\command]
+@="\"C:\\Program Files\\7-Zip\\7zFM.exe\" \"%1\""
