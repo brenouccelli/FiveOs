@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baixar Fivem OS v2</title>
-<meta name="claude:search" content="Página de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM. Tem o botão para baixar a ISO, o tamanho e a base, o que vem instalado, o que foi tirado, os avisos e o passo a passo para gravar no pen drive e instalar. Visual cinza-escuro e limpo, com a janela do primeiro login animada mostrando a barra de instalação. Parecida com as páginas de download de Windows modificados para jogos, como Tiny11 e AtlasOS.">
+<meta name="claude:search" content="Site de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM, com páginas separadas: a inicial, o download (botão, tamanho, avisos e passo a passo para gravar no pen drive e instalar), os programas, os ajustes e o que não vem. Visual cinza-escuro e limpo, com a janela do primeiro login animada na página inicial e um botão do Discord no topo. Parecido com os sites de Windows modificados para jogos, como Tiny11 e AtlasOS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Inconsolata&display=swap">
@@ -12,7 +12,8 @@
 :root{color-scheme:dark;--fundo:#1c1c1c;--branco:#f2f2f2;--texto:#c9c9c9;--cinza:#909090;--linha:#333;--amarelo:#f9f1a5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--fundo);color:var(--branco);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--branco);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
 .band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1120px;margin-inline:auto}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
@@ -24,9 +25,10 @@ ul,ol{list-style:none;margin:0;padding:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:4px}
 
-.hero{background:var(--fundo);color:#fff;padding-top:14px}
-.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-bottom:clamp(24px,5vw,56px)}
-.marca{font:800 24px/1 "Barlow Condensed",Barlow,sans-serif}
+.barra{color:#fff;padding-top:14px;padding-bottom:0}
+.hero{color:#fff;padding-top:clamp(24px,5vw,56px)}
+.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.marca{display:inline-flex;align-items:center;min-height:44px;font:800 24px/1 "Barlow Condensed",Barlow,sans-serif;text-decoration:none}
 .btn-discord{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#5865f2;color:#fff;font:600 16px/1 Barlow,sans-serif;text-decoration:none;transition:background .12s}
 .btn-discord:hover{background:#4752c4}
 .btn-discord svg{width:20px;height:20px;flex:none}
@@ -37,14 +39,22 @@ a{color:inherit}
 .btn:active{transform:translateY(2px)}
 .btn svg{width:24px;height:24px;flex:none}
 .meta{margin-top:20px;font-size:15px;color:#a8a8a8}
-.criadores{margin-top:6px;font-size:15px;color:#a8a8a8}
+.criadores{margin-top:20px;font-size:15px;color:#a8a8a8}
 .criadores b{color:var(--branco);font-weight:600}
 .pic svg{display:block;width:100%;height:auto}
 #c-barra{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s ease}
 @media(max-width:860px){.palco{grid-template-columns:minmax(0,1fr)}.pic{max-width:620px}}
 
-.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px)}
-.grade li{color:var(--texto);padding:3px 0}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cartao{display:block;padding:26px 24px;background:#242424;border-radius:0;text-decoration:none;transition:background .12s}
+.cartao:hover{background:#2c2c2c}
+.cartao p{color:var(--texto)}
+.cartao span{display:inline-block;margin-top:14px;font-weight:600}
+.pagina{padding-top:clamp(16px,3vw,32px)}
+.pagina h1{margin-bottom:28px}
+.voltar{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--cinza);text-decoration:none}
+.voltar:hover{color:var(--branco)}
+.lista li{color:var(--texto);font-size:19px;padding:6px 0}
 .mudo{color:var(--cinza);font-size:15px;margin-top:12px}
 .atencao{margin-top:clamp(44px,6vw,72px);padding-top:clamp(32px,4vw,44px);border-top:1px solid var(--linha)}
 .atencao li{color:var(--texto);padding:4px 0}
@@ -65,18 +75,21 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24p
 </style>
 </head>
 <body>
-<header class="hero band">
- <div class="in">
-  <div class="topo">
-   <span class="marca">Fivem OS</span>
-   <a class="btn-discord" id="link-discord" href="https://discord.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
-  </div>
-  <div class="palco">
+<header class="band barra">
+ <div class="in topo">
+  <a class="marca" href="#inicio">Fivem OS</a>
+  <a class="btn-discord" id="link-discord" href="https://discord.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+ </div>
+</header>
+
+<main>
+<div data-vista="inicio">
+ <section class="band hero">
+  <div class="in palco">
    <div class="txt">
     <h1>Fivem OS v2</h1>
     <p class="lead">Windows 10 enxuto para jogar FiveM. No primeiro login ele instala os programas sozinho.</p>
-    <a class="btn" id="link-iso" href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
-    <p class="meta">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
+    <a class="btn" href="#baixar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
     <p class="criadores">Criado por <b>Ousado, Brenkz e QTA</b></p>
    </div>
    <div class="pic">
@@ -102,70 +115,100 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24p
     </svg>
    </div>
   </div>
- </div>
-</header>
-
-<main>
-<section class="band divisa" id="o-que-vem">
- <div class="in">
-  <h2>O que vem na ISO</h2>
-  <div class="grade">
-   <div>
-    <h3>Programas</h3>
-    <ul>
-     <li>FiveM e Rockstar Games Launcher</li>
-     <li>Steam e Discord</li>
-     <li>Chrome e Spotify Lite</li>
-     <li>7-Zip e K-Lite</li>
-     <li>Visual C++ 2015-2022</li>
-    </ul>
-    <p class="mudo">Baixados no primeiro login: precisa de internet.</p>
-   </div>
-   <div>
-    <h3>Ajustes</h3>
-    <ul>
-     <li>Plano de energia promax</li>
-     <li>FSO desligado no FiveM e no GTA V</li>
-     <li>GTA V em prioridade alta</li>
-     <li>Rede e USB sem economia de energia</li>
-     <li>Menos serviços e sem telemetria</li>
-    </ul>
-   </div>
-   <div>
-    <h3>Não vem</h3>
-    <ul>
-     <li>Windows Update</li>
-     <li>Microsoft Store</li>
-     <li>Windows Defender (sem antivírus)</li>
-     <li>Edge e OneDrive</li>
-     <li>Impressora e “Redefinir este PC”</li>
-    </ul>
-    <p class="mudo">Bluetooth, Wi-Fi, controles e pesquisa continuam funcionando.</p>
+ </section>
+ <section class="band divisa">
+  <div class="in">
+   <h2>O que vem na ISO</h2>
+   <div class="grade">
+    <a class="cartao" href="#programas"><h3>Programas</h3><p>O que o primeiro login instala sozinho.</p><span>Ver →</span></a>
+    <a class="cartao" href="#ajustes"><h3>Ajustes</h3><p>O que foi mudado no Windows para jogar.</p><span>Ver →</span></a>
+    <a class="cartao" href="#nao-vem"><h3>Não vem</h3><p>O que foi tirado do Windows.</p><span>Ver →</span></a>
    </div>
   </div>
-  <div class="atencao">
-   <h3>Antes de instalar</h3>
-   <ul>
-    <li><b>Sem arquivo de paginação.</b> Se o jogo fechar por falta de memória, ligue em Advanced system settings › Performance › Advanced › Virtual memory.</li>
-    <li><b>Proteções desligadas:</b> Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.</li>
-    <li><b>Sem .NET Framework 3.5.</b> Só programas bem antigos pedem.</li>
+ </section>
+</div>
+
+<div data-vista="baixar" hidden>
+ <section class="band pagina">
+  <div class="in">
+   <a class="voltar" href="#inicio">← Início</a>
+   <h1>Download</h1>
+   <a class="btn" id="link-iso" href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+   <p class="meta">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
+   <div class="atencao">
+    <h3>Antes de instalar</h3>
+    <ul>
+     <li><b>Sem arquivo de paginação.</b> Se o jogo fechar por falta de memória, ligue em Advanced system settings › Performance › Advanced › Virtual memory.</li>
+     <li><b>Proteções desligadas:</b> Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.</li>
+     <li><b>Sem .NET Framework 3.5.</b> Só programas bem antigos pedem.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+ <section class="band divisa">
+  <div class="in">
+   <h2>Como instalar</h2>
+   <ol class="passos">
+    <li><b>Baixe a ISO</b><span>Em Propriedades, ela tem 1.629.519.872 bytes.</span></li>
+    <li><b>Grave no pen drive</b><span>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</span></li>
+    <li><b>Instale do zero</b><span>Dê boot pelo pen drive. Atualizar por cima não funciona.</span></li>
+    <li><b>Primeiro login</b><span>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</span></li>
+    <li><b>Driver de vídeo</b><span>Baixe no site da NVIDIA, AMD ou Intel.</span></li>
+   </ol>
+  </div>
+ </section>
+</div>
+
+<div data-vista="programas" hidden>
+ <section class="band pagina">
+  <div class="in">
+   <a class="voltar" href="#inicio">← Início</a>
+   <h1>Programas</h1>
+   <ul class="lista">
+    <li>FiveM e Rockstar Games Launcher</li>
+    <li>Steam e Discord</li>
+    <li>Chrome e Spotify Lite</li>
+    <li>7-Zip e K-Lite</li>
+    <li>Visual C++ 2015-2022</li>
+   </ul>
+   <p class="mudo">FiveM, Rockstar, Steam, Discord, Chrome e Spotify Lite são baixados no primeiro login, então precisa de internet. O 7-Zip, o K-Lite e o Visual C++ já vêm na ISO.</p>
+  </div>
+ </section>
+</div>
+
+<div data-vista="ajustes" hidden>
+ <section class="band pagina">
+  <div class="in">
+   <a class="voltar" href="#inicio">← Início</a>
+   <h1>Ajustes</h1>
+   <ul class="lista">
+    <li>Plano de energia promax</li>
+    <li>FSO desligado no FiveM e no GTA V</li>
+    <li>GTA V em prioridade alta</li>
+    <li>Rede e USB sem economia de energia</li>
+    <li>Menos serviços e sem telemetria</li>
    </ul>
   </div>
- </div>
-</section>
+ </section>
+</div>
 
-<section class="band divisa" id="instalar">
- <div class="in">
-  <h2>Como instalar</h2>
-  <ol class="passos">
-   <li><b>Baixe a ISO</b><span>Em Propriedades, ela tem 1.629.519.872 bytes.</span></li>
-   <li><b>Grave no pen drive</b><span>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</span></li>
-   <li><b>Instale do zero</b><span>Dê boot pelo pen drive. Atualizar por cima não funciona.</span></li>
-   <li><b>Primeiro login</b><span>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</span></li>
-   <li><b>Driver de vídeo</b><span>Baixe no site da NVIDIA, AMD ou Intel.</span></li>
-  </ol>
- </div>
-</section>
+<div data-vista="nao-vem" hidden>
+ <section class="band pagina">
+  <div class="in">
+   <a class="voltar" href="#inicio">← Início</a>
+   <h1>O que não vem</h1>
+   <ul class="lista">
+    <li>Windows Update</li>
+    <li>Microsoft Store</li>
+    <li>Windows Defender (sem antivírus)</li>
+    <li>Edge e OneDrive</li>
+    <li>Impressora e “Redefinir este PC”</li>
+   </ul>
+   <p class="mudo">Bluetooth, Wi-Fi, controles e pesquisa continuam funcionando.</p>
+  </div>
+ </section>
+</div>
+
 </main>
 
 <footer class="band">
@@ -177,6 +220,15 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24p
 
 <script>
 {
+ const vistas=['inicio','baixar','programas','ajustes','nao-vem'];
+ const mostrarVista=()=>{
+  const h=location.hash.slice(1),v=vistas.includes(h)?h:'inicio';
+  document.querySelectorAll('[data-vista]').forEach(e=>{e.hidden=e.dataset.vista!==v});
+  scrollTo(0,0);
+ };
+ addEventListener('hashchange',mostrarVista);
+ mostrarVista();
+
  const passos=[[0,'Esperando a area de trabalho ficar pronta...'],[3,'Desligando tarefas agendadas de telemetria...'],[7,'Modo escuro e notificacoes desligadas...'],[10,'Plano de energia promax...'],[13,'Ajustes de FPS...'],[14,'Baixando o Spotify Lite (github.com/TeamAntiLag)...'],[24,'Baixando o FiveM...'],[27,'Menos uso de RAM...'],[40,'Baixando o Google Chrome...'],[44,'Instalando o Google Chrome...'],[50,'Instalando a Steam...'],[57,'Instalando o Discord (fica minimizado, nao precisa mexer)...'],[76,'Instalando o Rockstar Games Launcher...'],[84,'Programas instalados.'],[99,'Finalizando...'],[100,'Pronto! O PC vai reiniciar.']];
  const el=id=>document.getElementById(id);
  const barra=el('c-barra'),pct=el('c-pct'),txt=el('c-txt'),tit=el('c-tit');
