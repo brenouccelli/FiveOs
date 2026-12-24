@@ -1,17 +1,18 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/banner-escuro.svg">
-    <img src=".github/banner-claro.svg" width="100%" alt="Fivem OS v2: Windows 10 enxuto para jogar FiveM. Ao lado, a janela do primeiro login instala os programas, com uma barra de 0 a 100%">
-  </picture>
-</p>
+<h1 align="center">Fivem OS v2</h1>
+
+<p align="center">Windows 10 enxuto para jogar FiveM</p>
 
 <p align="center">
-  <a href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/download-escuro.svg"><img src=".github/download-claro.svg" height="60" alt="Download"></picture></a>
+  <a href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t"><img src="imagens/download.png" width="84" height="60" alt="Download"></a>
 </p>
 
 <p align="center">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
 
-A **Fivem OS** é um Windows 10 enxuto, feito para jogar FiveM. No primeiro login, uma janela com uma barra de 0 a 100% instala os programas, aplica os ajustes e reinicia o PC sozinha.
+<p align="center">
+  <img src="imagens/instalacao.gif" width="640" alt="Janela do primeiro login da Fivem OS instalando os programas, com a barra de 0 a 100%">
+</p>
+
+No primeiro login, uma janela com uma barra de 0 a 100% instala os programas, aplica os ajustes e reinicia o PC sozinha.
 
 ## O que vem e o que não vem
 
@@ -32,7 +33,7 @@ FiveM, Rockstar, Steam, Discord, Chrome e Spotify Lite são baixados no primeiro
 > - **Proteções desligadas:** Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.
 > - **Sem .NET Framework 3.5.** Só programas bem antigos pedem.
 
-1. **Baixe a ISO.** Em Propriedades, ela tem 1.629.519.872 bytes.
+1. **[Baixe a ISO](https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&export=download&confirm=t).** Em Propriedades, ela tem 1.629.519.872 bytes.
 2. **Grave no pen drive** com o Rufus (desmarque as opções do Windows que ele oferece) ou com o Ventoy.
 3. **Instale do zero.** Dê boot pelo pen drive. Atualizar por cima não funciona.
 4. **Espere o primeiro login.** Com internet, a barra vai até 100% e o PC reinicia sozinho.
