@@ -1,261 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baixar Fivem OS v2</title>
-<meta name="claude:search" content="Site de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM, com páginas separadas: a inicial, o download (botão, tamanho, avisos e passo a passo para gravar no pen drive e instalar), os programas, os ajustes e o que não vem. Visual cinza-escuro e limpo, com a janela do primeiro login animada na página inicial e um botão do Discord no topo. Parecido com os sites de Windows modificados para jogos, como Tiny11 e AtlasOS.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Inconsolata&display=swap">
-<style>
-:root{color-scheme:dark;--fundo:#1c1c1c;--branco:#f2f2f2;--texto:#c9c9c9;--cinza:#909090;--linha:#333;--amarelo:#f9f1a5}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--fundo);color:var(--branco);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1 0 auto}
-.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1120px;margin-inline:auto}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(44px,6vw,52px);font-weight:800}
-h2{font-size:clamp(30px,3.4vw,38px);font-weight:700;margin-bottom:clamp(26px,3vw,40px)}
-h3{font-size:22px;font-weight:700;margin-bottom:10px}
-p{margin:0}
-ul,ol{list-style:none;margin:0;padding:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:4px}
-
-.barra{color:#fff;padding-top:14px;padding-bottom:0}
-.hero{color:#fff;padding-top:clamp(24px,5vw,56px)}
-.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
-.marca{display:inline-flex;align-items:center;min-height:44px;font:800 24px/1 "Barlow Condensed",Barlow,sans-serif;text-decoration:none}
-.btn-discord{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#5865f2;color:#fff;font:600 16px/1 Barlow,sans-serif;text-decoration:none;transition:background .12s}
-.btn-discord:hover{background:#4752c4}
-.btn-discord svg{width:20px;height:20px;flex:none}
-.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.lead{font-size:19px;max-width:24em;margin:14px 0 32px;color:#d0d0d0}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 30px;background:#fff;color:var(--fundo);font:700 20px/1 Barlow,sans-serif;text-decoration:none;border-radius:0;transition:transform .12s,background .12s}
-.btn:hover{background:#e4e4e4}
-.btn:active{transform:translateY(2px)}
-.btn svg{width:24px;height:24px;flex:none}
-.meta{margin-top:20px;font-size:15px;color:#a8a8a8}
-.criadores{margin-top:20px;font-size:15px;color:#a8a8a8}
-.criadores b{color:var(--branco);font-weight:600}
-.pic svg{display:block;width:100%;height:auto}
-#c-barra{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s ease}
-@media(max-width:860px){.palco{grid-template-columns:minmax(0,1fr)}.pic{max-width:620px}}
-
-.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cartao{display:block;padding:26px 24px;background:#242424;border-radius:0;text-decoration:none;transition:background .12s}
-.cartao:hover{background:#2c2c2c}
-.cartao p{color:var(--texto)}
-.cartao span{display:inline-block;margin-top:14px;font-weight:600}
-.pagina{padding-top:clamp(16px,3vw,32px)}
-.pagina h1{margin-bottom:28px}
-.voltar{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:var(--cinza);text-decoration:none}
-.voltar:hover{color:var(--branco)}
-.lista li{color:var(--texto);font-size:19px;padding:6px 0}
-.mudo{color:var(--cinza);font-size:15px;margin-top:12px}
-.atencao{margin-top:clamp(44px,6vw,72px);padding-top:clamp(32px,4vw,44px);border-top:1px solid var(--linha)}
-.atencao li{color:var(--texto);padding:4px 0}
-.atencao b{color:var(--amarelo);font-weight:600}
-@media(max-width:860px){.grade{grid-template-columns:minmax(0,1fr)}}
-
-.divisa{border-top:1px solid var(--linha)}
-.passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(18px,2.4vw,32px);counter-reset:p}
-.passos li{counter-increment:p}
-.passos li::before{content:counter(p);display:block;font:700 16px/1 Barlow,sans-serif;color:#76b9ed;margin-bottom:10px}
-.passos b{display:block;font:700 21px/1.15 "Barlow Condensed",Barlow,sans-serif;margin-bottom:6px}
-.passos span{display:block;color:var(--texto);font-size:16px}
-@media(max-width:860px){.passos{grid-template-columns:minmax(0,1fr);gap:20px}.passos li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px}.passos li::before{grid-row:span 2;margin-top:4px}}
-
-footer.band{padding-block:28px;border-top:1px solid var(--linha);color:var(--cinza);font-size:14px}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-@media(prefers-reduced-motion:reduce){.btn,#c-barra{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Baixar Fivem OS v2</title>
+  <meta name="claude:search" content="Site de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM, com páginas separadas: a inicial, o download (botão, tamanho, avisos e passo a passo para gravar no pen drive e instalar), os programas, os ajustes e o que não vem. Visual cinza-escuro e limpo, com a janela do primeiro login animada na página inicial e um botão do Discord no topo. Parecido com os sites de Windows modificados para jogos, como Tiny11 e AtlasOS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Inconsolata&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="band barra">
- <div class="in topo">
-  <a class="marca" href="#inicio">Fivem OS</a>
-  <a class="btn-discord" id="link-discord" href="https://discord.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
- </div>
-</header>
+  <header class="topo faixa">
+    <div class="conteudo">
+      <a class="marca" href="index.html">Fivem OS</a>
+      <a class="btn-discord" href="https://discord.com/" rel="noopener"><img src="img/discord.svg" width="20" height="20" alt="">Discord</a>
+    </div>
+  </header>
 
-<main>
-<div data-vista="inicio">
- <section class="band hero">
-  <div class="in palco">
-   <div class="txt">
-    <h1>Fivem OS v2</h1>
-    <p class="lead">Windows 10 enxuto para jogar FiveM. No primeiro login ele instala os programas sozinho.</p>
-    <a class="btn" href="#baixar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
-    <p class="criadores">Criado por <b>Ousado, Brenkz e QTA</b></p>
-   </div>
-   <div class="pic">
-    <svg viewBox="104 91 472 190" role="img" aria-labelledby="pic-t">
-     <title id="pic-t">Janela do primeiro login da Fivem OS instalando os programas, com a barra de 0 a 100%</title>
-     <defs><pattern id="claro" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" fill="#767676"/></pattern></defs>
-     <rect x="105" y="92" width="470" height="188" fill="#0c0c0c" stroke="#4a4a4a"/>
-     <rect x="105.5" y="92.5" width="469" height="22" fill="#fff"/>
-     <rect x="112" y="97" width="13" height="13" rx="2" fill="#012456"/>
-     <path d="M115 100.5l3.5 3-3.5 3M119.5 107h3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-     <text id="c-tit" x="132" y="107.5" font-size="9" fill="#000" font-family="Barlow, 'Segoe UI', sans-serif">FiveM OS - 24%</text>
-     <path d="M524 103.5h9M545.5 99.5h8v8h-8zM565 99.5l8 8M573 99.5l-8 8" fill="none" stroke="#111" stroke-width="1"/>
-     <g font-family="Inconsolata, Consolas, monospace" font-size="13">
-      <text x="126" y="136" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
-      <text x="139" y="153" fill="#61d6d6" textLength="234" lengthAdjust="spacingAndGlyphs">FIVEM OS - deixando o Windows pronto</text>
-      <text x="139" y="170" fill="#f9f1a5" textLength="403" lengthAdjust="spacingAndGlyphs">NAO desligue o PC. Ele reinicia sozinho quando chegar em 100%.</text>
-      <text x="126" y="187" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
-      <rect x="132.5" y="203" width="325" height="13" fill="url(#claro)"/>
-      <rect id="c-barra" x="132.5" y="203" width="325" height="13" fill="#16c60c" style="transform:scaleX(.24)"/>
-      <text id="c-pct" x="490" y="214" fill="#f2f2f2" text-anchor="end">24%</text>
-      <text id="c-txt" x="132.5" y="248" fill="#cccccc" textLength="123.5" lengthAdjust="spacingAndGlyphs">Baixando o FiveM...</text>
-     </g>
-    </svg>
-   </div>
-  </div>
- </section>
- <section class="band divisa">
-  <div class="in">
-   <h2>O que vem na ISO</h2>
-   <div class="grade">
-    <a class="cartao" href="#programas"><h3>Programas</h3><p>O que o primeiro login instala sozinho.</p><span>Ver →</span></a>
-    <a class="cartao" href="#ajustes"><h3>Ajustes</h3><p>O que foi mudado no Windows para jogar.</p><span>Ver →</span></a>
-    <a class="cartao" href="#nao-vem"><h3>Não vem</h3><p>O que foi tirado do Windows.</p><span>Ver →</span></a>
-   </div>
-  </div>
- </section>
-</div>
+  <main>
+    <section class="inicio faixa">
+      <div class="conteudo">
+        <div>
+          <h1>Fivem OS v2</h1>
+          <p class="frase">Windows 10 enxuto para jogar FiveM. No primeiro login ele instala os programas sozinho.</p>
+          <a class="btn-download" href="paginas/download.html"><img src="img/download.svg" width="24" height="24" alt="">Download</a>
+          <p class="criadores">Criado por <b>Ousado, Brenkz e QTA</b></p>
+        </div>
 
-<div data-vista="baixar" hidden>
- <section class="band pagina">
-  <div class="in">
-   <a class="voltar" href="#inicio">← Início</a>
-   <h1>Download</h1>
-   <a class="btn" id="link-iso" href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
-   <p class="meta">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
-   <div class="atencao">
-    <h3>Antes de instalar</h3>
-    <ul>
-     <li><b>Sem arquivo de paginação.</b> Se o jogo fechar por falta de memória, ligue em Advanced system settings › Performance › Advanced › Virtual memory.</li>
-     <li><b>Proteções desligadas:</b> Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.</li>
-     <li><b>Sem .NET Framework 3.5.</b> Só programas bem antigos pedem.</li>
-    </ul>
-   </div>
-  </div>
- </section>
- <section class="band divisa">
-  <div class="in">
-   <h2>Como instalar</h2>
-   <ol class="passos">
-    <li><b>Baixe a ISO</b><span>Em Propriedades, ela tem 1.629.519.872 bytes.</span></li>
-    <li><b>Grave no pen drive</b><span>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</span></li>
-    <li><b>Instale do zero</b><span>Dê boot pelo pen drive. Atualizar por cima não funciona.</span></li>
-    <li><b>Primeiro login</b><span>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</span></li>
-    <li><b>Driver de vídeo</b><span>Baixe no site da NVIDIA, AMD ou Intel.</span></li>
-   </ol>
-  </div>
- </section>
-</div>
+        <!-- Janela do primeiro login. Quem anima é o js/script.js -->
+        <div class="janela">
+          <svg viewBox="104 91 472 190" role="img" aria-labelledby="janela-descricao">
+            <title id="janela-descricao">Janela do primeiro login da Fivem OS instalando os programas, com a barra de 0 a 100%</title>
+            <defs>
+              <pattern id="pontos" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" fill="#767676"/></pattern>
+            </defs>
+            <rect x="105" y="92" width="470" height="188" fill="#0c0c0c" stroke="#4a4a4a"/>
+            <rect x="105.5" y="92.5" width="469" height="22" fill="#fff"/>
+            <rect x="112" y="97" width="13" height="13" rx="2" fill="#012456"/>
+            <path d="M115 100.5l3.5 3-3.5 3M119.5 107h3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text id="janela-titulo" x="132" y="107.5" font-size="9" fill="#000" font-family="Barlow, 'Segoe UI', sans-serif">FiveM OS - 24%</text>
+            <path d="M524 103.5h9M545.5 99.5h8v8h-8zM565 99.5l8 8M573 99.5l-8 8" fill="none" stroke="#111" stroke-width="1"/>
+            <g font-family="Inconsolata, Consolas, monospace" font-size="13">
+              <text x="126" y="136" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
+              <text x="139" y="153" fill="#61d6d6" textLength="234" lengthAdjust="spacingAndGlyphs">FIVEM OS - deixando o Windows pronto</text>
+              <text x="139" y="170" fill="#f9f1a5" textLength="403" lengthAdjust="spacingAndGlyphs">NAO desligue o PC. Ele reinicia sozinho quando chegar em 100%.</text>
+              <text x="126" y="187" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
+              <rect x="132.5" y="203" width="325" height="13" fill="url(#pontos)"/>
+              <rect id="janela-barra" x="132.5" y="203" width="325" height="13" fill="#16c60c" style="transform: scaleX(.24)"/>
+              <text id="janela-porcento" x="490" y="214" fill="#f2f2f2" text-anchor="end">24%</text>
+              <text id="janela-texto" x="132.5" y="248" fill="#ccc" textLength="123.5" lengthAdjust="spacingAndGlyphs">Baixando o FiveM...</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
 
-<div data-vista="programas" hidden>
- <section class="band pagina">
-  <div class="in">
-   <a class="voltar" href="#inicio">← Início</a>
-   <h1>Programas</h1>
-   <ul class="lista">
-    <li>FiveM e Rockstar Games Launcher</li>
-    <li>Steam e Discord</li>
-    <li>Chrome e Spotify Lite</li>
-    <li>7-Zip e K-Lite</li>
-    <li>Visual C++ 2015-2022</li>
-   </ul>
-   <p class="mudo">FiveM, Rockstar, Steam, Discord, Chrome e Spotify Lite são baixados no primeiro login, então precisa de internet. O 7-Zip, o K-Lite e o Visual C++ já vêm na ISO.</p>
-  </div>
- </section>
-</div>
+    <section class="faixa linha-em-cima">
+      <div class="conteudo">
+        <h2>O que vem na ISO</h2>
+        <div class="cartoes">
+          <a class="cartao" href="paginas/programas.html"><h3>Programas</h3><p>O que o primeiro login instala sozinho.</p><span>Ver →</span></a>
+          <a class="cartao" href="paginas/ajustes.html"><h3>Ajustes</h3><p>O que foi mudado no Windows para jogar.</p><span>Ver →</span></a>
+          <a class="cartao" href="paginas/nao-vem.html"><h3>Não vem</h3><p>O que foi tirado do Windows.</p><span>Ver →</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div data-vista="ajustes" hidden>
- <section class="band pagina">
-  <div class="in">
-   <a class="voltar" href="#inicio">← Início</a>
-   <h1>Ajustes</h1>
-   <ul class="lista">
-    <li>Plano de energia promax</li>
-    <li>FSO desligado no FiveM e no GTA V</li>
-    <li>GTA V em prioridade alta</li>
-    <li>Rede e USB sem economia de energia</li>
-    <li>Menos serviços e sem telemetria</li>
-   </ul>
-  </div>
- </section>
-</div>
+  <footer class="rodape faixa">
+    <div class="conteudo">
+      <p>Fivem OS v2 · 24/12/2026</p>
+      <p>Projeto não oficial, sem ligação com a Microsoft, o FiveM (Cfx.re) ou a Rockstar Games.</p>
+    </div>
+  </footer>
 
-<div data-vista="nao-vem" hidden>
- <section class="band pagina">
-  <div class="in">
-   <a class="voltar" href="#inicio">← Início</a>
-   <h1>O que não vem</h1>
-   <ul class="lista">
-    <li>Windows Update</li>
-    <li>Microsoft Store</li>
-    <li>Windows Defender (sem antivírus)</li>
-    <li>Edge e OneDrive</li>
-    <li>Impressora e “Redefinir este PC”</li>
-   </ul>
-   <p class="mudo">Bluetooth, Wi-Fi, controles e pesquisa continuam funcionando.</p>
-  </div>
- </section>
-</div>
-
-</main>
-
-<footer class="band">
- <div class="in">
-  <p>Fivem OS v2 · 24/12/2026</p>
-  <p>Projeto não oficial, sem ligação com a Microsoft, o FiveM (Cfx.re) ou a Rockstar Games.</p>
- </div>
-</footer>
-
-<script>
-{
- const vistas=['inicio','baixar','programas','ajustes','nao-vem'];
- const mostrarVista=()=>{
-  const h=location.hash.slice(1),v=vistas.includes(h)?h:'inicio';
-  document.querySelectorAll('[data-vista]').forEach(e=>{e.hidden=e.dataset.vista!==v});
-  scrollTo(0,0);
- };
- addEventListener('hashchange',mostrarVista);
- mostrarVista();
-
- const passos=[[0,'Esperando a area de trabalho ficar pronta...'],[3,'Desligando tarefas agendadas de telemetria...'],[7,'Modo escuro e notificacoes desligadas...'],[10,'Plano de energia promax...'],[13,'Ajustes de FPS...'],[14,'Baixando o Spotify Lite (github.com/TeamAntiLag)...'],[24,'Baixando o FiveM...'],[27,'Menos uso de RAM...'],[40,'Baixando o Google Chrome...'],[44,'Instalando o Google Chrome...'],[50,'Instalando a Steam...'],[57,'Instalando o Discord (fica minimizado, nao precisa mexer)...'],[76,'Instalando o Rockstar Games Launcher...'],[84,'Programas instalados.'],[99,'Finalizando...'],[100,'Pronto! O PC vai reiniciar.']];
- const el=id=>document.getElementById(id);
- const barra=el('c-barra'),pct=el('c-pct'),txt=el('c-txt'),tit=el('c-tit');
- const calmo=matchMedia('(prefers-reduced-motion: reduce)');
- const inicio=6;
- let i=inicio,t=0;
- const mostrar=n=>{
-  const [p,s]=passos[n];
-  barra.style.transition=n===0?'none':'';
-  barra.style.transform='scaleX('+p/100+')';
-  pct.textContent=p+'%';
-  tit.textContent='FiveM OS - '+p+'%';
-  txt.textContent=s;
-  txt.setAttribute('textLength',(s.length*6.5).toFixed(1));
- };
- const proximo=()=>{
-  i=(i+1)%passos.length;
-  mostrar(i);
-  t=setTimeout(proximo,passos[i][0]===100?3000:1500);
- };
- const ligar=()=>{
-  clearTimeout(t);
-  if(calmo.matches){i=inicio;mostrar(i)}else t=setTimeout(proximo,1500);
- };
- calmo.addEventListener?.('change',ligar);
- ligar();
-}
-</script>
+  <script src="js/script.js"></script>
 </body>
 </html>
