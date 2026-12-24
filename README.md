@@ -1,5 +1,8 @@
 <p align="center">
-  <img src=".github/banner.svg" width="100%" alt="Fivem OS v2: Windows 10 enxuto para jogar FiveM. Ao lado, a janela do primeiro login instala os programas, com uma barra de 0 a 100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/banner-escuro.svg">
+    <img src=".github/banner-claro.svg" width="100%" alt="Fivem OS v2: Windows 10 enxuto para jogar FiveM. Ao lado, a janela do primeiro login instala os programas, com uma barra de 0 a 100%">
+  </picture>
 </p>
 
 <p align="center">
