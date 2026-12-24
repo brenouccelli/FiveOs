@@ -506,7 +506,10 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
 71) Nome da ISO (voce pediu): a base continua sendo a Fivem OS de versao mais baixa que ele achar, e
    sai a proxima versao inteira (com a v2 ja la, a v3, e assim por diante). A ISO de 1,71 GB (a que
    saiu com os itens 72 a 76) virou a sua "Fivem OS v1.iso": este zip parte dela e gera a "Fivem OS
-   v2.iso", com os itens 77 a 80 a mais.
+   v2.iso", com os itens 77 a 81 a mais. Se a v2 feita com o zip anterior (sem o item 81 e com o
+   historico do Renan no player) estiver na pasta junto com a v1, ele parte da v1 e gera a v3. Para
+   sair como v2 de novo, renomeie essa v2 para v1 (tirando a de 1,71 GB da pasta): ai ele so
+   acrescenta o que falta.
 72) Tela final de 5 segundos (voce pediu; antes 15). Se a janela dela nao abrir, o aviso de reserva
    do Windows tambem reinicia em 5 segundos.
 73) Chrome tenta de novo se faltar internet (voce pediu): se o Chrome nao instalar no primeiro boot
@@ -621,10 +624,20 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
    do pacote dele (K-Lite 18.5.5 Standard, uns 38 MB a mais na ISO), instalado sem janela no
    primeiro login e sem icone na area de trabalho. Video e musica (mp4, mkv, avi, mov, mp3, wav e
    os outros da lista do Renan) abrem no Media Player Classic, com as configuracoes do Renan
-   (MPC-HCDefault.reg e MPC-HCConfigs.reg). O atalho fica solto no Menu Iniciar (sem a pasta do
-   K-Lite), e o "tocar / adicionar a playlist" do Media Player Classic sai do clique direito das
-   pastas. Ele aparece em Apps & features, como no Renan. So toca video e musica: nao muda FPS nem
-   input lag. No log (C:\Windows\FiveMExtras-log.txt) aparece "K-Lite: instalado" ou um AVISO.
+   (MPC-HCDefault.reg e MPC-HCConfigs.reg). Do MPC-HCConfigs.reg sairam so o historico de videos
+   do PC do Renan (4 arquivos, que apareciam nos recentes) e a pasta de prints dele (voce pediu): o
+   player volta a usar a pasta padrao, e o resto ficou igual. O atalho fica solto no Menu Iniciar
+   (sem a pasta do K-Lite), e o "tocar / adicionar a playlist" do Media Player Classic sai do
+   clique direito das pastas. Ele aparece em Apps & features, como no Renan. So toca video e
+   musica: nao muda FPS nem input lag. No log (C:\Windows\FiveMExtras-log.txt) aparece
+   "K-Lite: instalado" ou um AVISO.
+81) Escrita a mao fora (voce pediu; uns 7 MB no Windows, poucos MB na ISO): saem so o reconhecedor
+   da escrita (com os modelos de idioma), o reconhecedor de gestos da caneta e a personalizacao da
+   escrita (ShapeCollector e InputPersonalization), nas pastas ink de 64 e de 32 bits. Escrever com
+   caneta ou dedo numa tela touch deixa de virar texto. O teclado virtual (o de tela touch) e a
+   tinta do Windows (desenhar com caneta) ficam, e o teclado de verdade nao muda nada. A GGOS vem
+   sem todos eles. Igual aos itens 74 e 77: sai so arquivo solto, sem DISM. No seu PC, nenhum
+   programa aberto carregava nada dessa pasta. Entra na linha "Cortes estilo GGOS: N MB a menos".
 
 
 O QUE ENTROU (Renan Filg v10.5.6 + GGOS 0.9.4 + Memory.7z)

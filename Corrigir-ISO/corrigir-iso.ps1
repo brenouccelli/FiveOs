@@ -21,6 +21,8 @@
 #      alarme e toque, a MS Gothic e os .NET NativeImages (ficam os que o PowerShell usa)
 #  12) Instalador (boot.wim) mais leve (uns 85 MB): copias antigas do WinSxS, servicing de 32 bits, voz do Narrador,
 #      drivers de rede e de servidor e fontes asiaticas do boot. Nada muda no Windows instalado
+#  13) Escrita a mao fora (voce pediu, depois da ISO de 1,71 GB; uns 7 MB): so o reconhecedor da escrita e a
+#      personalizacao dela, como na GGOS. O teclado virtual e a tinta do Windows ficam
 # Os outros scripts da ISO NAO sao trocados: so as linhas que quebram 1, 2 e 3 viram comentario.
 #
 # Use o Corrigir-ISO.bat (dois cliques). Precisa de ~20 GB livres no C:. Usa a sua "Fivem OS v1.iso" (a Fivem OS de versao
@@ -749,7 +751,7 @@ foreach ($e in Get-WindowsImage -ImagePath $wim) {
     #     nenhum; e a GGOS vem sem todos eles. Ficam de fora de proposito: o WMI (o FiveM usa para identificar o PC), a voz
     #     (o Discord /tts e o Chrome usam), os .NET NativeImages que o PowerShell usa (ele abre bem mais rapido com eles;
     #     os outros saem) e o AllJoyn (o "Adicionar dispositivo" do Bluetooth carrega ele).
-    Write-Host '  Cortes estilo GGOS (teclados e fontes asiaticas extras, Migration, Defender, codec RAW, Realidade Mista, Mapas, telemetria, impressora/modem, OneDrive, papeis de parede, corretor, apps sem uso, sons, NativeImages)...' -ForegroundColor Cyan
+    Write-Host '  Cortes estilo GGOS (teclados e fontes asiaticas extras, Migration, Defender, codec RAW, Realidade Mista, Mapas, telemetria, impressora/modem, OneDrive, papeis de parede, corretor, apps sem uso, sons, escrita a mao, NativeImages)...' -ForegroundColor Cyan
     function Tamanho($p) {
         if (-not (Test-Path -LiteralPath $p)) { return [int64]0 }
         if (Test-Path -LiteralPath $p -PathType Leaf) { return [int64](Get-Item -LiteralPath $p -Force).Length }
@@ -777,6 +779,13 @@ foreach ($e in Get-WindowsImage -ImagePath $wim) {
             "$r\$($d.Name)"
         }
     })
+    # Escrita a mao (voce pediu, depois da ISO de 1,71 GB): nas pastas ink de 64 e de 32 bits saem so o reconhecedor da
+    # escrita (com os modelos de idioma), o reconhecedor de gestos da caneta e a personalizacao da escrita (ShapeCollector,
+    # InputPersonalization e os ips*.xml), mais os .mui deles. Ficam o teclado virtual (TabTip, tiptsf, tabskb, as
+    # pastas fsdefinitions...) e a tinta do Windows (InkObj, InkDiv, rtscom, tpcps, Microsoft.Ink). A GGOS vem sem eles,
+    # e no seu PC nenhum programa aberto carregava nada da pasta ink.
+    $ink = "$mount\Program Files\Common Files\microsoft shared\ink", "$mount\Program Files (x86)\Common Files\Microsoft Shared\ink"
+    $escrita = '^(mshw\w*\.dll|hwr\w*\.dat|pen(chs|cht|jpn|kor|usa)\.dll|ips\w+\.xml|Alphabet\.xml|Content\.xml|ShapeCollector\.exe|InputPersonalization\.exe|TabIpsps\.dll|IpsMigrationPlugin\.dll|ThirdPartyNotices\.MSHWLatin\.txt)'
     $cortes = [ordered]@{
         # so os teclados (IME) do japones, coreano e chines: o ABNT2 e o ingles ficam, e letra asiatica continua aparecendo
         'teclados asiaticos' = @('Windows\IME\IMEJP', 'Windows\IME\IMEKR', 'Windows\IME\IMETC', 'Windows\InputMethod\CHS', 'Windows\InputMethod\CHT',
@@ -825,6 +834,11 @@ foreach ($e in Get-WindowsImage -ImagePath $wim) {
         'sons de alarme e toque' = Relativo @(Get-ChildItem "$mount\Windows\Media" -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(Alarm|Ring)' })
         # MS Gothic (japones antigo): a Yu Gothic UI continua mostrando letra japonesa
         'MS Gothic' = @('Windows\Fonts\msgothic.ttc')
+        # escrita a mao: os arquivos de cima ficam so no topo de cada pasta ink (nas subpastas, so os .mui deles)
+        'reconhecimento da escrita a mao' = Relativo @(@(Get-ChildItem -LiteralPath $ink -File -Force -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -match ($escrita + '$') }) +
+            @(Get-ChildItem -LiteralPath $ink -Recurse -File -Force -Filter '*.mui' -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -match ($escrita + '\.mui$') }))
         '.NET NativeImages (menos as do PowerShell)' = $niSai
     }
     $menos = [int64]0; $sobrou = @()
