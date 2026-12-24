@@ -9,6 +9,7 @@
   --cinza: #909090;
   --amarelo: #f9f1a5;
   --discord: #5865f2;
+  --github: #383838;
 }
 
 /* ===== Base ===== */
@@ -114,17 +115,34 @@ a {
   text-decoration: none;
 }
 
+.redes {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-github,
 .btn-discord {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  background: var(--discord);
   color: #fff;
   font: 600 16px/1 Barlow, sans-serif;
   text-decoration: none;
   transition: background .12s;
+}
+
+.btn-github {
+  background: var(--github);
+}
+
+.btn-github:hover {
+  background: #4a4a4a;
+}
+
+.btn-discord {
+  background: var(--discord);
 }
 
 .btn-discord:hover {
@@ -154,6 +172,7 @@ a {
 }
 
 .btn-download img,
+.btn-github img,
 .btn-discord img {
   flex: none;
 }
@@ -357,6 +376,24 @@ a {
   .passos li::before {
     grid-row: span 2;
     margin-top: 4px;
+  }
+}
+
+/* Celular estreito: nome e os dois botões do topo na mesma linha */
+@media (max-width: 420px) {
+  .topo .conteudo {
+    gap: 0 10px;
+  }
+
+  .redes {
+    gap: 6px;
+  }
+
+  .btn-github,
+  .btn-discord {
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 15px;
   }
 }
 
