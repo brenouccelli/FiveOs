@@ -27,18 +27,15 @@ a{color:inherit}
 .hero{background:var(--fundo);color:#fff;padding-top:14px}
 .topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-bottom:clamp(24px,5vw,56px)}
 .marca{font:800 24px/1 "Barlow Condensed",Barlow,sans-serif}
-.topo nav{display:flex;flex-wrap:wrap;column-gap:26px}
-.topo nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
-.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn-discord{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#5865f2;color:#fff;font:600 16px/1 Barlow,sans-serif;text-decoration:none;transition:background .12s}
+.btn-discord:hover{background:#4752c4}
+.btn-discord svg{width:20px;height:20px;flex:none}
 .palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
 .lead{font-size:19px;max-width:24em;margin:14px 0 32px;color:#d0d0d0}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 30px;background:#fff;color:var(--fundo);font:700 20px/1 Barlow,sans-serif;text-decoration:none;border-radius:0;transition:transform .12s,background .12s}
 .btn:hover{background:#e4e4e4}
 .btn:active{transform:translateY(2px)}
 .btn svg{width:24px;height:24px;flex:none}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
-.btn-discord{background:#5865f2;color:#fff}
-.btn-discord:hover{background:#4752c4}
 .meta{margin-top:20px;font-size:15px;color:#a8a8a8}
 .criadores{margin-top:6px;font-size:15px;color:#a8a8a8}
 .criadores b{color:var(--branco);font-weight:600}
@@ -72,16 +69,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24p
  <div class="in">
   <div class="topo">
    <span class="marca">Fivem OS</span>
-   <nav aria-label="Seções"><a href="#o-que-vem">O que vem</a><a href="#instalar">Como instalar</a></nav>
+   <a class="btn-discord" id="link-discord" href="https://discord.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
   </div>
   <div class="palco">
    <div class="txt">
     <h1>Fivem OS v2</h1>
     <p class="lead">Windows 10 enxuto para jogar FiveM. No primeiro login ele instala os programas sozinho.</p>
-    <div class="acoes">
-     <a class="btn" id="link-iso" href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar a ISO</a>
-     <a class="btn btn-discord" id="link-discord" href="https://discord.com/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
-    </div>
+    <a class="btn" id="link-iso" href="https://drive.usercontent.google.com/download?id=1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP&amp;export=download&amp;confirm=t" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
     <p class="meta">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
     <p class="criadores">Criado por <b>Ousado, Brenkz e QTA</b></p>
    </div>
