@@ -1,10 +1,12 @@
 FIVEM OS - O QUE O CORRIGIR-ISO COLOCA NA ISO
 ==============================================
 
-Como usar: deixe a sua "Fivem OS v1.iso" (ou a v1.1, ou a v2) nesta pasta (ou em Downloads) e de
-dois cliques no Corrigir-ISO.bat. Ele gera a proxima versao inteira ao lado dela: com a v2 ja la, a
-"Fivem OS v3.iso" (com a v3 ja la, a v4, e assim por diante; item 71). Se achar mais de uma Fivem
-OS, usa a de versao mais baixa (da o mesmo resultado, e uma ISO nova com problema nao vira base).
+Como usar: deixe a sua "Fivem OS v1.iso" nesta pasta (ou em Downloads) e de dois cliques no
+Corrigir-ISO.bat. Ele gera a proxima versao inteira ao lado dela: a "Fivem OS v2.iso" (com a v2 ja
+la, a v3, e assim por diante; item 71). A v1 agora e a ISO de 1,71 GB, renomeada: a v1 antiga
+precisa sair da pasta ou ganhar outro nome antes (por exemplo "Fivem OS v1 antiga.iso"). Se achar
+mais de uma Fivem OS, usa a de versao mais baixa (da o mesmo resultado, e uma ISO nova com problema
+nao vira base).
 Sem nenhuma Fivem OS, ele usa como antes a fivem-final-nova-N.iso de menor numero, a partir da -3,
 e gera a fivem-final-nova seguinte.
 Nenhuma ISO e apagada nem alterada. O que ja foi feito na ISO usada nao e repetido, e o que mudou
@@ -30,9 +32,10 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
    me avise: ai a chave geral volta a ficar ligada, com os apps desligados um por um.
 8) Programas: cada um e instalado UMA vez so:
    - Visual C++ 2015-2022: SetupComplete da ISO (antes do primeiro login)
-   - 7-Zip, Chrome, Steam, Discord e Rockstar Games Launcher: FiveMExtras (dentro da janela da
-     barra). Chrome, Steam, Discord e Rockstar sao baixados: precisa de internet no
-     primeiro login (a ISO nao aumenta). Detalhes no item 28. O K-Lite saiu (item 29).
+   - 7-Zip, K-Lite (Media Player Classic), Chrome, Steam, Discord e Rockstar Games Launcher:
+     FiveMExtras (dentro da janela da barra). Chrome, Steam, Discord e Rockstar sao baixados:
+     precisa de internet no primeiro login (a ISO nao aumenta). Detalhes no item 28. O K-Lite
+     tinha saido (item 29) e voltou (item 80).
    - Spotify Lite e FiveM: setup.ps1, os dois baixados no primeiro login (o Spotify Lite
      saiu de dentro da ISO, item 30, e instala sem janela, item 45). O FiveM termina de baixar
      na primeira vez que abrir.
@@ -128,11 +131,9 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
      Se o instalador passar de 10 minutos, ele e fechado e o resto continua. Se o launcher abrir
      sozinho no final, ele e fechado.
    - No log (C:\Windows\FiveMExtras-log.txt) aparece uma linha de cada: "pronto" ou "AVISO".
-29) K-Lite Codec Pack (Media Player Classic) NAO vem mais (voce pediu): ele nao muda atraso nem
-   fluidez do Windows, so toca video. A ISO fica uns 38 MB menor. Corrigido depois da v2: esta
-   FiveM OS nao tem o Windows Media Player (conferido na v2), entao video e musica (mp4, mp3, mkv,
-   wav...) ficam sem programa para abrir. Se precisar, baixe um player pelo Chrome (o K-Lite, por
-   exemplo).
+29) K-Lite Codec Pack (Media Player Classic) tinha saido (voce pediu): ele nao muda atraso nem
+   fluidez do Windows, so toca video. Mas esta FiveM OS nao tem o Windows Media Player (conferido
+   na v2), entao video e musica ficavam sem programa para abrir. Ele voltou no item 80.
 30) Spotify Lite NAO vem mais dentro da ISO (89 MB a menos, voce escolheu). O setup.ps1 baixa ele no
    primeiro login, do link dos criadores (github.com/TeamAntiLag/SpotifyLite, versao v1.0.0), e
    instala sem janela (item 45). O arquivo baixado e conferido (SHA-256): so instala se for o mesmo
@@ -502,11 +503,10 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
      Chrome abrir sozinho, com que endereco e quem abriu. Se o aviso ainda aparecer, me manda essas
      linhas que da para achar a causa exata.
    No setup-log.txt: "Som: parado durante a instalacao (volta em 99%)" e "Som: de volta".
-71) Nome da ISO (voce pediu): a base continua sendo a Fivem OS de versao mais baixa que ele achar (a
-   sua "Fivem OS v1.1.iso", ou a v1), e agora sai a proxima versao inteira: a "Fivem OS v2.iso" (com a
-   v2 ja la, a v3, e assim por diante). A v2 sai com tudo o que ja estava na v1.1 mais os itens 72
-   a 76. Com a v1 e a v2 na pasta, este zip gera a "Fivem OS v3.iso" (partindo da v1), com os itens
-   77 e 78 a mais.
+71) Nome da ISO (voce pediu): a base continua sendo a Fivem OS de versao mais baixa que ele achar, e
+   sai a proxima versao inteira (com a v2 ja la, a v3, e assim por diante). A ISO de 1,71 GB (a que
+   saiu com os itens 72 a 76) virou a sua "Fivem OS v1.iso": este zip parte dela e gera a "Fivem OS
+   v2.iso", com os itens 77 a 80 a mais.
 72) Tela final de 5 segundos (voce pediu; antes 15). Se a janela dela nao abrir, o aviso de reserva
    do Windows tambem reinicia em 5 segundos.
 73) Chrome tenta de novo se faltar internet (voce pediu): se o Chrome nao instalar no primeiro boot
@@ -561,15 +561,8 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
    nao usam o .NET 3.5; so alguns programas e jogos bem antigos pedem ele.
    Somando os itens 74 e 75, a ISO deve cair de uns 2,18 GB para perto de 1,65 GB (estimativa: os 640
    MB de dentro do Windows sao comprimidos no install.esd e viram uns 250 a 300 MB).
-76) FSO ligado no FiveM e no GTA V (voce pediu): a cada login, o ajustes-fps.ps1 da ISO desligava as
-   "otimizacoes de tela inteira" (FSO) do FiveM.exe, do GTAProcess do FiveM e do GTA5.exe (Steam,
-   Rockstar e Epic). Assim o jogo pegava a tela cheia exclusiva, e o Alt+Tab para o Windows demorava
-   (a tela fica preta um instante). Agora eles ficam como no Windows original: o Alt+Tab e na hora, e
-   FPS e input lag ficam praticamente iguais. A preferencia de GPU "Alto desempenho" deles continua.
-   Quem quiser o FSO desligado num jogo pode marcar "Disable fullscreen optimizations" nas
-   Propriedades do .exe (aba Compatibility): o script nao mexe mais nisso. Num Windows ja instalado
-   com uma ISO antiga, continua desligado ate instalar a v2, porque o script de login de la coloca de
-   volta. No Corrigir-ISO aparece "ajustes-fps.ps1: FiveM e GTA V com o FSO ligado".
+76) FSO ligado no FiveM e no GTA V (voce pediu, por causa do Alt+Tab lento): foi assim na ISO de
+   1,71 GB. Depois voce pediu o FSO desligado de novo, para testar jogando: item 79.
 77) Mais cortes no estilo da GGOS (voce pediu, depois da v2; uns 135 MB a menos na ISO). Sai do
    Windows instalado:
    - o instalador do OneDrive (27 MB): o OneDrive ja era bloqueado (R.reg) e nunca instalava;
@@ -613,16 +606,33 @@ Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
    o boot.wim dela tem 224 MB (o da v2, 418 MB). No Corrigir-ISO aparece "Instalador (boot.wim): N
    MB a menos". Se o Windows nao deixar salvar, aparece um AVISO e o boot.wim fica como estava (a
    ISO funciona igual, so fica maior).
-   Somando os itens 77 e 78, a ISO deve cair de 1,71 GB para perto de 1,5 GB (estimativa: confira
-   no Explorador).
+   Somando os itens 77 e 78, e com os 38 MB do K-Lite de volta (item 80), a ISO deve cair de 1,71 GB
+   para perto de 1,55 GB (estimativa: confira no Explorador).
+79) FSO desligado de novo no FiveM e no GTA V (voce pediu: voce testa jogando no seu PC e diz se
+   ficou ruim). A cada login, o ajustes-fps.ps1 da ISO volta a marcar "Disable fullscreen
+   optimizations" no FiveM.exe, no GTAProcess do FiveM e no GTA5.exe (Steam, Rockstar e Epic), como
+   era ate a v1.1: o jogo pega a tela cheia exclusiva, e o Alt+Tab para o Windows volta a demorar
+   um instante (a tela fica preta rapido). A ISO de 1,71 GB veio sem essas linhas: o Corrigir-ISO
+   coloca elas de volta, iguais as originais (testado numa copia do arquivo da sua ISO: o trecho
+   ficou igual ao original, e o resto do arquivo nao mudou). A preferencia de GPU "Alto
+   desempenho" deles continua igual. No Corrigir-ISO aparece "ajustes-fps.ps1: FiveM e GTA V com o
+   FSO desligado de novo".
+80) K-Lite Codec Pack de volta (voce pediu), do mesmo jeito do Windows do Renan: o mesmo instalador
+   do pacote dele (K-Lite 18.5.5 Standard, uns 38 MB a mais na ISO), instalado sem janela no
+   primeiro login e sem icone na area de trabalho. Video e musica (mp4, mkv, avi, mov, mp3, wav e
+   os outros da lista do Renan) abrem no Media Player Classic, com as configuracoes do Renan
+   (MPC-HCDefault.reg e MPC-HCConfigs.reg). O atalho fica solto no Menu Iniciar (sem a pasta do
+   K-Lite), e o "tocar / adicionar a playlist" do Media Player Classic sai do clique direito das
+   pastas. Ele aparece em Apps & features, como no Renan. So toca video e musica: nao muda FPS nem
+   input lag. No log (C:\Windows\FiveMExtras-log.txt) aparece "K-Lite: instalado" ou um AVISO.
 
 
 O QUE ENTROU (Renan Filg v10.5.6 + GGOS 0.9.4 + Memory.7z)
 ------------------------------------------------------------
 Renan v10.5.6
   - Sem hibernacao (o plano RenanFilg saiu: nunca ficava ativo, item 55)
-  - Programas padrao: Chrome (internet) e 7-Zip (zip/rar). Video e musica ficam sem programa: esta
-    FiveM OS nao tem o Windows Media Player, e o MPC-HC saiu com o K-Lite (item 29)
+  - Programas padrao: Chrome (internet), 7-Zip (zip/rar) e Media Player Classic do K-Lite (video e
+    musica, item 80)
   - BCDEdit: dynamic tick off, menu de boot classico (F8), Last Known Good e timeout 7 (hypervisor
     off fica no tweaks.ps1 da ISO)
   - R.reg (privacidade, Game Bar off, notificacoes off, barra de tarefas, Explorer, Steam etc.),

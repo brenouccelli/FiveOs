@@ -39,7 +39,8 @@ powercfg -attributes 54533251-82be-4824-96c1-47b60b740d00 5d76a2ca-e8c0-402f-a13
 :: ------------------------------------------------------------------ 2. Programas
 :: Visual C++ 2015-2022: o SetupComplete da ISO instala. O Ninite do setup.ps1 foi desligado: 7-Zip, Chrome
 :: e Steam sao instalados aqui. Discord e Rockstar Games Launcher voltaram (pedido do usuario), pelo apps.ps1.
-:: Spotify Lite e FiveM: setup.ps1. Aqui: 7-Zip, Chrome, Steam, Discord e Rockstar. O K-Lite saiu (pedido do usuario).
+:: Spotify Lite e FiveM: setup.ps1. Aqui: 7-Zip, K-Lite (player MPC), Chrome, Steam, Discord e Rockstar. O K-Lite
+:: voltou depois da v2 (pedido do usuario, igual ao Windows do Renan).
 echo - Instalando 7-Zip...
 >"%PROG%" echo 36 Instalando o 7-Zip...
 :: o passo do Spotify Lite (setup.ps1) normalmente ja instalou este mesmo 7-Zip: ai nao instala de novo (mais rapido)
@@ -48,6 +49,12 @@ if exist "%ProgramFiles%\7-Zip\7z.exe" (
 ) else (
     start /wait "" msiexec /i "%X%7z2301-x64.msi" /quiet /norestart
 )
+:: K-Lite Codec Pack (voce pediu de volta, igual ao Windows do Renan): o mesmo instalador do pacote dele (18.5.5
+:: Standard), sem icone na area de trabalho. Instala os codecs e o Media Player Classic, que abre video e musica.
+echo - Instalando K-Lite Codec Pack (Media Player Classic)...
+>"%PROG%" echo 37 Instalando o K-Lite (Media Player Classic)...
+start /wait "" "%X%K-Lite_Codec_Pack_1855_Standard.exe" /VERYSILENT /NORESTART /MERGETASKS=!desktopicon,!desktopicon\user
+if exist "%ProgramFiles(x86)%\K-Lite Codec Pack\MPC-HC64\mpc-hc64.exe" (echo K-Lite: instalado>> "%LOG%") else (echo AVISO: o K-Lite nao instalou>> "%LOG%")
 echo - Baixando e instalando Google Chrome, Steam, Discord e Rockstar Games Launcher...
 :: o apps.ps1 escreve o andamento dele (38 a 84%)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%X%apps.ps1" >>"%LOG%" 2>&1
@@ -78,8 +85,14 @@ regedit.exe /s "%X%regs\ggos-visual.reg"
 regedit.exe /s "%X%regs\ggos-autologger.reg"
 regedit.exe /s "%X%regs\7-ZipDefault.reg"
 regedit.exe /s "%X%regs\7-ZipConfigs.reg"
+:: Media Player Classic: os tipos de arquivo e as configuracoes do Renan
+regedit.exe /s "%X%regs\MPC-HCDefault.reg"
+regedit.exe /s "%X%regs\MPC-HCConfigs.reg"
 :: Steam mais leve (Renan)
 for %%v in (SmoothScrollWebViews DWriteEnable StartupMode H264HWAccel DPIScaling GPUAccelWebViews) do reg add "HKCU\SOFTWARE\Valve\Steam" /v %%v /t REG_DWORD /d 0 /f >nul 2>&1
+:: sem o "tocar/adicionar a playlist" do Media Player Classic no clique direito das pastas (Renan)
+reg delete "HKCR\Directory\shell\mplayerc64.enqueue" /f >nul 2>&1
+reg delete "HKCR\Directory\shell\mplayerc64.play" /f >nul 2>&1
 reg add "HKLM\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked" /v "{e2bf9676-5f8f-435c-97eb-11607a5bedf7}" /t REG_SZ /d "" /f >nul 2>&1
 reg add "HKLM\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked" /v "{e2bf9676-5f8f-435c-97eb-11607a5bedf7}" /t REG_SZ /d "" /f >nul 2>&1
 :: GTA 5 em prioridade alta (voce pediu): o Windows abre o GTA5.exe (Legacy) e o GTA5_Enhanced.exe ja com a
@@ -206,8 +219,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%X%qos.ps1" >>"%LOG%" 2>&1
 echo - Programas padrao...
 >"%PROG%" echo 92 Programas padrao e barra de tarefas...
 for %%e in (http https .htm .html .pdf) do "%X%SetUserFTA.exe" %%e ChromeHTML >nul 2>&1
-:: Video e musica: Windows Media Player (o K-Lite saiu). So os tipos que o Media Player registra neste Windows.
-for %%e in (mp4 mp3 mkv wmv wav avi wma m4a mov) do reg query "HKCR\WMP11.AssocFile.%%e" >nul 2>&1 && "%X%SetUserFTA.exe" .%%e WMP11.AssocFile.%%e >nul 2>&1
+:: Video e musica: Media Player Classic do K-Lite (voce pediu de volta; mesma lista do Renan). So os tipos que o
+:: Media Player Classic registrou (esta ISO nao tem o Windows Media Player).
+for %%e in (mp4 mp3 mkv wmv wav avi wma m4a mov webm opus) do reg query "HKCR\mplayerc64.%%e" >nul 2>&1 && "%X%SetUserFTA.exe" .%%e mplayerc64.%%e >nul 2>&1
 for %%e in (7z gz iso rar tar taz tgz wim esd zip) do "%X%SetUserFTA.exe" .%%e 7-Zip.%%e >nul 2>&1
 for %%e in (jpg jpeg png bmp gif tif tiff ico) do "%X%SetUserFTA.exe" .%%e PhotoViewer.FileAssoc.Tiff >nul 2>&1
 :: Barra de tarefas: so o Explorador, o Chrome nao vem fixado (FixarTaskbar do Renan, sem o RenanFilgCleaner que nao vem no pacote)
@@ -235,6 +249,8 @@ for %%k in ("WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{710f4c1c-cc
 )
 :: Atalhos soltos no Menu Iniciar (Renan)
 set "SM=%PROGRAMDATA%\Microsoft\Windows\Start Menu\Programs"
+move "%SM%\K-Lite Codec Pack\Media Player Classic.lnk" "%SM%\" >nul 2>&1
+rmdir /s /q "%SM%\K-Lite Codec Pack" >nul 2>&1
 move "%SM%\7-Zip\7-Zip File Manager.lnk" "%SM%\" >nul 2>&1
 rmdir /s /q "%SM%\7-Zip" >nul 2>&1
 
@@ -343,7 +359,7 @@ icacls "%SYSTEMDRIVE%\Windows.old" /grant Administrators:F /T >nul 2>&1
 rd /s /q "%SYSTEMDRIVE%\Windows.old" >nul 2>&1
 echo - Esperando instaladores terminarem...
 >"%PROG%" echo 96 Esperando os instaladores terminarem...
-powershell -NoProfile -Command "$fim=(Get-Date).AddMinutes(10); while ((Get-Process msiexec,TiWorker,Spotify-Lite -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -ne 'msiexec' -or $_.SessionId -ne 0 }) -and (Get-Date) -lt $fim) { Start-Sleep 5 }" >nul 2>&1
+powershell -NoProfile -Command "$fim=(Get-Date).AddMinutes(10); while ((Get-Process msiexec,TiWorker,K-Lite*,Spotify-Lite -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -ne 'msiexec' -or $_.SessionId -ne 0 }) -and (Get-Date) -lt $fim) { Start-Sleep 5 }" >nul 2>&1
 echo Fim: %date% %time% >> "%LOG%"
 echo.
 echo ==========================================================================

@@ -3,7 +3,8 @@
 # (este mesmo arquivo, com -Trabalho), uma coisa depois da outra:
 #   1) os ajustes da ISO, os mesmos de antes: tarefas de telemetria, fundo preto, efeitos visuais, modo escuro,
 #      notificacoes, energia, teclado e mouse, boot, FPS, Spotify Lite, FiveM, RAM e tweaks;
-#   2) o FiveMExtras (antes era a segunda janela): 7-Zip, Chrome, Steam, Discord, Rockstar, registro e limpeza;
+#   2) o FiveMExtras (antes era a segunda janela): 7-Zip, K-Lite, Chrome, Steam, Discord, Rockstar, registro e
+#      limpeza;
 #   3) Remote Desktop Connection fora (desinstalador do proprio Windows, fora da tela).
 # Enquanto tudo isso roda, um vigia fecha o aviso "Restrictions" e minimiza o Chrome se ele abrir sozinho (e, se o
 # Spotify Lite precisar da janela do instalador dele, poe essa janela na frente de tudo).

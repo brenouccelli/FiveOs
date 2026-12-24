@@ -14,7 +14,8 @@
 #      extras das fontes asiaticas, Migration, restos do Defender, codec RAW, Realidade Mista, Mapas, telemetria e os
 #      drivers de impressora e modem (que antes nao saiam). So arquivos soltos: nenhum pacote ou recurso do Windows
 #   9) Pasta sources da ISO so com o que a instalacao pelo boot usa (uns 220 MB a menos)
-#  10) FiveM e GTA V com o FSO (otimizacoes de tela inteira) ligado, como no Windows original: Alt+Tab rapido
+#  10) FiveM e GTA V com o FSO (otimizacoes de tela inteira) desligado, a tela cheia exclusiva de sempre (voce pediu de
+#      volta, depois da v2). Partindo da ISO de 1,71 GB, as linhas do FSO voltam ao ajustes-fps.ps1
 #  11) Mais cortes no estilo da GGOS (uns 135 MB a menos na ISO): o instalador do OneDrive, papeis de parede e fotos da
 #      tela de bloqueio, o corretor ortografico em ingles, fontes asiaticas do boot, 8 apps do sistema sem uso, sons de
 #      alarme e toque, a MS Gothic e os .NET NativeImages (ficam os que o PowerShell usa)
@@ -33,8 +34,9 @@ param([string]$Iso = "", [string]$Work = "C:\ISO_corrigir", [string]$Saida = "")
 $ErrorActionPreference = 'Stop'
 
 if (-not $Iso) {
-    # Base: a Fivem OS de versao mais baixa (voce renomeou a v3 para "Fivem OS v1.iso": e ela). Conta tambem as vN.M
-    # (v1.1, v1.2...). Sem nenhuma Fivem OS, a fivem-final-nova-N.iso de menor numero, a partir da -3, como antes.
+    # Base: a Fivem OS de versao mais baixa (agora a ISO de 1,71 GB, que voce renomeou para "Fivem OS v1.iso": sai a
+    # v2). Conta tambem as vN.M (v1.1, v1.2...). Sem nenhuma Fivem OS, a fivem-final-nova-N.iso de menor numero, a
+    # partir da -3, como antes.
     # Todas sairam deste script, que nao refaz o que ja esta nelas: partir de qualquer uma da o mesmo resultado.
     # Procura nesta pasta, em Downloads e nas pastas dentro de Downloads (com a mesma versao, vale a desta pasta).
     $Iso = $null
@@ -293,7 +295,8 @@ function TirarRunOnceExtras($sc) {
 }
 # ajustes-fps.ps1: nao copia, nao mexe e nao importa mais o "Base Profile.nip" (voce ja tem o seu).
 # Era o Save desse arquivo que dava "acesso negado". MPO e P0 State continuam (uma vez por versao do driver).
-# E nao desliga mais o FSO (otimizacoes de tela inteira) do FiveM e do GTA V (voce pediu; veja mais abaixo).
+# E o FSO (otimizacoes de tela inteira) do FiveM e do GTA V fica desligado, como sempre foi (voce pediu de volta; veja
+# mais abaixo).
 function ArrumarAjustesFps($af) {
     if (-not (Test-Path $af)) { return }
     $a = [IO.File]::ReadAllText($af)
@@ -308,14 +311,26 @@ function ArrumarAjustesFps($af) {
     # Importacao do .nip no driver. A marca da versao do driver fica, para MPO e P0 State nao repetirem todo login
     $b = ([regex]'(?ms)^[ \t]*# Perfil do NVIDIA Profile Inspector[^\r\n]*\r?\n.*?^[ \t]*if \(\$perfilOk\) \{[ \t]*([^\r\n]*?)[ \t]*\}[ \t]*(\r?\n|\z)').Replace($b, "# (FiveM OS: sem importar o Base Profile.nip)$nl" + '$1$2', 1)
     $semNip = $b
-    # FSO (voce pediu): a cada login o script gravava "Disable fullscreen optimizations" no FiveM.exe, no GTAProcess do
-    # FiveM e no GTA5.exe. Com isso o jogo pegava a tela cheia exclusiva e o Alt+Tab para o Windows demorava. Agora
-    # eles ficam como no Windows original (Alt+Tab na hora). A preferencia de GPU "Alto desempenho" deles continua.
-    $b = ([regex]'(?m)^(?:[ \t]*# Tela cheia exclusiva[^\r\n]*\r?\n)?[ \t]*\$camadas[ \t]*=[^\r\n]*AppCompatFlags\\Layers[^\r\n]*\r?\n[ \t]*if[ \t]*\(-not \(Test-Path \$camadas\)\)[^\r\n]*\r?\n').Replace($b, "# (FiveM OS: FiveM e GTA V com as otimizacoes de tela inteira do Windows, como no original: Alt+Tab rapido)$nl", 1)
-    $b = ([regex]'(?m)^[ \t]*if[ \t]*\(-not \(Get-Item \$camadas\)\.GetValue\(\$j\.FullName\)\)[ \t]*\{[ \t]*\r?\n[^\r\n]*DISABLEDXMAXIMIZEDWINDOWEDMODE[^\r\n]*\r?\n(?:[^\r\n]*\bLog\b[^\r\n]*\r?\n)?[ \t]*\}[ \t]*\r?\n').Replace($b, '', 1)
-    if ($b -match 'DISABLEDXMAXIMIZEDWINDOWEDMODE|\$camadas\b') {
-        $b = $semNip
-        Write-Host "  ATENCAO: nao reconheci a parte do FSO no $af. O FiveM e o GTA V continuam com o FSO desligado. Me mande esse arquivo." -ForegroundColor Yellow
+    # FSO desligado de novo no FiveM e no GTA V (voce pediu, depois da v2: voce testa jogando no seu PC). A cada login
+    # o script grava "Disable fullscreen optimizations" no FiveM.exe, no GTAProcess do FiveM e no GTA5.exe (tela cheia
+    # exclusiva), como era ate a v1.1. A ISO gerada com o Corrigir-ISO anterior (a de 1,71 GB) veio sem essas linhas, so
+    # com a linha de comentario abaixo no lugar: elas voltam iguais as originais. A preferencia de GPU continua igual.
+    $marcaFso = '# (FiveM OS: FiveM e GTA V com as otimizacoes de tela inteira do Windows, como no original: Alt+Tab rapido)'
+    if ($b.Contains($marcaFso)) {
+        $fso = '# Tela cheia exclusiva de verdade: sem as "otimizacoes de tela inteira" (so nos executaveis do jogo)' + $nl +
+            '$camadas = ''HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers''' + $nl +
+            'if (-not (Test-Path $camadas)) { New-Item $camadas -Force | Out-Null }' + $nl +
+            'foreach ($j in Get-Item $jogos -ErrorAction SilentlyContinue) {' + $nl +
+            '    if (-not (Get-Item $camadas).GetValue($j.FullName)) {' + $nl +
+            '        New-ItemProperty $camadas -Name $j.FullName -Value ''~ DISABLEDXMAXIMIZEDWINDOWEDMODE'' -PropertyType String -Force | Out-Null' + $nl +
+            '        Log "Tela cheia exclusiva: $($j.FullName)"' + $nl +
+            '    }' + $nl
+        # no texto de troca do regex o $ e especial: $$ vira um $ so
+        $b = ([regex]('(?m)^[ \t]*' + [regex]::Escape($marcaFso) + '[ \t]*\r?\n[ \t]*foreach[ \t]*\(\$j in Get-Item \$jogos -ErrorAction SilentlyContinue\)[ \t]*\{[ \t]*\r?\n')).Replace($b, $fso.Replace('$', '$$'), 1)
+        if ($b.Contains($marcaFso)) {
+            $b = $semNip
+            Write-Host "  ATENCAO: nao reconheci a parte do FSO no $af. O FiveM e o GTA V ficam com o FSO ligado. Me mande esse arquivo." -ForegroundColor Yellow
+        }
     }
     if ($b -eq $a) { return }
     $erros = $null; [System.Management.Automation.Language.Parser]::ParseInput($b, [ref]$null, [ref]$erros) | Out-Null
@@ -323,7 +338,7 @@ function ArrumarAjustesFps($af) {
     $cod = if ($b -match '[^\x00-\x7F]') { New-Object Text.UTF8Encoding $true } else { New-Object Text.ASCIIEncoding }
     [IO.File]::WriteAllText($af, $b, $cod)
     if ($semNip -ne $a) { Write-Host "  ajustes-fps.ps1: sem copiar, mexer ou importar o Base Profile.nip ($af)" -ForegroundColor Green }
-    if ($b -ne $semNip) { Write-Host "  ajustes-fps.ps1: FiveM e GTA V com o FSO ligado, como no Windows original (Alt+Tab rapido) ($af)" -ForegroundColor Green }
+    if ($b -ne $semNip) { Write-Host "  ajustes-fps.ps1: FiveM e GTA V com o FSO desligado de novo (tela cheia exclusiva, como ate a v1.1) ($af)" -ForegroundColor Green }
 }
 # tweaks.ps1: alguns "Autologger" (NetCore, RadioMgr...) sao protegidos pelo Windows e o Set-ItemProperty
 # enchia a tela de erro vermelho. Agora ele pula esses em silencio (os outros continuam desligados).
