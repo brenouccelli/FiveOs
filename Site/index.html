@@ -4,90 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baixar Fivem OS v2</title>
-<meta name="claude:search" content="Página de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM. Tem o botão para baixar a ISO, o tamanho e a base, o que vem instalado, o que foi tirado, os avisos e o passo a passo para gravar no pen drive e instalar. Visual azul e preto, com um monitor desenhado mostrando a barra de instalação do primeiro login e um pen drive. Parecida com as páginas de download de Windows modificados para jogos, como Tiny11 e AtlasOS.">
+<meta name="claude:search" content="Página de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM. Tem o botão para baixar a ISO, o tamanho e a base, o que vem instalado, o que foi tirado, os avisos e o passo a passo para gravar no pen drive e instalar. Visual azul e preto, limpo, com um monitor desenhado mostrando a barra de instalação do primeiro login e um pen drive. Parecida com as páginas de download de Windows modificados para jogos, como Tiny11 e AtlasOS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Inconsolata&display=swap">
 <style>
-:root{color-scheme:dark;--azul:#0063b1;--preto:#0c0c0c;--branco:#f2f2f2;--cinza:#a9a9a9;--linha:#2b2b2b;--amarelo:#f9f1a5}
+:root{color-scheme:dark;--azul:#0063b1;--preto:#0c0c0c;--branco:#f2f2f2;--texto:#c9c9c9;--cinza:#909090;--linha:#222;--amarelo:#f9f1a5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--preto);color:var(--branco);font:17px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin-inline:auto}
+body{margin:0;background:var(--preto);color:var(--branco);font:17px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin-inline:auto}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 h1{font-size:clamp(44px,6vw,52px);font-weight:800}
-h2{font-size:clamp(34px,4vw,44px);font-weight:800;margin-bottom:clamp(22px,3vw,34px)}
-h3{font-size:24px;font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(30px,3.4vw,38px);font-weight:700;margin-bottom:clamp(26px,3vw,40px)}
+h3{font-size:22px;font-weight:700;margin-bottom:10px}
 p{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:4px}
 
 .hero{background:var(--azul);color:#fff;padding-top:14px}
-.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-bottom:clamp(20px,4vw,44px)}
-.marca{font:800 26px/1 "Barlow Condensed",Barlow,sans-serif}
-.topo nav{display:flex;flex-wrap:wrap;column-gap:22px}
-.topo nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-bottom:clamp(24px,5vw,56px)}
+.marca{font:800 24px/1 "Barlow Condensed",Barlow,sans-serif}
+.topo nav{display:flex;flex-wrap:wrap;column-gap:26px}
+.topo nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
 .topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"txt pic" "ficha pic";column-gap:clamp(28px,4vw,64px);align-items:center}
-.txt{grid-area:txt;align-self:end}
-.pic{grid-area:pic}
-.lead{font-size:19px;max-width:30em;margin:16px 0 30px}
+.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{font-size:19px;max-width:24em;margin:14px 0 32px;color:#e6f0fa}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 30px;background:#fff;color:var(--preto);font:700 20px/1 Barlow,sans-serif;text-decoration:none;border-radius:10px;box-shadow:0 6px 0 #003f72;transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #003f72}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #003f72}
 .btn svg{width:24px;height:24px;flex:none}
-.ficha{grid-area:ficha;align-self:start;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px;margin:28px 0 0;font-size:16px}
-.ficha dt{color:#cfe2f3}
-.ficha dd{margin:0;font-weight:600}
+.meta{margin-top:20px;font-size:15px;color:#d8e8f6}
 .pic svg{display:block;width:100%;height:auto}
 #c-barra{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s ease}
-@media(max-width:860px){.palco{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "pic" "ficha";row-gap:30px}.ficha{margin:0}.pic{max-width:620px}}
+@media(max-width:860px){.palco{grid-template-columns:minmax(0,1fr)}.pic{max-width:620px}}
 
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,3vw,48px)}
-.cols ul{list-style:none;margin:0;padding:0}
-.cols li{padding:9px 0;border-top:1px solid var(--linha)}
-.cols li:last-child{border-bottom:1px solid var(--linha)}
-.nao li{position:relative;padding-left:22px}
-.nao li::before{content:"";position:absolute;left:2px;top:21px;width:11px;height:2px;background:var(--amarelo)}
-.obs{color:var(--cinza);font-size:15px;margin-top:14px}
-.obs b{color:var(--branco);font-weight:600}
-@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px)}
+.grade li{color:var(--texto);padding:3px 0}
+.mudo{color:var(--cinza);font-size:15px;margin-top:12px}
+.atencao{margin-top:clamp(44px,6vw,72px);padding-top:clamp(32px,4vw,44px);border-top:1px solid var(--linha)}
+.atencao li{color:var(--texto);padding:4px 0}
+.atencao b{color:var(--amarelo);font-weight:600}
+@media(max-width:860px){.grade{grid-template-columns:minmax(0,1fr)}}
 
-.aten{margin-top:clamp(44px,6vw,72px)}
-.aten h3{font-size:clamp(28px,3vw,34px);margin-bottom:20px}
-.aten ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}
-.aten li{color:#d4d4d4}
-.aten b{display:block;color:var(--amarelo);font:700 22px/1.15 "Barlow Condensed",Barlow,sans-serif;margin-bottom:6px}
-@media(max-width:860px){.aten ul{grid-template-columns:minmax(0,1fr)}}
+.divisa{border-top:1px solid var(--linha)}
+.passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(18px,2.4vw,32px);counter-reset:p}
+.passos li{counter-increment:p}
+.passos li::before{content:counter(p);display:block;font:700 16px/1 Barlow,sans-serif;color:#76b9ed;margin-bottom:10px}
+.passos b{display:block;font:700 21px/1.15 "Barlow Condensed",Barlow,sans-serif;margin-bottom:6px}
+.passos span{display:block;color:var(--texto);font-size:16px}
+@media(max-width:860px){.passos{grid-template-columns:minmax(0,1fr);gap:20px}.passos li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px}.passos li::before{grid-row:span 2;margin-top:4px}}
 
-.azul{background:var(--azul);color:#fff}
-.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(16px,2vw,28px);counter-reset:p}
-.passos li{counter-increment:p;border-top:5px solid #fff;padding-top:16px}
-.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;background:#fff;color:var(--azul);font:700 19px/1 Barlow,sans-serif;border-radius:5px}
-.passos b{display:block;font:700 23px/1.1 "Barlow Condensed",Barlow,sans-serif;margin-bottom:6px}
-.passos span{display:block;color:#e2eef9;font-size:16px}
-@media(max-width:1000px){.passos{grid-template-columns:minmax(0,1fr);gap:22px}.passos li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:16px;border-top:0;padding-top:0}.passos li::before{grid-row:span 2;margin:0}}
-
-footer.band{padding-block:28px;color:var(--cinza);font-size:15px}
+footer.band{padding-block:28px;border-top:1px solid var(--linha);color:var(--cinza);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-footer b{color:var(--branco);font-weight:600}
 @media(prefers-reduced-motion:reduce){.btn,#c-barra{transition:none}}
 </style>
 </head>
 <body>
-<header class="hero band" id="baixar">
+<header class="hero band">
  <div class="in">
   <div class="topo">
    <span class="marca">Fivem OS</span>
-   <nav aria-label="Seções"><a href="#o-que-vem">O que vem</a><a href="#instalar">Como instalar</a><a href="#baixar">Baixar</a></nav>
+   <nav aria-label="Seções"><a href="#o-que-vem">O que vem</a><a href="#instalar">Como instalar</a></nav>
   </div>
   <div class="palco">
    <div class="txt">
     <h1>Fivem OS v2</h1>
-    <p class="lead">Um Windows 10 enxuto, feito para jogar FiveM. No primeiro login ele instala sozinho o FiveM, a Steam, o Discord, o Chrome e o resto, e reinicia o PC quando termina.</p>
+    <p class="lead">Windows 10 enxuto para jogar FiveM. No primeiro login ele instala os programas sozinho.</p>
     <a class="btn" id="link-iso" href="https://drive.google.com/file/d/1xQ86rdnqRHFPmn6DDgMioifTcH9t7WUP/view?usp=sharing" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar a ISO</a>
+    <p class="meta">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
    </div>
    <div class="pic">
     <svg viewBox="0 0 680 500" role="img" aria-labelledby="pic-t">
@@ -97,9 +84,8 @@ footer b{color:var(--branco);font-weight:600}
       <pattern id="claro" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" fill="#767676"/></pattern>
       <linearGradient id="brilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
      </defs>
-     <rect x="60" y="44" width="600" height="360" rx="16" fill="#00589f"/>
-     <ellipse cx="366" cy="482" rx="150" ry="14" fill="#004f8c"/>
-     <ellipse cx="548" cy="483" rx="74" ry="9" fill="#004f8c"/>
+     <ellipse cx="366" cy="482" rx="150" ry="14" fill="#00589f"/>
+     <ellipse cx="548" cy="483" rx="74" ry="9" fill="#00589f"/>
      <path d="M318 384h44l8 76h-60z" fill="#1a1a1a"/>
      <path d="M318 384h8l-6 76h-10z" fill="#2e2e2e"/>
      <path d="M246 474q0-16 18-16h152q18 0 18 16z" fill="#1d1d1d"/>
@@ -157,13 +143,6 @@ footer b{color:var(--branco);font-weight:600}
      </g>
     </svg>
    </div>
-   <dl class="ficha">
-    <dt>Arquivo</dt><dd>Fivem OS v2.iso</dd>
-    <dt>Tamanho</dt><dd>1,51 GB</dd>
-    <dt>Base</dt><dd>Windows 10 22H2 (19045.3803), 64 bits</dd>
-    <dt>Idioma</dt><dd>Inglês, com o teclado ABNT2</dd>
-    <dt>Data</dt><dd>24/12/2026</dd>
-   </dl>
   </div>
  </div>
 </header>
@@ -172,70 +151,60 @@ footer b{color:var(--branco);font-weight:600}
 <section class="band" id="o-que-vem">
  <div class="in">
   <h2>O que vem na ISO</h2>
-  <div class="cols">
+  <div class="grade">
    <div>
     <h3>Programas</h3>
     <ul>
-     <li>FiveM</li>
-     <li>Steam</li>
-     <li>Discord</li>
-     <li>Rockstar Games Launcher</li>
-     <li>Google Chrome, o navegador padrão</li>
-     <li>Spotify Lite</li>
-     <li>7-Zip</li>
-     <li>K-Lite, com o Media Player Classic</li>
+     <li>FiveM e Rockstar Games Launcher</li>
+     <li>Steam e Discord</li>
+     <li>Chrome e Spotify Lite</li>
+     <li>7-Zip e K-Lite</li>
      <li>Visual C++ 2015-2022</li>
     </ul>
-    <p class="obs">Os seis primeiros são baixados no primeiro login, então a internet precisa estar conectada.</p>
+    <p class="mudo">Baixados no primeiro login: precisa de internet.</p>
    </div>
    <div>
-    <h3>Ajustes para jogar</h3>
+    <h3>Ajustes</h3>
     <ul>
-     <li>Plano de energia promax, em Best performance</li>
+     <li>Plano de energia promax</li>
      <li>FSO desligado no FiveM e no GTA V</li>
      <li>GTA V em prioridade alta</li>
-     <li>Modo de Jogo ligado e Game Bar desligada</li>
-     <li>Placa de vídeo em modo MSI, quando ela aceita</li>
-     <li>Nagle e economia de energia da rede desligados</li>
-     <li>Economia de energia do USB desligada</li>
-     <li>Menos serviços rodando e telemetria desligada</li>
-     <li>Steam, Discord, Spotify e Rockstar não abrem com o Windows</li>
+     <li>Rede e USB sem economia de energia</li>
+     <li>Menos serviços e sem telemetria</li>
     </ul>
    </div>
-   <div class="nao">
+   <div>
     <h3>Não vem</h3>
     <ul>
-     <li>Windows Update, nem para driver</li>
-     <li>Microsoft Store e os apps dela</li>
-     <li>Windows Defender: fica sem antivírus</li>
-     <li>Microsoft Edge e OneDrive</li>
-     <li>Impressora e fax</li>
-     <li>Recuperação (“Redefinir este PC”)</li>
-     <li>Área de trabalho remota</li>
+     <li>Windows Update</li>
+     <li>Microsoft Store</li>
+     <li>Windows Defender (sem antivírus)</li>
+     <li>Edge e OneDrive</li>
+     <li>Impressora e “Redefinir este PC”</li>
     </ul>
-    <p class="obs"><b>Continua funcionando:</b> Bluetooth, Wi-Fi, controles de Xbox e PlayStation, pesquisa do Iniciar, print com Win+Shift+S, som e rede.</p>
+    <p class="mudo">Bluetooth, Wi-Fi, controles e pesquisa continuam funcionando.</p>
    </div>
   </div>
-  <div class="aten">
+  <div class="atencao">
    <h3>Antes de instalar</h3>
    <ul>
-    <li><b>Sem arquivo de paginação</b>Se o FiveM ou o GTA fechar sozinho ou der erro de memória, pesquise “Advanced system settings” no Iniciar, vá em Performance › Advanced › Virtual memory e marque “Automatically manage paging file size for all drives”.</li>
-    <li><b>Proteções desligadas</b>Spectre/Meltdown, SEHOP e CFG ficam desligados. Cuidado com mod, cheat e programa baixado.</li>
-    <li><b>Sem .NET Framework 3.5</b>Sem o pacote dele e sem Windows Update, não dá para ligar depois. Só jogos e programas bem antigos pedem ele.</li>
+    <li><b>Sem arquivo de paginação.</b> Se o jogo fechar por falta de memória, ligue em Advanced system settings › Performance › Advanced › Virtual memory.</li>
+    <li><b>Proteções desligadas:</b> Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.</li>
+    <li><b>Sem .NET Framework 3.5.</b> Só programas bem antigos pedem.</li>
    </ul>
   </div>
  </div>
 </section>
 
-<section class="band azul" id="instalar">
+<section class="band divisa" id="instalar">
  <div class="in">
   <h2>Como instalar</h2>
   <ol class="passos">
-   <li><b>Baixe a ISO</b><span>Em Propriedades ela tem que mostrar 1.629.519.872 bytes. Se tiver menos, o download parou no meio.</span></li>
-   <li><b>Grave num pen drive</b><span>De 4 GB ou mais, com o Rufus. Se ele mostrar opções do Windows, deixe todas desmarcadas. No Ventoy, é só copiar a ISO para o pen drive.</span></li>
-   <li><b>Instale do zero</b><span>Ligue o PC pelo pen drive, no menu de boot da placa-mãe. Abrir o setup.exe dentro do Windows para atualizar por cima não funciona.</span></li>
-   <li><b>Primeiro login</b><span>Com a internet conectada, uma janela com uma barra de 0 a 100% instala os programas. Não desligue o PC: ele reinicia sozinho no fim.</span></li>
-   <li><b>Driver de vídeo</b><span>Baixe e instale o da sua placa pelo site da NVIDIA, da AMD ou da Intel.</span></li>
+   <li><b>Baixe a ISO</b><span>Em Propriedades, ela tem 1.629.519.872 bytes.</span></li>
+   <li><b>Grave no pen drive</b><span>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</span></li>
+   <li><b>Instale do zero</b><span>Dê boot pelo pen drive. Atualizar por cima não funciona.</span></li>
+   <li><b>Primeiro login</b><span>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</span></li>
+   <li><b>Driver de vídeo</b><span>Baixe no site da NVIDIA, AMD ou Intel.</span></li>
   </ol>
  </div>
 </section>
@@ -243,7 +212,7 @@ footer b{color:var(--branco);font-weight:600}
 
 <footer class="band">
  <div class="in">
-  <p><b>Fivem OS v2</b></p>
+  <p>Fivem OS v2 · 24/12/2026</p>
   <p>Projeto não oficial, sem ligação com a Microsoft, o FiveM (Cfx.re) ou a Rockstar Games.</p>
  </div>
 </footer>
