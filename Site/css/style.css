@@ -243,9 +243,6 @@ a {
 /* --quanto vai de 0 a 1. O js/script.js anima ele, e a barra e a alça acompanham */
 .janela {
   --quanto: .24;
-}
-
-.janela-quadro {
   position: relative;
   -webkit-user-select: none;
   user-select: none;
@@ -264,10 +261,6 @@ a {
 
 #janela-cursor {
   animation: piscar 1s steps(1) infinite;
-}
-
-.parada #janela-cursor {
-  animation: none;
 }
 
 /* Área de toque por cima da barra: maior que ela, para ser fácil de pegar no celular */
@@ -319,36 +312,6 @@ a {
 
 #janela-controle::-moz-range-track {
   background: none;
-}
-
-.controles {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.controles button {
-  flex: none;
-  min-width: 104px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 0;
-  background: var(--botao);
-  color: #fff;
-  font: 600 16px/1 Barlow, sans-serif;
-  cursor: pointer;
-  transition: background .12s;
-}
-
-.controles button:hover {
-  background: #4a4a4a;
-}
-
-.controles p {
-  color: #a8a8a8;
-  font-size: 15px;
 }
 
 .cartoes {
@@ -886,7 +849,6 @@ h1,
 .frase,
 .btn-download,
 .criadores,
-.controles,
 .tamanho,
 .avisos,
 .troca,
@@ -913,10 +875,6 @@ h1,
 .criadores,
 .avisos {
   --vez: 3;
-}
-
-.controles {
-  --vez: 6;
 }
 
 .linhas + .nota {

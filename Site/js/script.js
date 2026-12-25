@@ -18,7 +18,7 @@ const entrada = new IntersectionObserver((itens) => {
 for (const item of document.querySelectorAll('.cartao, .passos li')) entrada.observe(item);
 
 // ===== Página inicial: janela da instalação =====
-// Mostra o primeiro login da Fivem OS sozinha, e dá para arrastar a barra, pausar e usar as setas do teclado.
+// Mostra o primeiro login da Fivem OS sozinha, e dá para arrastar a barra ou usar as setas do teclado.
 const janela = document.querySelector('.janela');
 
 if (janela) {
@@ -48,12 +48,10 @@ if (janela) {
   const cursor = document.getElementById('janela-cursor');
   const toque = document.getElementById('janela-toque');
   const controle = document.getElementById('janela-controle');
-  const pausa = document.getElementById('janela-pausa');
 
   let atual = 0; // etapa da janela, de 0 a 100
   let desenhado = 0; // número que está na tela: no meio da animação ele ainda não chegou no "atual"
   let frase = '';
-  let tocando = true;
   let relogio = 0;
   let quadro = 0;
 
@@ -107,7 +105,7 @@ if (janela) {
 
   function esperar(tempo, depois = avancar) {
     clearTimeout(relogio);
-    if (tocando) relogio = setTimeout(depois, tempo);
+    relogio = setTimeout(depois, tempo);
   }
 
   // Arrastar com o mouse ou o dedo
@@ -144,14 +142,6 @@ if (janela) {
   controle.addEventListener('input', () => {
     ir(Number(controle.value), true);
     esperar(3000);
-  });
-
-  pausa.addEventListener('click', () => {
-    tocando = !tocando;
-    pausa.textContent = tocando ? 'Pausar' : 'Continuar';
-    janela.classList.toggle('parada', !tocando);
-    if (tocando) avancar();
-    else clearTimeout(relogio);
   });
 
   // A janela abre vazia e vai até os 24%, "Baixando o FiveM..."
