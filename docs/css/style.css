@@ -34,7 +34,7 @@ body {
   overflow-x: clip;
   background: var(--fundo);
   color: var(--branco);
-  font: 17px/1.6 Barlow, "Segoe UI", system-ui, sans-serif;
+  font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif;
 }
 
 main {
@@ -43,25 +43,24 @@ main {
 
 h1, h2, h3 {
   margin: 0;
-  font-family: "Barlow Condensed", Barlow, sans-serif;
-  line-height: 1.05;
+  font-family: Archivo, Inter, sans-serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.02em;
 }
 
 h1 {
-  font-size: clamp(44px, 6vw, 52px);
-  font-weight: 800;
+  font-size: clamp(36px, 5vw, 46px);
 }
 
 h2 {
   margin-bottom: clamp(26px, 3vw, 40px);
-  font-size: clamp(30px, 3.4vw, 38px);
-  font-weight: 700;
+  font-size: clamp(25px, 2.8vw, 31px);
 }
 
 h3 {
   margin-bottom: 10px;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 19px;
 }
 
 p {
@@ -127,7 +126,8 @@ a {
   align-items: center;
   gap: 9px;
   min-height: 44px;
-  font: 800 24px/1 "Barlow Condensed", Barlow, sans-serif;
+  font: 700 20px/1 Archivo, Inter, sans-serif;
+  letter-spacing: -.02em;
   text-decoration: none;
 }
 
@@ -144,7 +144,7 @@ a {
   min-height: 44px;
   padding: 0 16px;
   color: #fff;
-  font: 600 16px/1 Barlow, sans-serif;
+  font: 600 15px/1 Inter, sans-serif;
   text-decoration: none;
   transition: background .12s;
 }
@@ -247,7 +247,11 @@ a {
   padding: 10px 10px 10px 20px;
   border-bottom: 1px solid var(--linha);
   color: #fff;
-  font-size: 18px;
+  font: 600 17px/1.6 Archivo, Inter, sans-serif;
+}
+
+.menu-topo b {
+  font-weight: inherit;
 }
 
 .menu ul {
@@ -302,7 +306,7 @@ a {
 
 .menu-redes a {
   gap: 10px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 /* No celular a página não rola atrás do menu aberto */
@@ -328,7 +332,7 @@ a {
   padding: 0 30px;
   background: #fff;
   color: var(--fundo);
-  font: 700 20px/1 Barlow, sans-serif;
+  font: 600 18px/1 Inter, sans-serif;
   text-decoration: none;
   transition: transform .12s, background .12s;
 }
@@ -369,13 +373,14 @@ a {
   max-width: 24em;
   margin: 14px 0 32px;
   color: #d0d0d0;
-  font-size: 19px;
+  font-size: 18px;
+  text-wrap: balance;
 }
 
 .criadores {
   margin-top: 20px;
   color: #a8a8a8;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .criadores b {
@@ -483,11 +488,12 @@ a {
 
 .atalho h3 {
   margin: 0;
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(21px, 2.4vw, 27px);
 }
 
 .atalho p {
   color: var(--texto);
+  font-size: 15px;
   text-wrap: balance;
 }
 
@@ -542,7 +548,8 @@ a {
 .nota {
   margin-top: 12px;
   color: var(--cinza);
-  font-size: 15px;
+  font-size: 14px;
+  text-wrap: balance;
 }
 
 /* ===== Botões de escolher (programas e ajustes) ===== */
@@ -597,7 +604,7 @@ a {
   min-height: 44px;
   padding: 0 18px;
   color: var(--texto);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -652,8 +659,8 @@ a {
   align-items: center;
   min-height: 56px;
   padding: 10px 0;
-  font-size: 19px;
-  line-height: 1.3;
+  font-size: 17px;
+  line-height: 1.35;
 }
 
 /* O sinal de mais: dois risquinhos. Aberto, ele gira e vira um X */
@@ -692,7 +699,7 @@ a {
 
 .valor {
   color: var(--cinza);
-  font-size: 16px;
+  font-size: 15px;
   text-align: right;
 }
 
@@ -766,7 +773,7 @@ a {
   gap: 8px 24px;
   margin-top: 22px;
   color: #a8a8a8;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .tamanho span {
@@ -785,6 +792,7 @@ a {
   position: relative;
   padding: 7px 0 7px 40px;
   color: var(--texto);
+  text-wrap: pretty;
 }
 
 .avisos img {
@@ -811,7 +819,7 @@ a {
 }
 
 .passos-topo p {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -863,7 +871,7 @@ a {
   margin-bottom: 14px;
   border: 2px solid #76b9ed;
   color: #76b9ed;
-  font: 700 17px/1 Barlow, sans-serif;
+  font: 600 16px/1 Inter, sans-serif;
   transition: background-color .15s, border-color .15s;
 }
 
@@ -931,14 +939,16 @@ a {
 .passos b {
   display: block;
   margin-bottom: 6px;
-  font: 700 21px/1.15 "Barlow Condensed", Barlow, sans-serif;
+  font: 600 17px/1.25 Archivo, Inter, sans-serif;
+  letter-spacing: -.01em;
   transition: color .15s;
 }
 
 .passos small {
   display: block;
   color: var(--texto);
-  font-size: 16px;
+  font-size: 15px;
+  text-wrap: balance;
   transition: color .15s;
 }
 
@@ -952,7 +962,7 @@ a {
   padding-block: 28px;
   border-top: 1px solid var(--linha);
   color: var(--cinza);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .rodape .conteudo {
@@ -1055,7 +1065,7 @@ a {
 }
 
 /* Celular em pé: no topo, o GitHub e o Discord ficam só com o ícone */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .topo .conteudo {
     gap: 0 10px;
   }
@@ -1090,7 +1100,7 @@ a {
 
   .troca span {
     padding: 0 6px;
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 
