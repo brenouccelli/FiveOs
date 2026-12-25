@@ -2,7 +2,7 @@
 :root {
   color-scheme: dark;
   --fundo: #1c1c1c;
-  --cartao: #242424;
+  --cinza-escuro: #242424;
   --linha: #333;
   --branco: #f2f2f2;
   --texto: #c9c9c9;
@@ -99,6 +99,13 @@ a {
   border-top: 1px solid var(--linha);
 }
 
+.duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 clamp(28px, 5vw, 72px);
+  align-items: baseline;
+}
+
 /* ===== Topo ===== */
 .topo {
   padding-top: 14px;
@@ -144,20 +151,8 @@ a {
   background: var(--botao);
 }
 
-.btn-github:hover {
-  background: #4a4a4a;
-}
-
 .btn-discord {
   background: var(--discord);
-}
-
-.btn-discord:hover {
-  background: #4752c4;
-}
-
-.redes a:hover img {
-  animation: acenar .5s ease-in-out;
 }
 
 /* ===== Botão de download ===== */
@@ -174,10 +169,6 @@ a {
   transition: transform .12s, background .12s;
 }
 
-.btn-download:hover {
-  background: #e4e4e4;
-}
-
 .btn-download:active {
   transform: translateY(2px);
 }
@@ -186,10 +177,6 @@ a {
 .btn-download img {
   animation: descer .5s ease-in-out 1.3s 2;
   transition: transform .2s;
-}
-
-.btn-download:hover img {
-  transform: translateY(calc(var(--anda) * .6));
 }
 
 /* Clicou em baixar: a seta cai três vezes (a classe vem do js/script.js) */
@@ -210,9 +197,7 @@ a {
 }
 
 .inicio .conteudo {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 72px);
+  row-gap: clamp(28px, 5vw, 72px);
   align-items: center;
 }
 
@@ -314,51 +299,38 @@ a {
   background: none;
 }
 
-.cartoes {
+/* Atalhos para as outras páginas: nome, frase embaixo e a seta na direita */
+.atalho {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.cartao {
-  display: block;
-  position: relative;
-  padding: 26px 24px;
-  background: var(--cartao);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  align-items: center;
+  padding: 22px 0;
   text-decoration: none;
-  transition: background .2s, transform .2s;
 }
 
-.cartao:hover {
-  background: #2c2c2c;
-  transform: translateY(calc(var(--anda) * -.7));
+.atalho:first-child {
+  padding-top: 0;
 }
 
-/* Segura o mouse embaixo do cartão que subiu. Sem isso ele fica tremendo na beirada */
-.cartao:hover::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 6px;
+.atalho + .atalho {
+  border-top: 1px solid var(--linha);
 }
 
-.cartao:active {
-  transform: translateY(2px);
+.atalho h3 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 34px);
 }
 
-.cartao:hover span {
-  transform: translateX(var(--anda));
-}
-
-.cartao p {
+.atalho p {
   color: var(--texto);
 }
 
-.cartao span {
-  display: inline-block;
-  margin-top: 14px;
-  font-weight: 600;
-  transition: transform .15s;
+.atalho::after {
+  content: "→";
+  grid-area: 1 / 2 / span 2;
+  font-size: 26px;
+  transition: transform .2s;
 }
 
 /* ===== Páginas de dentro (pasta paginas) ===== */
@@ -379,10 +351,6 @@ a {
   text-decoration: none;
 }
 
-.voltar:hover {
-  color: var(--branco);
-}
-
 .nota {
   margin-top: 12px;
   color: var(--cinza);
@@ -399,7 +367,7 @@ a {
   position: relative;
   max-width: 100%;
   margin-bottom: 24px;
-  background: var(--cartao);
+  background: var(--cinza-escuro);
 }
 
 .troca:has(label:nth-child(3)) {
@@ -447,10 +415,6 @@ a {
   text-align: center;
   cursor: pointer;
   transition: background .15s, color .25s;
-}
-
-.troca input:not(:checked) + span:hover {
-  background: #2c2c2c;
 }
 
 .troca input:checked + span {
@@ -516,8 +480,6 @@ a {
   transition: transform .2s, color .12s;
 }
 
-.linha summary:hover,
-.linha summary:hover .linha-topo::after,
 .linha details[open] summary {
   color: #fff;
 }
@@ -721,10 +683,6 @@ a {
   transition: clip-path .25s .1s;
 }
 
-.passos label:hover .caixa {
-  background-color: #2c2c2c;
-}
-
 .passos input:checked + .caixa {
   border-color: var(--verde);
   background-color: var(--verde);
@@ -788,11 +746,56 @@ a {
   gap: 6px 24px;
 }
 
+/* ===== Mouse em cima =====
+   Só em aparelho com mouse. No celular, o efeito ficaria preso depois do toque */
+@media (hover: hover) {
+  .btn-github:hover {
+    background: #4a4a4a;
+  }
+
+  .btn-discord:hover {
+    background: #4752c4;
+  }
+
+  .redes a:hover img {
+    animation: acenar .5s ease-in-out;
+  }
+
+  .btn-download:hover {
+    background: #e4e4e4;
+  }
+
+  .btn-download:hover img {
+    transform: translateY(calc(var(--anda) * .6));
+  }
+
+  .atalho:hover p,
+  .voltar:hover,
+  .linha summary:hover,
+  .linha summary:hover .linha-topo::after {
+    color: #fff;
+  }
+
+  .atalho:hover::after {
+    transform: translateX(var(--anda));
+  }
+
+  .troca input:not(:checked) + span:hover,
+  .passos label:hover input:not(:checked) + .caixa {
+    background-color: #2c2c2c;
+  }
+}
+
 /* ===== Celular ===== */
 @media (max-width: 860px) {
-  .inicio .conteudo,
-  .cartoes {
+  .duas-colunas {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Com o título em cima, uma linha separa ele do primeiro atalho */
+  .atalho:first-child {
+    padding-top: 22px;
+    border-top: 1px solid var(--linha);
   }
 
   .janela {
@@ -854,7 +857,7 @@ h1,
 .troca,
 .linha,
 .nota,
-.cartao,
+.atalho,
 .passos-topo,
 .progresso,
 .passos li {
@@ -882,7 +885,7 @@ h1,
 }
 
 /* --n é a posição do item na lista, a partir do zero */
-:is(.linha, .cartao, .passos li) {
+:is(.linha, .atalho, .passos li) {
   --n: 0;
   --vez: var(--n);
 }
@@ -891,14 +894,14 @@ h1,
   --vez: calc(var(--n) + 2);
 }
 
-:is(.linha, .cartao, .passos li):nth-child(2) { --n: 1; }
-:is(.linha, .cartao, .passos li):nth-child(3) { --n: 2; }
-:is(.linha, .cartao, .passos li):nth-child(4) { --n: 3; }
-:is(.linha, .cartao, .passos li):nth-child(5) { --n: 4; }
-:is(.linha, .cartao, .passos li):nth-child(6) { --n: 5; }
-:is(.linha, .cartao, .passos li):nth-child(7) { --n: 6; }
-:is(.linha, .cartao, .passos li):nth-child(8) { --n: 7; }
-:is(.linha, .cartao, .passos li):nth-child(9) { --n: 8; }
+:is(.linha, .atalho, .passos li):nth-child(2) { --n: 1; }
+:is(.linha, .atalho, .passos li):nth-child(3) { --n: 2; }
+:is(.linha, .atalho, .passos li):nth-child(4) { --n: 3; }
+:is(.linha, .atalho, .passos li):nth-child(5) { --n: 4; }
+:is(.linha, .atalho, .passos li):nth-child(6) { --n: 5; }
+:is(.linha, .atalho, .passos li):nth-child(7) { --n: 6; }
+:is(.linha, .atalho, .passos li):nth-child(8) { --n: 7; }
+:is(.linha, .atalho, .passos li):nth-child(9) { --n: 8; }
 
 @keyframes entrar {
   from {

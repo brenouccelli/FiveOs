@@ -1,5 +1,5 @@
 // ===== Rolagem =====
-// Os cartões e os passos que estavam fora da tela entram de novo quando aparecem.
+// Os atalhos e os passos que estavam fora da tela entram de novo quando aparecem.
 const entrada = new IntersectionObserver((itens) => {
   for (const { target: item, isIntersecting: naTela } of itens) {
     if (!naTela) {
@@ -15,7 +15,7 @@ const entrada = new IntersectionObserver((itens) => {
   }
 }, { rootMargin: '0px 0px 60px' });
 
-for (const item of document.querySelectorAll('.cartao, .passos li')) entrada.observe(item);
+for (const item of document.querySelectorAll('.atalho, .passos li')) entrada.observe(item);
 
 // ===== Página inicial: janela da instalação =====
 // Mostra o primeiro login da Fivem OS sozinha, e dá para arrastar a barra ou usar as setas do teclado.
