@@ -37,6 +37,8 @@ body {
   background: var(--fundo);
   color: var(--branco);
   font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 main {
@@ -47,22 +49,23 @@ h1, h2, h3 {
   margin: 0;
   font-family: Archivo, Inter, sans-serif;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.02em;
+  line-height: 1.1;
+  letter-spacing: -.025em;
 }
 
 h1 {
-  font-size: clamp(36px, 5vw, 46px);
+  font-size: clamp(36px, 31px + 1.2vw, 48px);
 }
 
 h2 {
   margin-bottom: clamp(26px, 3vw, 40px);
-  font-size: clamp(25px, 2.8vw, 31px);
+  font-size: clamp(30px, 26px + .95vw, 38px);
 }
 
 h3 {
   margin-bottom: 10px;
-  font-size: 19px;
+  font-size: 20px;
+  letter-spacing: -.01em;
 }
 
 p {
@@ -123,13 +126,14 @@ a {
   gap: 0 24px;
 }
 
+/* O nome vai em letra de logo: a mesma dos títulos, bem mais grossa e em maiúsculas */
 .marca {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   min-height: 44px;
-  font: 700 20px/1 Archivo, Inter, sans-serif;
-  letter-spacing: -.02em;
+  font: 800 clamp(20px, 6.2vw, 24px)/1 Archivo, Inter, sans-serif;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -146,7 +150,7 @@ a {
   min-height: 44px;
   padding: 0 16px;
   color: #fff;
-  font: 600 15px/1 Inter, sans-serif;
+  font: 500 14px/1 Inter, sans-serif;
   text-decoration: none;
   transition: background .12s;
 }
@@ -249,7 +253,7 @@ a {
   padding: 10px 10px 10px 20px;
   border-bottom: 1px solid var(--linha);
   color: #fff;
-  font: 600 17px/1.6 Archivo, Inter, sans-serif;
+  font: 600 15px/1.6 Archivo, Inter, sans-serif;
 }
 
 .menu-topo b {
@@ -267,6 +271,7 @@ a {
   align-items: center;
   gap: 14px;
   min-height: 48px;
+  font-size: 15px;
   text-decoration: none;
 }
 
@@ -308,7 +313,6 @@ a {
 
 .menu-redes a {
   gap: 10px;
-  font-size: 15px;
 }
 
 /* No celular a página não rola atrás do menu aberto */
@@ -334,7 +338,7 @@ a {
   padding: 0 30px;
   background: #fff;
   color: var(--fundo);
-  font: 600 18px/1 Inter, sans-serif;
+  font: 500 17px/1 Inter, sans-serif;
   text-decoration: none;
   transition: transform .12s, background .12s;
 }
@@ -371,11 +375,17 @@ a {
   align-items: center;
 }
 
+/* Ao lado da janela, o título cresce junto com a coluna para caber em uma linha */
+.inicio h1 {
+  font-size: min(6.2vw, 72px);
+  line-height: 1.05;
+}
+
 .frase {
   max-width: 24em;
   margin: 14px 0 32px;
   color: #d0d0d0;
-  font-size: 18px;
+  font-size: 17px;
   text-wrap: balance;
 }
 
@@ -490,7 +500,7 @@ a {
 
 .atalho h3 {
   margin: 0;
-  font-size: clamp(21px, 2.4vw, 27px);
+  font-size: clamp(20px, 19px + .4vw, 24px);
 }
 
 .atalho p {
@@ -606,8 +616,8 @@ a {
   min-height: 44px;
   padding: 0 18px;
   color: var(--texto);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
@@ -661,7 +671,7 @@ a {
   align-items: center;
   min-height: 56px;
   padding: 10px 0;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.35;
 }
 
@@ -701,7 +711,7 @@ a {
 
 .valor {
   color: var(--cinza);
-  font-size: 15px;
+  font-size: 14px;
   text-align: right;
 }
 
@@ -892,7 +902,7 @@ a {
   content: "";
   width: 24px;
   height: 24px;
-  background: url(../img/feito.svg?v=3) center / contain no-repeat;
+  background: url(../img/feito.svg?v=4) center / contain no-repeat;
   clip-path: inset(0 100% 0 0);
   transition: clip-path .25s .1s;
 }
@@ -1034,6 +1044,10 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .inicio h1 {
+    font-size: clamp(44px, 32px + 3.1vw, 58px);
+  }
+
   /* Com o título em cima, uma linha separa ele do primeiro atalho */
   .atalho:first-child {
     padding-top: 22px;
@@ -1102,7 +1116,6 @@ a {
 
   .troca span {
     padding: 0 6px;
-    font-size: 14px;
   }
 }
 
