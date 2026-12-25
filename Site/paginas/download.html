@@ -28,14 +28,18 @@
         <h1>Download</h1>
         <!-- Link direto do Google Drive. Não tire o noreferrer: sem ele o Google abre uma página de aviso em vez de baixar -->
         <a class="btn-download" id="link-iso" href="https://drive.usercontent.google.com/download?id=1QyG7N09rCfxk2quC27ntBedss-LpHtwv&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><img src="../img/download.svg" width="24" height="24" alt="">Download</a>
-        <p class="tamanho">1,51 GB · Windows 10 22H2, 64 bits · em inglês</p>
+        <p class="tamanho">
+          <span><img src="../img/download/tamanho.svg" width="20" height="20" alt="">1,51 GB</span>
+          <span><img src="../img/download/windows.svg" width="20" height="20" alt="">Windows 10 22H2, 64 bits</span>
+          <span><img src="../img/download/idioma.svg" width="20" height="20" alt="">em inglês</span>
+        </p>
 
         <div class="avisos">
           <h3>Antes de instalar</h3>
           <ul>
-            <li><b>Sem arquivo de paginação.</b> Se o jogo fechar por falta de memória, ligue em Advanced system settings › Performance › Advanced › Virtual memory.</li>
-            <li><b>Proteções desligadas:</b> Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.</li>
-            <li><b>Sem .NET Framework 3.5.</b> Só programas bem antigos pedem.</li>
+            <li><img src="../img/download/paginacao.svg" width="24" height="24" alt=""><b>Sem arquivo de paginação.</b> Se o jogo fechar por falta de memória, ligue em Advanced system settings › Performance › Advanced › Virtual memory.</li>
+            <li><img src="../img/download/protecoes.svg" width="24" height="24" alt=""><b>Proteções desligadas:</b> Spectre/Meltdown, SEHOP e CFG. Cuidado com mod e programa baixado.</li>
+            <li><img src="../img/download/net.svg" width="24" height="24" alt=""><b>Sem .NET Framework 3.5.</b> Só programas bem antigos pedem.</li>
           </ul>
         </div>
       </div>
@@ -50,11 +54,11 @@
         <div class="progresso"><div id="passos-barra"></div></div>
         <p class="nota">Marque cada passo quando terminar.</p>
         <ol class="passos" id="passos">
-          <li><label><input type="checkbox" id="passo-1" autocomplete="off"><i class="caixa"></i><b>Baixe a ISO</b><small>Em Propriedades, ela tem 1.629.519.872 bytes.</small></label></li>
-          <li><label><input type="checkbox" id="passo-2" autocomplete="off"><i class="caixa"></i><b>Grave no pen drive</b><small>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</small></label></li>
-          <li><label><input type="checkbox" id="passo-3" autocomplete="off"><i class="caixa"></i><b>Instale do zero</b><small>Dê boot pelo pen drive. Atualizar por cima não funciona.</small></label></li>
-          <li><label><input type="checkbox" id="passo-4" autocomplete="off"><i class="caixa"></i><b>Primeiro login</b><small>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</small></label></li>
-          <li><label><input type="checkbox" id="passo-5" autocomplete="off"><i class="caixa"></i><b>Driver de vídeo</b><small>Baixe no site da NVIDIA, AMD ou Intel.</small></label></li>
+          <li><label><input type="checkbox" id="passo-1" autocomplete="off"><i class="caixa"></i><img src="../img/download/baixar.svg" width="30" height="30" alt=""><b>Baixe a ISO</b><small>Em Propriedades, ela tem 1.629.519.872 bytes.</small></label></li>
+          <li><label><input type="checkbox" id="passo-2" autocomplete="off"><i class="caixa"></i><img src="../img/download/pendrive.svg" width="30" height="30" alt=""><b>Grave no pen drive</b><small>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</small></label></li>
+          <li><label><input type="checkbox" id="passo-3" autocomplete="off"><i class="caixa"></i><img src="../img/download/instalar.svg" width="30" height="30" alt=""><b>Instale do zero</b><small>Dê boot pelo pen drive. Atualizar por cima não funciona.</small></label></li>
+          <li><label><input type="checkbox" id="passo-4" autocomplete="off"><i class="caixa"></i><img src="../img/download/login.svg" width="30" height="30" alt=""><b>Primeiro login</b><small>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</small></label></li>
+          <li><label><input type="checkbox" id="passo-5" autocomplete="off"><i class="caixa"></i><img src="../img/download/video.svg" width="30" height="30" alt=""><b>Driver de vídeo</b><small>Baixe no site da NVIDIA, AMD ou Intel.</small></label></li>
         </ol>
       </div>
     </section>

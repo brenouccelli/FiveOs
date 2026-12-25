@@ -299,7 +299,7 @@ a {
   background: none;
 }
 
-/* Atalhos para as outras páginas: nome, frase embaixo e a seta na direita */
+/* Atalhos para as outras páginas: nome, frase, os ícones da lista e a seta na direita */
 .atalho {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -324,13 +324,37 @@ a {
 
 .atalho p {
   color: var(--texto);
+  text-wrap: balance;
+}
+
+.icones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
 }
 
 .atalho::after {
   content: "→";
-  grid-area: 1 / 2 / span 2;
+  grid-area: 1 / 2 / span 3;
   font-size: 26px;
   transition: transform .2s;
+}
+
+/* Em tela larga, os ícones ficam do lado do nome */
+@media (min-width: 1240px) {
+  .atalho {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .icones {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+
+  .atalho::after {
+    grid-area: 1 / 3 / span 2;
+  }
 }
 
 /* ===== Páginas de dentro (pasta paginas) ===== */
@@ -456,10 +480,10 @@ a {
   display: none;
 }
 
-/* Nome, valor e o sinal de mais, na mesma linha */
+/* Ícone, nome, valor e o sinal de mais, na mesma linha */
 .linha-topo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 20px;
+  grid-template-columns: 26px minmax(0, 1fr) auto 20px;
   gap: 16px;
   align-items: center;
   min-height: 56px;
@@ -471,7 +495,7 @@ a {
 /* O sinal de mais: dois risquinhos. Aberto, ele gira e vira um X */
 .linha-topo::after {
   content: "";
-  grid-column: 3;
+  grid-column: 4;
   height: 20px;
   background:
     linear-gradient(currentColor 0 0) center / 14px 2px no-repeat,
@@ -494,7 +518,7 @@ a {
 
 .linha p {
   max-width: 38em;
-  padding: 0 36px 20px 0;
+  padding: 0 36px 20px 42px;
   color: var(--texto);
 }
 
@@ -573,9 +597,18 @@ a {
 
 /* ===== Página de download ===== */
 .tamanho {
-  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 22px;
   color: #a8a8a8;
   font-size: 15px;
+}
+
+.tamanho span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .avisos {
@@ -585,8 +618,15 @@ a {
 }
 
 .avisos li {
-  padding: 4px 0;
+  position: relative;
+  padding: 7px 0 7px 40px;
   color: var(--texto);
+}
+
+.avisos img {
+  position: absolute;
+  top: 8px;
+  left: 0;
 }
 
 .avisos b {
@@ -712,6 +752,18 @@ a {
   outline-offset: 3px;
 }
 
+/* O ícone do passo fica do lado do número */
+.passos img {
+  position: absolute;
+  top: 2px;
+  left: 50px;
+  transition: opacity .15s;
+}
+
+.passos input:checked ~ img {
+  opacity: .35;
+}
+
 .passos b {
   display: block;
   margin-bottom: 6px;
@@ -809,8 +861,13 @@ a {
 
   .passos label {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-columns: 34px minmax(0, 1fr) 30px;
     column-gap: 16px;
+  }
+
+  .passos img {
+    position: static;
+    grid-area: 1 / 3 / span 2;
   }
 
   .caixa {
