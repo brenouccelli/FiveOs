@@ -8,8 +8,9 @@
   --texto: #c9c9c9;
   --cinza: #909090;
   --amarelo: #f9f1a5;
+  --verde: #16c60c;
   --discord: #5865f2;
-  --github: #383838;
+  --botao: #383838;
 }
 
 /* ===== Base ===== */
@@ -134,7 +135,7 @@ a {
 }
 
 .btn-github {
-  background: var(--github);
+  background: var(--botao);
 }
 
 .btn-github:hover {
@@ -167,8 +168,19 @@ a {
   background: #e4e4e4;
 }
 
-.btn-download:active {
+.btn-download:active,
+.cartao:active {
   transform: translateY(2px);
+}
+
+.btn-download:hover img {
+  animation: descer .5s ease-in-out 2;
+}
+
+@keyframes descer {
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 .btn-download img,
@@ -214,10 +226,113 @@ a {
   height: auto;
 }
 
+/* --quanto vai de 0 a 1. O js/script.js muda ele, e a barra e a alça acompanham */
+.janela {
+  --quanto: .24;
+}
+
+.janela-quadro {
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 #janela-barra {
+  transform: scaleX(var(--quanto));
   transform-box: fill-box;
   transform-origin: 0 50%;
   transition: transform .7s ease;
+}
+
+#janela-alca {
+  transform: translateX(calc(var(--quanto) * 325px));
+  transition: transform .7s ease;
+}
+
+.sem-deslizar #janela-barra,
+.sem-deslizar #janela-alca {
+  transition: none;
+}
+
+/* Área de toque por cima da barra: maior que ela, para ser fácil de pegar no celular */
+.janela-toque {
+  position: absolute;
+  top: 62.4%;
+  left: 6.04%;
+  width: 68.86%;
+  height: 44px;
+  transform: translateY(-50%);
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.janela-toque::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+}
+
+.janela-toque:active {
+  cursor: grabbing;
+}
+
+/* O controle de verdade fica invisível: ele serve para o teclado e o leitor de tela */
+#janela-controle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: none;
+}
+
+#janela-controle::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0;
+  height: 0;
+}
+
+#janela-controle::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  border: 0;
+}
+
+#janela-controle::-moz-range-track {
+  background: none;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.controles button {
+  flex: none;
+  min-width: 104px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--botao);
+  color: #fff;
+  font: 600 16px/1 Barlow, sans-serif;
+  cursor: pointer;
+  transition: background .12s;
+}
+
+.controles button:hover {
+  background: #4a4a4a;
+}
+
+.controles p {
+  color: #a8a8a8;
+  font-size: 15px;
 }
 
 .cartoes {
@@ -231,11 +346,15 @@ a {
   padding: 26px 24px;
   background: var(--cartao);
   text-decoration: none;
-  transition: background .12s;
+  transition: background .12s, transform .12s;
 }
 
 .cartao:hover {
   background: #2c2c2c;
+}
+
+.cartao:hover span {
+  transform: translateX(6px);
 }
 
 .cartao p {
@@ -246,6 +365,7 @@ a {
   display: inline-block;
   margin-top: 14px;
   font-weight: 600;
+  transition: transform .15s;
 }
 
 /* ===== Páginas de dentro (pasta paginas) ===== */
@@ -270,16 +390,193 @@ a {
   color: var(--branco);
 }
 
-.lista li {
-  padding: 6px 0;
-  color: var(--texto);
-  font-size: 19px;
-}
-
 .nota {
   margin-top: 12px;
   color: var(--cinza);
   font-size: 15px;
+}
+
+/* ===== Botões de escolher (programas e ajustes) ===== */
+.troca {
+  display: inline-flex;
+  max-width: 100%;
+  margin-bottom: 24px;
+  background: var(--cartao);
+}
+
+.troca label {
+  position: relative;
+}
+
+.troca input {
+  position: absolute;
+  opacity: 0;
+}
+
+.troca span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--texto);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.troca span:hover {
+  background: #2c2c2c;
+}
+
+.troca input:checked + span {
+  background: #fff;
+  color: var(--fundo);
+}
+
+.troca input:focus-visible + span {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
+}
+
+/* ===== Listas que abrem (programas, ajustes e não vem) ===== */
+.linhas {
+  max-width: 760px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.linha {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .25s, visibility .25s;
+}
+
+.linha details {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.linha summary {
+  display: block;
+  border-top: 1px solid var(--linha);
+  color: var(--texto);
+  list-style: none;
+  cursor: pointer;
+  transition: color .12s;
+}
+
+.linha summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Nome, valor e o sinal de mais, na mesma linha */
+.linha-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 20px;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+/* O sinal de mais: dois risquinhos. Aberto, ele gira e vira um X */
+.linha-topo::after {
+  content: "";
+  grid-column: 3;
+  height: 20px;
+  background:
+    linear-gradient(currentColor 0 0) center / 14px 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 14px no-repeat;
+  color: var(--cinza);
+  transition: transform .2s, color .12s;
+}
+
+.linha summary:hover,
+.linha summary:hover .linha-topo::after,
+.linha details[open] summary {
+  color: #fff;
+}
+
+.linha details[open] .linha-topo::after {
+  transform: rotate(45deg);
+}
+
+.linha summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.linha p {
+  max-width: 38em;
+  padding: 0 36px 20px 0;
+  color: var(--texto);
+}
+
+.valor {
+  color: var(--cinza);
+  font-size: 16px;
+  text-align: right;
+}
+
+.valor.aviso {
+  color: var(--amarelo);
+}
+
+/* Programas: o que não é da escolha fecha */
+.pagina:has(#ver-internet:checked) [data-vem="iso"],
+.pagina:has(#ver-iso:checked) [data-vem="internet"] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+/* Ajustes: os dois valores ficam no mesmo lugar, e só um aparece */
+.valor:has(.fivem) {
+  display: grid;
+}
+
+.normal,
+.fivem {
+  grid-area: 1 / 1;
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+
+.fivem {
+  color: var(--verde);
+  font-weight: 600;
+}
+
+.normal,
+.pagina:has(#ver-normal:checked) .fivem {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.pagina:has(#ver-normal:checked) .normal {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+/* Abrir e fechar deslizando, nos navegadores que já sabem fazer isso */
+@supports (interpolate-size: allow-keywords) {
+  .linha details {
+    interpolate-size: allow-keywords;
+  }
+
+  .linha details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .25s, content-visibility .25s allow-discrete;
+  }
+
+  .linha details[open]::details-content {
+    height: auto;
+  }
 }
 
 /* ===== Página de download ===== */
@@ -305,10 +602,43 @@ a {
   font-weight: 600;
 }
 
+.passos-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.passos-topo h2 {
+  margin-bottom: 0;
+}
+
+.passos-topo p {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* A mesma barra da janela da instalação */
+.progresso {
+  height: 14px;
+  margin-top: 16px;
+  background: conic-gradient(#767676 25%, #0000 0) 0 0 / 3px 3px;
+}
+
+#passos-barra {
+  height: 100%;
+  background: var(--verde);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .4s ease;
+}
+
 .passos {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 28px clamp(18px, 2.4vw, 32px);
+  gap: 12px clamp(18px, 2.4vw, 32px);
+  margin-top: 24px;
   counter-reset: passo;
 }
 
@@ -316,24 +646,70 @@ a {
   counter-increment: passo;
 }
 
-.passos li::before {
-  content: counter(passo);
+.passos label {
   display: block;
-  margin-bottom: 10px;
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+}
+
+.passos input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* Quadrado com o número do passo. Marcado, ele fica verde com o certinho */
+.caixa {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border: 2px solid #76b9ed;
   color: #76b9ed;
-  font: 700 16px/1 Barlow, sans-serif;
+  font: 700 17px/1 Barlow, sans-serif;
+  transition: background-color .15s, border-color .15s;
+}
+
+.caixa::before {
+  content: counter(passo);
+}
+
+.passos label:hover .caixa {
+  background-color: #2c2c2c;
+}
+
+.passos input:checked + .caixa {
+  border-color: var(--verde);
+  background: var(--verde) url(../img/feito.svg) center / 24px no-repeat;
+}
+
+.passos input:checked + .caixa::before {
+  content: "";
+}
+
+.passos input:focus-visible + .caixa {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
 }
 
 .passos b {
   display: block;
   margin-bottom: 6px;
   font: 700 21px/1.15 "Barlow Condensed", Barlow, sans-serif;
+  transition: color .15s;
 }
 
-.passos span {
+.passos small {
   display: block;
   color: var(--texto);
   font-size: 16px;
+  transition: color .15s;
+}
+
+.passos input:checked ~ b,
+.passos input:checked ~ small {
+  color: var(--cinza);
 }
 
 /* ===== Rodapé ===== */
@@ -364,18 +740,18 @@ a {
 
   .passos {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 22px;
   }
 
-  .passos li {
+  .passos label {
     display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
-    column-gap: 12px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 16px;
   }
 
-  .passos li::before {
+  .caixa {
     grid-row: span 2;
-    margin-top: 4px;
+    margin: 2px 0 0;
   }
 }
 
@@ -395,12 +771,32 @@ a {
     padding: 0 10px;
     font-size: 15px;
   }
+
+  .troca {
+    display: flex;
+  }
+
+  .troca label {
+    flex: 1 1 auto;
+  }
+
+  .troca span {
+    padding: 0 8px;
+    font-size: 15px;
+  }
 }
 
-/* Quem desliga as animações no aparelho vê a janela parada */
+/* Quem desliga as animações no aparelho vê tudo parado */
 @media (prefers-reduced-motion: reduce) {
-  .btn-download,
-  #janela-barra {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Separado de propósito: navegador que não conhece esse seletor ignora a regra inteira */
+  .linha details::details-content {
+    transition: none !important;
   }
 }

@@ -26,12 +26,47 @@
       <div class="conteudo">
         <a class="voltar" href="../index.html">← Início</a>
         <h1>Ajustes</h1>
-        <ul class="lista">
-          <li>Plano de energia promax</li>
-          <li>FSO desligado no FiveM e no GTA V</li>
-          <li>GTA V em prioridade alta</li>
-          <li>Rede e USB sem economia de energia</li>
-          <li>Menos serviços e sem telemetria</li>
+        <div class="troca" role="radiogroup" aria-label="Comparar">
+          <label><input type="radio" name="ver" id="ver-normal"><span>Windows 10 normal</span></label>
+          <label><input type="radio" name="ver" id="ver-fivem" checked><span>Fivem OS v2</span></label>
+        </div>
+        <ul class="linhas">
+          <li class="linha">
+            <details>
+              <summary><span class="linha-topo">Plano de energia<span class="valor"><span class="normal">Equilibrado</span><span class="fivem">promax</span></span></span></summary>
+              <p>Na tomada, o processador fica no máximo o tempo todo, e o USB e o PCIe não entram em economia.</p>
+            </details>
+          </li>
+          <li class="linha">
+            <details>
+              <summary><span class="linha-topo">FSO no FiveM e no GTA V<span class="valor"><span class="normal">ligado</span><span class="fivem">desligado</span></span></span></summary>
+              <p>FSO é a otimização de tela cheia do Windows. Sem ela, o jogo usa a tela cheia exclusiva, e o Alt+Tab demora um instante a mais.</p>
+            </details>
+          </li>
+          <li class="linha">
+            <details>
+              <summary><span class="linha-topo">Prioridade do GTA V<span class="valor"><span class="normal">normal</span><span class="fivem">alta</span></span></span></summary>
+              <p>O processador atende o jogo antes dos outros programas. Ajuda quando o Discord, o Chrome ou o Spotify estão abertos junto.</p>
+            </details>
+          </li>
+          <li class="linha">
+            <details>
+              <summary><span class="linha-topo">Economia de energia na rede e no USB<span class="valor"><span class="normal">ligada</span><span class="fivem">desligada</span></span></span></summary>
+              <p>O Windows não desliga a placa de rede a cabo nem os aparelhos USB para poupar energia. O Wi-Fi fica no padrão.</p>
+            </details>
+          </li>
+          <li class="linha">
+            <details>
+              <summary><span class="linha-topo">Telemetria<span class="valor"><span class="normal">ligada</span><span class="fivem">desligada</span></span></span></summary>
+              <p>O envio de dados de uso e os relatórios de erro ficam desligados.</p>
+            </details>
+          </li>
+          <li class="linha">
+            <details>
+              <summary><span class="linha-topo">Serviços do Windows<span class="valor"><span class="normal">todos</span><span class="fivem">menos</span></span></span></summary>
+              <p>Mapas, localização, Xbox Live, área de trabalho remota, sensores e leitor biométrico ficam desligados.</p>
+            </details>
+          </li>
         </ul>
       </div>
     </section>

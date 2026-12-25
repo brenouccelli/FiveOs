@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Baixar Fivem OS v2</title>
-  <meta name="claude:search" content="Site de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM, com páginas separadas: a inicial, o download (botão, tamanho, avisos e passo a passo para gravar no pen drive e instalar), os programas, os ajustes e o que não vem. Visual cinza-escuro e limpo, com a janela do primeiro login animada na página inicial e um botão do Discord no topo. Parecido com os sites de Windows modificados para jogos, como Tiny11 e AtlasOS.">
+  <meta name="claude:search" content="Site de download da Fivem OS v2, um Windows 10 enxuto feito para jogar FiveM. Na página inicial dá para arrastar a barra da janela da instalação, de 0 a 100%. As outras páginas têm o download com os passos de instalação para marcar, os programas com filtro, os ajustes comparados com o Windows 10 normal e o que não vem, com uma explicação que abre em cada item. Fundo cinza escuro e botões para o GitHub e o Discord.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&family=Inconsolata&display=swap">
@@ -32,30 +32,39 @@
           <p class="criadores">Criado por <b>Ousado, Brenkz e QTA</b></p>
         </div>
 
-        <!-- Janela do primeiro login. Quem anima é o js/script.js -->
+        <!-- Janela do primeiro login. A animação e o arrastar da barra ficam no js/script.js -->
         <div class="janela">
-          <svg viewBox="104 91 472 190" role="img" aria-labelledby="janela-descricao">
-            <title id="janela-descricao">Janela do primeiro login da Fivem OS instalando os programas, com a barra de 0 a 100%</title>
-            <defs>
-              <pattern id="pontos" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" fill="#767676"/></pattern>
-            </defs>
-            <rect x="105" y="92" width="470" height="188" fill="#0c0c0c" stroke="#4a4a4a"/>
-            <rect x="105.5" y="92.5" width="469" height="22" fill="#fff"/>
-            <rect x="112" y="97" width="13" height="13" rx="2" fill="#012456"/>
-            <path d="M115 100.5l3.5 3-3.5 3M119.5 107h3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            <text id="janela-titulo" x="132" y="107.5" font-size="9" fill="#000" font-family="Barlow, 'Segoe UI', sans-serif">FiveM OS - 24%</text>
-            <path d="M524 103.5h9M545.5 99.5h8v8h-8zM565 99.5l8 8M573 99.5l-8 8" fill="none" stroke="#111" stroke-width="1"/>
-            <g font-family="Inconsolata, Consolas, monospace" font-size="13">
-              <text x="126" y="136" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
-              <text x="139" y="153" fill="#61d6d6" textLength="234" lengthAdjust="spacingAndGlyphs">FIVEM OS - deixando o Windows pronto</text>
-              <text x="139" y="170" fill="#f9f1a5" textLength="403" lengthAdjust="spacingAndGlyphs">NAO desligue o PC. Ele reinicia sozinho quando chegar em 100%.</text>
-              <text x="126" y="187" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
-              <rect x="132.5" y="203" width="325" height="13" fill="url(#pontos)"/>
-              <rect id="janela-barra" x="132.5" y="203" width="325" height="13" fill="#16c60c" style="transform: scaleX(.24)"/>
-              <text id="janela-porcento" x="490" y="214" fill="#f2f2f2" text-anchor="end">24%</text>
-              <text id="janela-texto" x="132.5" y="248" fill="#ccc" textLength="123.5" lengthAdjust="spacingAndGlyphs">Baixando o FiveM...</text>
-            </g>
-          </svg>
+          <div class="janela-quadro">
+            <svg viewBox="104 91 472 190" role="img" aria-label="Janela do primeiro login da Fivem OS instalando os programas, com a barra de 0 a 100%">
+              <defs>
+                <pattern id="pontos" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" fill="#767676"/></pattern>
+              </defs>
+              <rect x="105" y="92" width="470" height="188" fill="#0c0c0c" stroke="#4a4a4a"/>
+              <rect x="105.5" y="92.5" width="469" height="22" fill="#fff"/>
+              <rect x="112" y="97" width="13" height="13" rx="2" fill="#012456"/>
+              <path d="M115 100.5l3.5 3-3.5 3M119.5 107h3.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text id="janela-titulo" x="132" y="107.5" font-size="9" fill="#000" font-family="Barlow, 'Segoe UI', sans-serif">FiveM OS - 24%</text>
+              <path d="M524 103.5h9M545.5 99.5h8v8h-8zM565 99.5l8 8M573 99.5l-8 8" fill="none" stroke="#111" stroke-width="1"/>
+              <g font-family="Inconsolata, Consolas, monospace" font-size="13">
+                <text x="126" y="136" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
+                <text x="139" y="153" fill="#61d6d6" textLength="234" lengthAdjust="spacingAndGlyphs">FIVEM OS - deixando o Windows pronto</text>
+                <text x="139" y="170" fill="#f9f1a5" textLength="403" lengthAdjust="spacingAndGlyphs">NAO desligue o PC. Ele reinicia sozinho quando chegar em 100%.</text>
+                <text x="126" y="187" fill="#3a96dd" textLength="403" lengthAdjust="spacingAndGlyphs">==============================================================</text>
+                <rect x="132.5" y="203" width="325" height="13" fill="url(#pontos)"/>
+                <rect id="janela-barra" x="132.5" y="203" width="325" height="13" fill="#16c60c"/>
+                <rect id="janela-alca" x="129.5" y="198" width="6" height="23" fill="#fff"/>
+                <text id="janela-porcento" x="490" y="214" fill="#f2f2f2" text-anchor="end">24%</text>
+                <text id="janela-texto" x="132.5" y="248" fill="#ccc" textLength="123.5" lengthAdjust="spacingAndGlyphs">Baixando o FiveM...</text>
+              </g>
+            </svg>
+            <div class="janela-toque" id="janela-toque">
+              <input type="range" id="janela-controle" min="0" max="100" value="24" autocomplete="off" aria-label="Etapa da instalação" aria-valuetext="24%: Baixando o FiveM...">
+            </div>
+          </div>
+          <div class="controles">
+            <button type="button" id="janela-pausa">Pausar</button>
+            <p>Arraste a barra para ver cada etapa.</p>
+          </div>
         </div>
       </div>
     </section>

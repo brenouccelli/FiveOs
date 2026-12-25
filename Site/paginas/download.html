@@ -43,13 +43,18 @@
 
     <section class="faixa linha-em-cima">
       <div class="conteudo">
-        <h2>Como instalar</h2>
-        <ol class="passos">
-          <li><b>Baixe a ISO</b><span>Em Propriedades, ela tem 1.629.519.872 bytes.</span></li>
-          <li><b>Grave no pen drive</b><span>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</span></li>
-          <li><b>Instale do zero</b><span>Dê boot pelo pen drive. Atualizar por cima não funciona.</span></li>
-          <li><b>Primeiro login</b><span>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</span></li>
-          <li><b>Driver de vídeo</b><span>Baixe no site da NVIDIA, AMD ou Intel.</span></li>
+        <div class="passos-topo">
+          <h2>Como instalar</h2>
+          <p id="passos-conta" role="status">0 de 5</p>
+        </div>
+        <div class="progresso"><div id="passos-barra"></div></div>
+        <p class="nota">Marque cada passo quando terminar.</p>
+        <ol class="passos" id="passos">
+          <li><label><input type="checkbox" id="passo-1" autocomplete="off"><i class="caixa"></i><b>Baixe a ISO</b><small>Em Propriedades, ela tem 1.629.519.872 bytes.</small></label></li>
+          <li><label><input type="checkbox" id="passo-2" autocomplete="off"><i class="caixa"></i><b>Grave no pen drive</b><small>Rufus, com as opções do Windows desmarcadas, ou Ventoy.</small></label></li>
+          <li><label><input type="checkbox" id="passo-3" autocomplete="off"><i class="caixa"></i><b>Instale do zero</b><small>Dê boot pelo pen drive. Atualizar por cima não funciona.</small></label></li>
+          <li><label><input type="checkbox" id="passo-4" autocomplete="off"><i class="caixa"></i><b>Primeiro login</b><small>Com internet, espere a barra chegar a 100%. O PC reinicia sozinho.</small></label></li>
+          <li><label><input type="checkbox" id="passo-5" autocomplete="off"><i class="caixa"></i><b>Driver de vídeo</b><small>Baixe no site da NVIDIA, AMD ou Intel.</small></label></li>
         </ol>
       </div>
     </section>
@@ -61,5 +66,7 @@
       <p>Projeto não oficial, sem ligação com a Microsoft, o FiveM (Cfx.re) ou a Rockstar Games.</p>
     </div>
   </footer>
+
+  <script src="../js/script.js"></script>
 </body>
 </html>
