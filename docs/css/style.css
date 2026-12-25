@@ -17,6 +17,7 @@
   --anda: 6px;
   --abre: .92;
   --vira: 12deg;
+  --puxa: -100%;
 }
 
 /* ===== Base ===== */
@@ -154,6 +155,168 @@ a {
 
 .btn-discord {
   background: var(--discord);
+}
+
+/* ===== Menu do lado =====
+   Abre embaixo do topo, por cima da página. O js/menu.js só acerta a altura (--menu-topo) com a página rolada */
+.btn-menu,
+.menu-topo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  inset: var(--menu-topo, 72px) 0 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--linha);
+  overflow: hidden;
+  background: none;
+  color: var(--texto);
+  transition: display .25s allow-discrete, overlay .25s allow-discrete;
+}
+
+.menu:popover-open {
+  display: block;
+}
+
+/* O resto da tela escurece. Um toque ali fecha o menu */
+.menu-fora {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / .6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .25s;
+}
+
+.menu-painel {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  width: min(76vw, 320px);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--linha);
+  background: var(--fundo);
+  opacity: 0;
+  transform: translateX(var(--puxa));
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), opacity .25s;
+}
+
+.menu:popover-open :is(.menu-fora, .menu-painel) {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .menu:popover-open :is(.menu-fora, .menu-painel) {
+    opacity: 0;
+  }
+
+  .menu:popover-open .menu-painel {
+    transform: translateX(var(--puxa));
+  }
+}
+
+.menu-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 20px;
+  border-bottom: 1px solid var(--linha);
+  color: #fff;
+  font-size: 18px;
+}
+
+.menu ul {
+  flex: 1;
+  padding-block: 14px;
+}
+
+.menu li a,
+.menu-redes a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.menu li a {
+  padding-inline: 20px;
+}
+
+.menu li a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* A setinha. O Início fica sem */
+.menu li + li a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: 0 8px 0 auto;
+  border: solid var(--cinza);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+/* A página em que a pessoa está */
+.menu [aria-current] {
+  color: #fff;
+  font-weight: 600;
+}
+
+.menu [aria-current] img {
+  filter: brightness(1.6);
+}
+
+.menu-redes {
+  display: flex;
+  gap: 24px;
+  padding: 6px 20px;
+  border-top: 1px solid var(--linha);
+}
+
+.menu-redes a {
+  gap: 10px;
+  font-size: 16px;
+}
+
+/* No celular a página não rola atrás do menu aberto */
+@media (hover: none) {
+  html:has(.menu:popover-open) {
+    overflow: hidden;
+  }
+}
+
+/* Navegador antigo, que não abre o menu: o botão nem aparece */
+@supports not selector(:popover-open) {
+  .btn-menu {
+    display: none;
+  }
 }
 
 /* ===== Botão de download ===== */
@@ -814,6 +977,20 @@ a {
     animation: acenar .5s ease-in-out;
   }
 
+  .btn-menu:hover,
+  .menu-topo button:hover {
+    background: var(--botao);
+  }
+
+  .menu li a:hover {
+    background: var(--cinza-escuro);
+    color: #fff;
+  }
+
+  .menu-redes a:hover {
+    color: #fff;
+  }
+
   .btn-download:hover {
     background: #e4e4e4;
   }
@@ -877,8 +1054,8 @@ a {
   }
 }
 
-/* Celular estreito: ícone, nome e os dois botões do topo na mesma linha */
-@media (max-width: 420px) {
+/* Celular em pé: no topo, o GitHub e o Discord ficam só com o ícone */
+@media (max-width: 480px) {
   .topo .conteudo {
     gap: 0 10px;
   }
@@ -889,11 +1066,24 @@ a {
 
   .btn-github,
   .btn-discord {
-    gap: 6px;
-    padding: 0 10px;
-    font-size: 15px;
+    padding: 0 12px;
   }
 
+  /* Alinha os três riscos com a margem da página */
+  .btn-menu {
+    margin-right: -10px;
+  }
+
+  .redes span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 420px) {
   .troca {
     display: grid;
   }
@@ -901,28 +1091,6 @@ a {
   .troca span {
     padding: 0 6px;
     font-size: 15px;
-  }
-}
-
-@media (max-width: 359px) {
-  .topo .conteudo {
-    gap: 0 8px;
-  }
-
-  .marca {
-    gap: 6px;
-    font-size: 22px;
-  }
-
-  .marca img {
-    width: 22px;
-    height: 20px;
-  }
-
-  .btn-github,
-  .btn-discord {
-    gap: 5px;
-    padding: 0 6px;
   }
 }
 
@@ -1060,6 +1228,7 @@ h1,
     --anda: 0px;
     --abre: 1;
     --vira: 0deg;
+    --puxa: 0%;
   }
 
   .linha {
