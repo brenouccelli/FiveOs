@@ -124,6 +124,7 @@ a {
 .marca {
   display: inline-flex;
   align-items: center;
+  gap: 9px;
   min-height: 44px;
   font: 800 24px/1 "Barlow Condensed", Barlow, sans-serif;
   text-decoration: none;
@@ -876,7 +877,7 @@ a {
   }
 }
 
-/* Celular estreito: nome e os dois botões do topo na mesma linha */
+/* Celular estreito: ícone, nome e os dois botões do topo na mesma linha */
 @media (max-width: 420px) {
   .topo .conteudo {
     gap: 0 10px;
@@ -900,6 +901,28 @@ a {
   .troca span {
     padding: 0 6px;
     font-size: 15px;
+  }
+}
+
+@media (max-width: 359px) {
+  .topo .conteudo {
+    gap: 0 8px;
+  }
+
+  .marca {
+    gap: 6px;
+    font-size: 22px;
+  }
+
+  .marca img {
+    width: 22px;
+    height: 20px;
+  }
+
+  .btn-github,
+  .btn-discord {
+    gap: 5px;
+    padding: 0 6px;
   }
 }
 

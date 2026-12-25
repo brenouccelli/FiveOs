@@ -1,3 +1,7 @@
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="imagens/fivem-os.png"><img src="imagens/fivem-os.png" width="96" height="96" alt=""></picture>
+</p>
+
 <h1 align="center">Fivem OS v2</h1>
 
 <p align="center">Windows 10 enxuto para jogar FiveM</p>
