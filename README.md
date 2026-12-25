@@ -8,8 +8,7 @@
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="imagens/icones/tamanho.png"><img src="imagens/icones/tamanho.png" width="20" height="20" align="absmiddle" alt=""></picture> 1,51 GB &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="imagens/icones/windows.png"><img src="imagens/icones/windows.png" width="20" height="20" align="absmiddle" alt=""></picture> Windows 10 22H2, 64 bits &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="imagens/icones/idioma.png"><img src="imagens/icones/idioma.png" width="20" height="20" align="absmiddle" alt=""></picture> em inglês
+  <picture><source media="(prefers-color-scheme: dark)" srcset="imagens/icones/windows.png"><img src="imagens/icones/windows.png" width="20" height="20" align="absmiddle" alt=""></picture> Windows 10 22H2, 64 bits, em inglês
 </p>
 
 <p align="center">
