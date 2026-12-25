@@ -11,6 +11,12 @@
   --verde: #16c60c;
   --discord: #5865f2;
   --botao: #383838;
+
+  /* Tamanho dos movimentos nas animações. A versão leve, no fim do arquivo, zera eles */
+  --sobe: 22px;
+  --anda: 6px;
+  --abre: .92;
+  --vira: 12deg;
 }
 
 /* ===== Base ===== */
@@ -150,6 +156,10 @@ a {
   background: #4752c4;
 }
 
+.redes a:hover img {
+  animation: acenar .5s ease-in-out;
+}
+
 /* ===== Botão de download ===== */
 .btn-download {
   display: inline-flex;
@@ -168,19 +178,23 @@ a {
   background: #e4e4e4;
 }
 
-.btn-download:active,
-.cartao:active {
+.btn-download:active {
   transform: translateY(2px);
 }
 
-.btn-download:hover img {
-  animation: descer .5s ease-in-out 2;
+/* A seta dá dois pulinhos depois que a página abre */
+.btn-download img {
+  animation: descer .5s ease-in-out 1.3s 2;
+  transition: transform .2s;
 }
 
-@keyframes descer {
-  50% {
-    transform: translateY(4px);
-  }
+.btn-download:hover img {
+  transform: translateY(calc(var(--anda) * .6));
+}
+
+/* Clicou em baixar: a seta cai três vezes (a classe vem do js/script.js) */
+.btn-download.baixando img {
+  animation: descer .5s ease-in-out 1.3s 2, baixar .7s ease-in-out 3;
 }
 
 .btn-download img,
@@ -226,7 +240,7 @@ a {
   height: auto;
 }
 
-/* --quanto vai de 0 a 1. O js/script.js muda ele, e a barra e a alça acompanham */
+/* --quanto vai de 0 a 1. O js/script.js anima ele, e a barra e a alça acompanham */
 .janela {
   --quanto: .24;
 }
@@ -235,23 +249,25 @@ a {
   position: relative;
   -webkit-user-select: none;
   user-select: none;
+  animation: abrir .5s cubic-bezier(.2, .8, .2, 1) .15s backwards;
 }
 
 #janela-barra {
   transform: scaleX(var(--quanto));
   transform-box: fill-box;
   transform-origin: 0 50%;
-  transition: transform .7s ease;
 }
 
 #janela-alca {
   transform: translateX(calc(var(--quanto) * 325px));
-  transition: transform .7s ease;
 }
 
-.sem-deslizar #janela-barra,
-.sem-deslizar #janela-alca {
-  transition: none;
+#janela-cursor {
+  animation: piscar 1s steps(1) infinite;
+}
+
+.parada #janela-cursor {
+  animation: none;
 }
 
 /* Área de toque por cima da barra: maior que ela, para ser fácil de pegar no celular */
@@ -343,18 +359,32 @@ a {
 
 .cartao {
   display: block;
+  position: relative;
   padding: 26px 24px;
   background: var(--cartao);
   text-decoration: none;
-  transition: background .12s, transform .12s;
+  transition: background .2s, transform .2s;
 }
 
 .cartao:hover {
   background: #2c2c2c;
+  transform: translateY(calc(var(--anda) * -.7));
+}
+
+/* Segura o mouse embaixo do cartão que subiu. Sem isso ele fica tremendo na beirada */
+.cartao:hover::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 6px;
+}
+
+.cartao:active {
+  transform: translateY(2px);
 }
 
 .cartao:hover span {
-  transform: translateX(6px);
+  transform: translateX(var(--anda));
 }
 
 .cartao p {
@@ -398,10 +428,38 @@ a {
 
 /* ===== Botões de escolher (programas e ajustes) ===== */
 .troca {
-  display: inline-flex;
+  --opcoes: 2;
+  --escolha: 0;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  position: relative;
   max-width: 100%;
   margin-bottom: 24px;
   background: var(--cartao);
+}
+
+.troca:has(label:nth-child(3)) {
+  --opcoes: 3;
+}
+
+.troca:has(label:nth-child(2) :checked) {
+  --escolha: 1;
+}
+
+.troca:has(label:nth-child(3) :checked) {
+  --escolha: 2;
+}
+
+/* O fundo branco, que desliza até a opção escolhida */
+.troca::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--opcoes));
+  background: #fff;
+  transform: translateX(calc(var(--escolha) * 100%));
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1);
 }
 
 .troca label {
@@ -425,15 +483,14 @@ a {
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
-  transition: background .15s, color .15s;
+  transition: background .15s, color .25s;
 }
 
-.troca span:hover {
+.troca input:not(:checked) + span:hover {
   background: #2c2c2c;
 }
 
 .troca input:checked + span {
-  background: #fff;
   color: var(--fundo);
 }
 
@@ -451,7 +508,7 @@ a {
 .linha {
   display: grid;
   grid-template-rows: 1fr;
-  transition: grid-template-rows .25s, visibility .25s;
+  transition: grid-template-rows .3s, opacity .3s, visibility .3s;
 }
 
 .linha details {
@@ -516,6 +573,10 @@ a {
   color: var(--texto);
 }
 
+.linha details[open] p {
+  animation: explicar .4s ease-out;
+}
+
 .valor {
   color: var(--cinza);
   font-size: 16px;
@@ -531,9 +592,10 @@ a {
 .pagina:has(#ver-iso:checked) [data-vem="internet"] {
   grid-template-rows: 0fr;
   visibility: hidden;
+  opacity: 0;
 }
 
-/* Ajustes: os dois valores ficam no mesmo lugar, e só um aparece */
+/* Ajustes: os dois valores ficam no mesmo lugar, e só um aparece. Eles trocam de cima para baixo */
 .valor:has(.fivem) {
   display: grid;
 }
@@ -541,7 +603,8 @@ a {
 .normal,
 .fivem {
   grid-area: 1 / 1;
-  transition: opacity .2s, transform .2s, visibility .2s;
+  transition: opacity .25s, transform .25s, visibility .25s;
+  transition-delay: calc(var(--n) * 50ms);
 }
 
 .fivem {
@@ -553,7 +616,11 @@ a {
 .pagina:has(#ver-normal:checked) .fivem {
   visibility: hidden;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(calc(var(--sobe) * .5));
+}
+
+.pagina:has(#ver-normal:checked) .fivem {
+  transform: translateY(calc(var(--sobe) * -.5));
 }
 
 .pagina:has(#ver-normal:checked) .normal {
@@ -631,7 +698,7 @@ a {
   background: var(--verde);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform .4s ease;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 
 .passos {
@@ -671,8 +738,24 @@ a {
   transition: background-color .15s, border-color .15s;
 }
 
+.caixa::before,
+.caixa::after {
+  grid-area: 1 / 1;
+}
+
 .caixa::before {
   content: counter(passo);
+  transition: opacity .15s;
+}
+
+/* O certinho aparece da esquerda para a direita, como se fosse desenhado */
+.caixa::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: url(../img/feito.svg) center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .25s .1s;
 }
 
 .passos label:hover .caixa {
@@ -681,11 +764,26 @@ a {
 
 .passos input:checked + .caixa {
   border-color: var(--verde);
-  background: var(--verde) url(../img/feito.svg) center / 24px no-repeat;
+  background-color: var(--verde);
+  animation: pular .35s;
 }
 
 .passos input:checked + .caixa::before {
-  content: "";
+  opacity: 0;
+}
+
+.passos input:checked + .caixa::after {
+  clip-path: inset(0);
+}
+
+/* Os 5 marcados: os quadrados pulam em fila (a classe vem do js/script.js) */
+.pronto input:checked + .caixa {
+  animation: pular .35s, comemorar .5s calc(.35s + var(--n) * 80ms);
+}
+
+.pronto #passos-conta {
+  color: var(--verde);
+  animation: entrar .5s cubic-bezier(.2, .8, .2, 1);
 }
 
 .passos input:focus-visible + .caixa {
@@ -773,30 +871,167 @@ a {
   }
 
   .troca {
-    display: flex;
-  }
-
-  .troca label {
-    flex: 1 1 auto;
+    display: grid;
   }
 
   .troca span {
-    padding: 0 8px;
+    padding: 0 6px;
     font-size: 15px;
   }
 }
 
-/* Quem desliga as animações no aparelho vê tudo parado */
+/* ===== Animações =====
+   Ao abrir a página, cada parte sobe e aparece, uma depois da outra. --vez é a ordem dela */
+h1,
+.frase,
+.btn-download,
+.criadores,
+.controles,
+.tamanho,
+.avisos,
+.troca,
+.linha,
+.nota,
+.cartao,
+.passos-topo,
+.progresso,
+.passos li {
+  animation: entrar .6s cubic-bezier(.2, .8, .2, 1) calc(var(--vez, 0) * 55ms) backwards;
+}
+
+.frase,
+.troca,
+.pagina .btn-download {
+  --vez: 1;
+}
+
+.inicio .btn-download,
+.tamanho {
+  --vez: 2;
+}
+
+.criadores,
+.avisos {
+  --vez: 3;
+}
+
+.controles {
+  --vez: 6;
+}
+
+.linhas + .nota {
+  --vez: 9;
+}
+
+/* --n é a posição do item na lista, a partir do zero */
+:is(.linha, .cartao, .passos li) {
+  --n: 0;
+  --vez: var(--n);
+}
+
+.linha {
+  --vez: calc(var(--n) + 2);
+}
+
+:is(.linha, .cartao, .passos li):nth-child(2) { --n: 1; }
+:is(.linha, .cartao, .passos li):nth-child(3) { --n: 2; }
+:is(.linha, .cartao, .passos li):nth-child(4) { --n: 3; }
+:is(.linha, .cartao, .passos li):nth-child(5) { --n: 4; }
+:is(.linha, .cartao, .passos li):nth-child(6) { --n: 5; }
+:is(.linha, .cartao, .passos li):nth-child(7) { --n: 6; }
+:is(.linha, .cartao, .passos li):nth-child(8) { --n: 7; }
+:is(.linha, .cartao, .passos li):nth-child(9) { --n: 8; }
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sobe));
+  }
+}
+
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: scale(var(--abre));
+  }
+}
+
+@keyframes explicar {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--sobe) * -.4));
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes acenar {
+  25% {
+    transform: rotate(calc(var(--vira) * -1));
+  }
+
+  75% {
+    transform: rotate(var(--vira));
+  }
+}
+
+@keyframes descer {
+  50% {
+    transform: translateY(var(--anda));
+  }
+}
+
+/* A seta sai por baixo e volta por cima */
+@keyframes baixar {
+  45% {
+    opacity: 0;
+    transform: translateY(calc(var(--anda) * 2.5));
+  }
+
+  46% {
+    opacity: 0;
+    transform: translateY(calc(var(--anda) * -2.5));
+  }
+}
+
+@keyframes pular {
+  45% {
+    transform: scale(calc(1 + (1 - var(--abre)) * 2.2));
+  }
+}
+
+@keyframes comemorar {
+  40% {
+    transform: translateY(calc(var(--anda) * -1.8));
+  }
+}
+
+/* ===== Versão leve das animações =====
+   Para quem desliga as animações no aparelho: tudo aparece no lugar, sem deslizar, pular ou aumentar.
+   A Fivem OS deixa as animações do Windows desligadas, e o Chrome avisa isso aos sites. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
+  :root {
+    --sobe: 0px;
+    --anda: 0px;
+    --abre: 1;
+    --vira: 0deg;
+  }
+
+  .linha {
+    transition: opacity .3s, visibility .3s;
+  }
+
+  .troca::before,
+  .linha-topo::after {
+    transition: none;
   }
 
   /* Separado de propósito: navegador que não conhece esse seletor ignora a regra inteira */
   .linha details::details-content {
-    transition: none !important;
+    transition: none;
   }
 }

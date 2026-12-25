@@ -1,3 +1,22 @@
+// ===== Rolagem =====
+// Os cartões e os passos que estavam fora da tela entram de novo quando aparecem.
+const entrada = new IntersectionObserver((itens) => {
+  for (const { target: item, isIntersecting: naTela } of itens) {
+    if (!naTela) {
+      item.dataset.fora = '';
+      continue;
+    }
+    entrada.unobserve(item);
+    if ('fora' in item.dataset) {
+      item.style.animation = 'none';
+      item.getBoundingClientRect(); // faz o navegador perceber que a animação parou
+      item.style.animation = '';
+    }
+  }
+}, { rootMargin: '0px 0px 60px' });
+
+for (const item of document.querySelectorAll('.cartao, .passos li')) entrada.observe(item);
+
 // ===== Página inicial: janela da instalação =====
 // Mostra o primeiro login da Fivem OS sozinha, e dá para arrastar a barra, pausar e usar as setas do teclado.
 const janela = document.querySelector('.janela');
@@ -26,92 +45,121 @@ if (janela) {
   const titulo = document.getElementById('janela-titulo');
   const porcento = document.getElementById('janela-porcento');
   const texto = document.getElementById('janela-texto');
+  const cursor = document.getElementById('janela-cursor');
   const toque = document.getElementById('janela-toque');
   const controle = document.getElementById('janela-controle');
   const pausa = document.getElementById('janela-pausa');
-  const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let atual = 24; // a página abre em 24%, "Baixando o FiveM..."
-  let tocando = !semAnimacao.matches;
+  let atual = 0; // etapa da janela, de 0 a 100
+  let desenhado = 0; // número que está na tela: no meio da animação ele ainda não chegou no "atual"
+  let frase = '';
+  let tocando = true;
   let relogio = 0;
+  let quadro = 0;
 
   const etapaAnterior = () => etapas.findLast((e) => e[0] < atual) || etapas[0];
   const etapaSeguinte = () => etapas.find((e) => e[0] > atual) || etapas.at(-1);
 
-  function mostrar(quanto, deslizar) {
-    const frase = etapas.findLast((e) => e[0] <= quanto)[1];
-    atual = quanto;
-    janela.classList.toggle('sem-deslizar', !deslizar);
-    janela.style.setProperty('--quanto', quanto / 100);
-    porcento.textContent = quanto + '%';
-    titulo.textContent = 'FiveM OS - ' + quanto + '%';
-    texto.textContent = frase;
-    texto.setAttribute('textLength', (frase.length * 6.5).toFixed(1));
-    controle.value = quanto;
-    controle.setAttribute('aria-valuetext', quanto + '%: ' + frase);
+  function desenhar(numero, escrito) {
+    const inteiro = Math.round(numero) + '%';
+    const largura = escrito.length * 6.5;
+    desenhado = numero;
+    janela.style.setProperty('--quanto', numero / 100);
+    porcento.textContent = inteiro;
+    titulo.textContent = 'FiveM OS - ' + inteiro;
+    texto.textContent = escrito;
+    texto.setAttribute('textLength', largura);
+    cursor.setAttribute('x', 132.5 + largura);
+  }
+
+  // Vai até a etapa. Animado: a barra desliza, o número conta e o texto é digitado letra por letra
+  function ir(numero, animado) {
+    const de = desenhado;
+    const inicio = performance.now();
+    const nova = etapas.findLast((e) => e[0] <= numero)[1];
+    const digitar = nova !== frase;
+
+    atual = numero;
+    frase = nova;
+    controle.value = numero;
+    controle.setAttribute('aria-valuetext', numero + '%: ' + frase);
+    cancelAnimationFrame(quadro);
+
+    function passo(agora) {
+      const tempo = Math.max(0, agora - inicio);
+      const parte = animado ? Math.min(1, tempo / 700) : 1;
+      const letras = animado && digitar ? Math.floor(tempo / 12) : frase.length;
+      desenhar(de + (numero - de) * (1 - (1 - parte) ** 3), frase.slice(0, letras));
+      if (parte < 1 || letras < frase.length) quadro = requestAnimationFrame(passo);
+    }
+    passo(inicio);
   }
 
   function avancar() {
-    if (atual === 100) mostrar(0, false); // chegou no fim: começa de novo
-    else mostrar(etapaSeguinte()[0], true);
-    esperar(atual === 100 ? 3000 : 1500);
+    if (atual === 100) {
+      desenhado = 0; // chegou no fim: a barra volta direto para o começo
+      ir(0, true);
+    } else {
+      ir(etapaSeguinte()[0], true);
+    }
+    esperar(atual === 100 ? 3500 : 1800);
   }
 
-  function esperar(tempo) {
+  function esperar(tempo, depois = avancar) {
     clearTimeout(relogio);
-    if (tocando) relogio = setTimeout(avancar, tempo);
-  }
-
-  function tocarOuPausar(tocar) {
-    tocando = tocar;
-    pausa.textContent = tocando ? 'Pausar' : 'Continuar';
-    esperar(1500);
+    if (tocando) relogio = setTimeout(depois, tempo);
   }
 
   // Arrastar com o mouse ou o dedo
-  function arrastar(evento) {
+  function arrastar(evento, animado) {
     const barra = toque.getBoundingClientRect();
     const parte = (evento.clientX - barra.left) / barra.width;
-    mostrar(Math.round(Math.min(1, Math.max(0, parte)) * 100), false);
+    ir(Math.round(Math.min(1, Math.max(0, parte)) * 100), animado);
   }
 
   toque.addEventListener('pointerdown', (evento) => {
     if (evento.button !== 0) return;
     toque.setPointerCapture(evento.pointerId);
     clearTimeout(relogio);
-    arrastar(evento);
+    arrastar(evento, true);
   });
   toque.addEventListener('pointermove', (evento) => {
-    if (toque.hasPointerCapture(evento.pointerId)) arrastar(evento);
+    if (toque.hasPointerCapture(evento.pointerId)) arrastar(evento, false);
   });
   toque.addEventListener('lostpointercapture', () => esperar(3000));
 
   // Setas do teclado: uma etapa por vez
   controle.addEventListener('keydown', (evento) => {
-    const ir = {
+    const destino = {
       ArrowRight: etapaSeguinte,
       ArrowUp: etapaSeguinte,
       ArrowLeft: etapaAnterior,
       ArrowDown: etapaAnterior,
     }[evento.key];
-    if (!ir) return;
+    if (!destino) return;
     evento.preventDefault();
-    mostrar(ir()[0], true);
+    ir(destino()[0], true);
     esperar(3000);
   });
   controle.addEventListener('input', () => {
-    mostrar(Number(controle.value), true);
+    ir(Number(controle.value), true);
     esperar(3000);
   });
 
   pausa.addEventListener('click', () => {
-    tocarOuPausar(!tocando);
+    tocando = !tocando;
+    pausa.textContent = tocando ? 'Pausar' : 'Continuar';
+    janela.classList.toggle('parada', !tocando);
     if (tocando) avancar();
+    else clearTimeout(relogio);
   });
-  semAnimacao.addEventListener('change', () => tocarOuPausar(!semAnimacao.matches));
 
-  mostrar(atual, false);
-  tocarOuPausar(tocando);
+  // A janela abre vazia e vai até os 24%, "Baixando o FiveM..."
+  desenhar(0, '');
+  esperar(600, () => {
+    ir(24, true);
+    esperar(2200);
+  });
 }
 
 // ===== Página de download: marcar os passos =====
@@ -122,6 +170,7 @@ if (passos) {
   const caixas = [...passos.querySelectorAll('input')];
   const conta = document.getElementById('passos-conta');
   const barra = document.getElementById('passos-barra');
+  const baixar = document.getElementById('link-iso');
 
   try {
     const guardados = JSON.parse(localStorage.getItem('fivemos-passos')) || [];
@@ -135,6 +184,7 @@ if (passos) {
     const todos = feitos.length === caixas.length;
     conta.textContent = todos ? 'Pronto, bom jogo!' : feitos.length + ' de ' + caixas.length;
     barra.style.transform = 'scaleX(' + feitos.length / caixas.length + ')';
+    passos.parentElement.classList.toggle('pronto', todos);
     try {
       localStorage.setItem('fivemos-passos', JSON.stringify(feitos.map((caixa) => caixa.id)));
     } catch {}
@@ -142,4 +192,10 @@ if (passos) {
 
   passos.addEventListener('change', contar);
   contar();
+
+  // Clicou em baixar: a seta do botão cai três vezes
+  baixar.addEventListener('click', () => baixar.classList.add('baixando'));
+  baixar.addEventListener('animationend', (evento) => {
+    if (evento.animationName === 'baixar') baixar.classList.remove('baixando');
+  });
 }
