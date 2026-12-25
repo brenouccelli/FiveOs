@@ -1,4 +1,5 @@
-/* Mudou este arquivo ou um dos js? Aumente o ?v= nas 5 páginas, senão quem já abriu o site continua vendo o antigo por um tempo */
+/* Mudou este arquivo, um js ou um ícone? Aumente todos os ?v= das 5 páginas (e o do certinho, aqui embaixo),
+   senão quem já abriu o site continua vendo o antigo por um tempo */
 /* ===== Cores ===== */
 :root {
   color-scheme: dark;
@@ -870,8 +871,8 @@ a {
   width: 34px;
   height: 34px;
   margin-bottom: 14px;
-  border: 2px solid #76b9ed;
-  color: #76b9ed;
+  border: 2px solid var(--cinza);
+  color: var(--branco);
   font: 600 16px/1 Inter, sans-serif;
   transition: background-color .15s, border-color .15s;
 }
@@ -891,7 +892,7 @@ a {
   content: "";
   width: 24px;
   height: 24px;
-  background: url(../img/feito.svg) center / contain no-repeat;
+  background: url(../img/feito.svg?v=3) center / contain no-repeat;
   clip-path: inset(0 100% 0 0);
   transition: clip-path .25s .1s;
 }
