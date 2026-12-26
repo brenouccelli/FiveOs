@@ -1,8 +1,8 @@
 #Requires -RunAsAdministrator
-# PATCH FIVEM OS - corrige:
+# CONSERTAR PESQUISA E PRINT - corrige:
 #   1) menu Iniciar: botao do Windows com delay e pesquisa parada
 #   2) print (Win+Shift+S): aparece a tela de recorte, mas a imagem nao vai para a area de transferencia
-# Use o Aplicar-Patch.cmd (dois cliques). Pode rodar mais de uma vez.
+# Use o Consertar.cmd (dois cliques). Pode rodar mais de uma vez.
 $ErrorActionPreference = 'Continue'
 if (-not (Test-Path "$env:windir\WindowsUltraLite")) { Write-Host 'Este Windows nao foi instalado com a nossa ISO. Nada foi alterado.' -ForegroundColor Yellow; return }
 

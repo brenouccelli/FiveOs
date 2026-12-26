@@ -7,5 +7,5 @@ echo.
 echo Pronto. Agora REINICIE o PC e teste:
 echo   1) Abra o Iniciar e digite "chrome", "discord", "steam": tem que achar os apps.
 echo   2) Digite "som" ou "mouse": tem que achar as configuracoes.
-echo Se a pesquisa parar de funcionar, rode o Religar-Indexador.bat.
+echo Se a pesquisa parar de funcionar, rode o Religar indexador.bat.
 pause

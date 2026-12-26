@@ -1,7 +1,7 @@
 # ===========================================================
 #  Conserta: Menu Iniciar (sem delay + pesquisa) e Print (Win+Shift+S)
 #  Rodar como ADMINISTRADOR no PowerShell:
-#    Set-ExecutionPolicy -Scope Process Bypass -Force; .\consertar-windows.ps1
+#    Set-ExecutionPolicy -Scope Process Bypass -Force; & ".\Consertar em outro Windows.ps1"
 # ===========================================================
 
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {

@@ -1,5 +1,5 @@
 ﻿#Requires -RunAsAdministrator
-# CORRIGIR FIVEM.ISO - coloca na ISO o mesmo que o Patch-FiveM-OS faz, mais as cores e os extras:
+# CORRIGIR FIVEM.ISO - coloca na ISO o mesmo que o "Consertar pesquisa e print" faz, mais as cores e os extras:
 #   1) Menu Iniciar com delay e sem pesquisa
 #   2) Print (Win+Shift+S) que nao vai para a area de transferencia
 #   3) Cores: cor de destaque azul padrao do Windows, "Automatically pick" desmarcado,

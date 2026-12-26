@@ -17,8 +17,8 @@ Na primeira vez ele baixa e instala o "Deployment Tools" do Windows ADK direto d
 gerar a ISO, nada dele vai para a ISO. Depois pode desinstalar em Configuracoes > Aplicativos.
 Se o Windows nao conseguir abrir a ISO, ele abre pelo 7-Zip.
 
-1) Menu Iniciar sem delay e pesquisa funcionando     (igual ao Patch-FiveM-OS que funcionou)
-2) Print (Win+Shift+S) copiando                        (igual ao Patch-FiveM-OS que funcionou)
+1) Menu Iniciar sem delay e pesquisa funcionando     (igual ao "Consertar pesquisa e print")
+2) Print (Win+Shift+S) copiando                        (igual ao "Consertar pesquisa e print")
 3) Cores: azul padrao, as 2 caixinhas desmarcadas     (igual a foto)
 4) Primeiro login: UMA janela so, com uma barra de 0 a 100% (item 36). O FiveMExtras roda dentro
    dela, escondido, depois dos ajustes da ISO. Log: C:\Windows\FiveMExtras-log.txt

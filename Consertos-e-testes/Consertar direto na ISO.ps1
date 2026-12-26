@@ -4,7 +4,7 @@
 #
 #  Rodar no PowerShell como ADMINISTRADOR:
 #    Set-ExecutionPolicy -Scope Process Bypass -Force
-#    .\modificar-iso.ps1 -Iso "C:\Users\VOCE\Downloads\fivem.iso"
+#    & ".\Consertar direto na ISO.ps1" -Iso "C:\Users\VOCE\Downloads\fivem.iso"
 #
 #  Precisa de ~15 GB livres no C: e do "Oscdimg" (Windows ADK,
 #  so a parte "Deployment Tools") pra gerar a ISO nova no final.
