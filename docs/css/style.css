@@ -542,6 +542,117 @@ a {
   }
 }
 
+/* ===== Benchmark =====
+   Cada medida tem duas barras na mesma escala, de 0 até --max. --fps é o número da barra */
+.bench-topo h2 {
+  margin-bottom: 12px;
+}
+
+.bench-topo p {
+  color: var(--texto);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 16px 0 26px;
+  font-size: 15px;
+}
+
+.legenda li {
+  --cor: #6e6e6e;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--texto);
+}
+
+.legenda li::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--cor);
+}
+
+.legenda .nossa,
+.barra.nossa {
+  --cor: var(--branco);
+  color: var(--branco);
+}
+
+.medida {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr) 3.8em;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.medida:first-child {
+  padding-top: 0;
+}
+
+.medida h3 {
+  grid-row: span 2;
+  margin: 0;
+  font: 500 16px/1.3 Inter, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+.barra {
+  --cor: #6e6e6e;
+  display: grid;
+  grid-area: 2 / 2;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  color: var(--cinza);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.barra.nossa {
+  grid-row: 1;
+}
+
+.barra::after {
+  content: "";
+  height: 10px;
+  background:
+    linear-gradient(var(--cor) 0 0) 0 0 / calc(var(--fps) / var(--max) * 100%) 100% no-repeat,
+    #2a2a2a;
+  animation: encher .9s cubic-bezier(.2, .8, .2, 1) .15s backwards;
+}
+
+/* Fora da tela a barra não enche. O js/script.js libera quando ela aparece */
+.medida[data-fora] .barra::after {
+  animation: none;
+}
+
+.ganho {
+  grid-area: 1 / 3 / span 2;
+  color: var(--verde);
+  font-weight: 600;
+  text-align: right;
+}
+
+.medidas + .nota {
+  margin-top: 18px;
+}
+
+/* Só para o leitor de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* ===== Páginas de dentro (pasta paginas) ===== */
 .pagina {
   padding-top: clamp(16px, 3vw, 32px);
@@ -934,7 +1045,7 @@ a {
   content: "";
   width: 24px;
   height: 24px;
-  background: url(../img/feito.svg?v=6) center / contain no-repeat;
+  background: url(../img/feito.svg?v=7) center / contain no-repeat;
   clip-path: inset(0 100% 0 0);
   transition: clip-path .25s .1s;
 }
@@ -1082,7 +1193,8 @@ a {
   }
 
   /* Com o título em cima, uma linha separa ele do primeiro atalho */
-  .atalho:first-child {
+  .atalho:first-child,
+  .medida:first-child {
     padding-top: 22px;
     border-top: 1px solid var(--linha);
   }
@@ -1165,6 +1277,7 @@ h1,
 .linha,
 .nota,
 .atalho,
+.medida,
 .passos-topo,
 .progresso,
 .passos li {
@@ -1235,6 +1348,12 @@ h1,
   }
 }
 
+@keyframes encher {
+  from {
+    background-size: 0% 100%, auto;
+  }
+}
+
 @keyframes piscar {
   50% {
     opacity: 0;
@@ -1292,6 +1411,10 @@ h1,
     --abre: 1;
     --vira: 0deg;
     --puxa: 0%;
+  }
+
+  .barra::after {
+    animation: none;
   }
 
   .linha {

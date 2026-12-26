@@ -1,5 +1,5 @@
 // ===== Rolagem =====
-// Os atalhos e os passos que estavam fora da tela entram de novo quando aparecem.
+// Os atalhos, as barras do benchmark e os passos que estavam fora da tela entram de novo quando aparecem.
 const entrada = new IntersectionObserver((itens) => {
   for (const { target: item, isIntersecting: naTela } of itens) {
     if (!naTela) {
@@ -11,11 +11,12 @@ const entrada = new IntersectionObserver((itens) => {
       item.style.animation = 'none';
       item.getBoundingClientRect(); // faz o navegador perceber que a animação parou
       item.style.animation = '';
+      delete item.dataset.fora; // é aqui que as barras do benchmark começam a encher
     }
   }
 }, { rootMargin: '0px 0px 60px' });
 
-for (const item of document.querySelectorAll('.atalho, .passos li')) entrada.observe(item);
+for (const item of document.querySelectorAll('.atalho, .medida, .passos li')) entrada.observe(item);
 
 // ===== Página inicial: janela da instalação =====
 // Mostra o primeiro login da Fivem OS sozinha, e dá para arrastar a barra ou usar as setas do teclado.
